@@ -173,6 +173,7 @@
                     <li><strong>Preferences:</strong> Gender preference, age range, height range, preferred body styles, and other matching criteria</li>
                     <li><strong>User Content:</strong> Messages in chats (subject to spam detection filters) and Skein messages (short introduction messages, up to 140 characters, sent together with a "Skein" super-like)</li>
                     <li><strong>Phone Verification (optional):</strong> If you verify your phone number, we store the number, its country code and when it was verified. The verification code is sent by text message through Firebase Authentication (Google). Your number is never shown to other users &mdash; your profile only shows a verified badge. To apply blocks by phone number, we keep the verified number from Firebase Authentication in an internal index that the app can't read</li>
+                    <li><strong>Photo Verification (optional):</strong> If you verify your photos, you take a selfie copying a pose the app shows you (for example, a thumbs-up). The selfie, the pose and the time are stored only for the review: a member of our team compares the selfie with your profile photos (we don't use automated face recognition for this). The selfie is deleted as soon as it has been reviewed. We keep the result (approved or not, the reason and the date), and an approval adds a "photo verified" badge to your profile until none of the photos it was checked against is left on it</li>
                     <li><strong>Blocked Numbers:</strong> Phone numbers you choose to enter in the optional "Block by phone number" feature. These are stored in standardized (E.164) format with your account and used solely to hide you and the blocked person from each other in the app. Blocking by number only takes effect against users who have verified that phone number in the app. The people you block are not notified. Because a block works both ways, each person's app receives a list of the accounts it has to hide (without the reason or the number), so someone who examined their app's data could tell that a block exists between them and another account, and someone who blocks a number could tell which account that number belongs to. The numbers stay on your account until you remove them or delete your account</li>
                 </ul>
 
@@ -180,7 +181,7 @@
                 <ul>
                     <li><strong>Usage Data:</strong> Activity within the app including likes (4–5 stars), passes (1–2 stars), 3-star ratings (neither a like nor a pass), matches, chat invitations sent/received, profiles viewed, rating progress (earn 1 Corn per 12 ratings), hourly rating limits (6 per hour on free accounts), features used, and login times</li>
                     <li><strong>Device Information:</strong> Device model, operating system, IP address, device identifiers, mobile network information, and app version</li>
-                    <li><strong>Location Data:</strong> Your device's location, used to suggest nearby matches and, if you turned on reminder notifications, to send them at a suitable local time. We store it rounded to about 1 km (a 0.01&deg; grid), with its geohash (encoded location) &mdash; never your exact position. Matches are suggested within 300km (approximately 186 miles), nearest first. People farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used, so people anywhere may be shown to you. Users without location data may still be shown, after everyone nearby. Other users are shown your city and approximate distance, not your coordinates; turning off "Share location" in Settings → Privacy hides your city and distance from them and stops updating your location (the last approximate location stays on your profile record and is still used to suggest you to people nearby). To show a city name, coordinates are looked up with your device's built-in location service (Apple or Google). You can revoke the location permission in device settings, though it will severely limit your visibility to other users</li>
+                    <li><strong>Location Data:</strong> Your device's location, used to suggest nearby matches and, if you turned on reminder notifications, to send them at a suitable local time. We store it rounded to about 1 km (a 0.01&deg; grid), with its geohash (encoded location) &mdash; never your exact position. Matches are suggested within the maximum distance you set in Settings → Discovery (up to 300km, approximately 186 miles; 300km until you change it), nearest first. People farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used, so people anywhere may be shown to you. Users without location data may still be shown, after everyone nearby. Other users are shown your city and approximate distance, not your coordinates; turning off "Share location" in Settings → Privacy hides your city and distance from them and stops updating your location (the last approximate location stays on your profile record and is still used to suggest you to people nearby). To show a city name, coordinates are looked up with your device's built-in location service (Apple or Google). You can revoke the location permission in device settings, though it will severely limit your visibility to other users</li>
                     <li><strong>Analytics:</strong> App performance data, crash reports, and usage patterns via Firebase Analytics (which includes Google Analytics) and Crashlytics (see Section 12)</li>
                     <li><strong>Notification Token:</strong> A push-notification token for your device, so we can send you notifications</li>
                     <li><strong>Invite Codes:</strong> Your personal invite code; how many friends used it this month and in total; and, if you entered a friend's code, which code and when. The friend is told that someone joined with their code, but not who</li>
@@ -198,12 +199,13 @@
                 <p>We use the information we collect to:</p>
                 <ul>
                     <li><strong>Provide the Service:</strong> Create your account, display your profile to other users, and facilitate messaging</li>
-                    <li><strong>Matchmaking:</strong> Show you people of the gender you're looking for within 300km, nearest first, in distance ranges (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km). Anyone who sent you a Skein comes first; within the same distance range, Premium members come next, then the profiles with the best combined score for how well they fit your preferences (age range, body type and height), how much you have in common (interests, personality traits, smoking and drinking, religion, political views and education level), how recently they were active, and how close their rating score is to yours. These change the order; they don't hide anyone</li>
+                    <li><strong>Matchmaking:</strong> Show you people of the gender you're looking for within your maximum distance (up to 300km), nearest first, in distance ranges (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km). Anyone who sent you a Skein comes first; within the same distance range, Premium members come next, then the profiles with the best combined score for how well they fit your preferences (age range, body type and height), how much you have in common (interests, personality traits, smoking and drinking, religion, political views and education level), how recently they were active, and how close their rating score is to yours. These change the order; they don't hide anyone</li>
                     <li><strong>Safety & Moderation:</strong>
                         <ul>
                             <li>Check each message as it is sent for links, phone numbers and repeated spam</li>
                             <li>Block messages containing URLs, phone numbers, or repeated spam (5+ identical messages in your last 10)</li>
                             <li>Review user reports for harassment, inappropriate content, spam, and fake profiles, including the reported conversation</li>
+                            <li>Hide a profile from discovery until our team reviews it when 5 or more different users report it for spam or as a fake profile</li>
                             <li>Automatically suspend accounts reported for spam, or as a fake profile, by 50 or more different users</li>
                             <li>Send report details to our team at hello+geeslyhelp@nelera.net (a report made from a chat includes the last 20 messages)</li>
                             <li>Enforce community standards and Terms of Service</li>
@@ -222,7 +224,7 @@
                 <h2>3. Information Sharing and Disclosure</h2>
                 <p>We do not sell your personal data. We share information only as follows:</p>
                 <ul>
-                    <li><strong>With Other Users:</strong> Your profile (photos, bio, interests and the details you add) is shown to other users for dating purposes, along with your age (not your date of birth), your zodiac sign, and your city and approximate distance unless you turn off location sharing. To show you to someone, their app downloads your public profile record. Besides what's on screen, that record contains your approximate location (about 1 km), the month and year you were born, the gender you're interested in, when you were last active, the profiles you've liked, passed on or matched with and who has liked you, your rating score, and whether you have Premium and until when. The app doesn't display these, but someone using modified software could read them. Your email address, phone number, exact date of birth, the people and numbers you've blocked, and your device's notification token are kept in a private part of your account that only you and our team can access. Messages are visible to you and your chat partner. Push notifications about another person show their public ID; a chat notification doesn't include the message, while a Skein notification shows the Skein's message</li>
+                    <li><strong>With Other Users:</strong> Your profile (photos, bio, interests, the details you add and your verification badges) is shown to other users for dating purposes, along with your age (not your date of birth), your zodiac sign, and your city and approximate distance unless you turn off location sharing. To show you to someone, their app downloads your public profile record. Besides what's on screen, that record contains your approximate location (about 1 km), the month and year you were born, the gender you're interested in, when you were last active, the profiles you've liked, passed on or matched with and who has liked you, your rating score, and whether you have Premium and until when. The app doesn't display these, but someone using modified software could read them. Your email address, phone number, exact date of birth, the people and numbers you've blocked, and your device's notification token are kept in a private part of your account that only you and our team can access. Messages are visible to you and your chat partner. Push notifications about another person show their public ID (a like notification names the person only if you have Premium, like the rest of the app); a chat notification doesn't include the message, while a Skein notification shows the Skein's message</li>
                     <li><strong>Service Providers:</strong> We share data with trusted third parties including:
                         <ul>
                             <li>Google Firebase: Cloud hosting, Firestore database, Storage, Authentication (including phone verification by text message), Cloud Functions, Analytics, Crashlytics, Cloud Messaging (push notifications), Remote Config, and App Check for security</li>
@@ -325,6 +327,7 @@
                             <li>Chat unlock records</li>
                             <li>Skein records, sent and received (including their messages)</li>
                             <li>Your invite code and the record of a code you entered</li>
+                            <li>A photo-verification selfie not yet reviewed, and the review record</li>
                             <li>References in other users' matches, likes and blocked lists, including blocks by phone number</li>
                             <li>The app's saved settings (SharedPreferences/UserDefaults) and cached photos on your device</li>
                         </ul>
@@ -359,7 +362,7 @@
                     <li>Firebase Authentication for secure login</li>
                     <li>Rate limiting in Cloud Functions (up to 10 notifications per minute to one person, and 3 report emails per minute from one reporter)</li>
                     <li>Spam detection filters to prevent malicious content</li>
-                    <li>Automatic suspension of accounts that many different users report for spam or as fake</li>
+                    <li>Profiles reported for spam or as fake by several different users are hidden until reviewed, and suspended automatically when many are</li>
                 </ul>
                 <p>However, no transmission over the internet is completely secure, and we cannot guarantee absolute security of your data.</p>
             </section>
@@ -454,7 +457,7 @@
                 <ul>
                     <li><strong>Contract Performance:</strong> To provide dating and matchmaking services</li>
                     <li><strong>Legitimate Interests:</strong> To improve services, prevent fraud, detect spam, ensure user safety, and maintain security</li>
-                    <li><strong>Consent:</strong> For optional features such as phone verification, location services, the sensitive profile details you choose to add (Section 1A), marketing emails, and reminder notifications</li>
+                    <li><strong>Consent:</strong> For optional features such as phone verification, location services, the sensitive profile details you choose to add (Section 1A), photo verification, marketing emails, and reminder notifications</li>
                     <li><strong>Legal Obligations:</strong> To comply with laws, respond to legal requests, and protect rights</li>
                 </ul>
             </section>
@@ -506,12 +509,12 @@
 
             <section>
                 <h2>19. Profile Verification (Optional)</h2>
-                <p>You may choose to verify your phone number in the app:</p>
+                <p>You may choose to verify your phone number and your photos in the app (Settings → Verify Profile):</p>
                 <ul>
                     <li>Verification is completely optional</li>
-                    <li>It gives your profile a verified badge</li>
-                    <li>The code is sent by text message through Firebase Authentication (Google); we store your number, its country code and when it was verified</li>
-                    <li>A verified number is what lets other users block you by phone number</li>
+                    <li>Each one gives your profile a badge</li>
+                    <li>Phone: the code is sent by text message through Firebase Authentication (Google); we store your number, its country code and when it was verified. A verified number is what lets other users block you by phone number</li>
+                    <li>Photos: you take a selfie copying a pose; only our team sees it, compares it with your profile photos, and deletes it after the review (Section 1A). If it isn't approved, the app tells you why and you can try again</li>
                     <li>World ID verification is not currently offered. If we add it, we will update this policy first</li>
                 </ul>
             </section>

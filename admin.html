@@ -48,6 +48,7 @@
             <button data-tab="moderation" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Image moderation</button>
             <button data-tab="users" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Users</button>
             <button data-tab="audit" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Blacklist &amp; recovery</button>
+            <button data-tab="review" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Review</button>
         </nav>
 
         <!-- Growth tab -->
@@ -129,6 +130,28 @@
 
         <!-- Blacklist & recovery: who is banned, who got locked out by a delete,
              and which emails are duplicated across more than one user doc. -->
+        <!-- Review tab: profiles held after 5+ spam / fake-profile reporters
+             (functions applyReviewHold) and selfies waiting for photo
+             verification (functions/photo_verification.js). -->
+        <section id="tab-review" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <p class="text-gray-400 text-sm">Held profiles are hidden from every deck until you release or blacklist them. A reviewed selfie is deleted.</p>
+                <button id="refreshReview" class="bg-[#17102a] hover:bg-purple-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg">Refresh</button>
+            </div>
+            <div class="card rounded-2xl p-5 mb-6">
+                <h2 class="text-white font-semibold mb-1">Held for review</h2>
+                <p class="text-gray-500 text-xs mb-4">5 or more different people reported them for spam or as a fake profile. Releasing re-holds them only after 5 more.</p>
+                <div id="holdList" class="space-y-4"></div>
+                <div id="holdStatus" class="text-gray-500 text-sm"></div>
+            </div>
+            <div class="card rounded-2xl p-5">
+                <h2 class="text-white font-semibold mb-1">Photo verification</h2>
+                <p class="text-gray-500 text-xs mb-4">Approve only if the selfie shows the same person as the profile photos, doing the requested pose.</p>
+                <div id="photoList" class="space-y-4"></div>
+                <div id="photoStatus" class="text-gray-500 text-sm"></div>
+            </div>
+        </section>
+
         <section id="tab-audit" class="hidden">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <p class="text-gray-400 text-sm">Scans every user doc: banned accounts, accounts a delete locked out of sign-in, and duplicated emails.</p>
@@ -315,6 +338,8 @@
             $("tab-moderation").classList.toggle("hidden", tab !== "moderation");
             $("tab-users").classList.toggle("hidden", tab !== "users");
             $("tab-audit").classList.toggle("hidden", tab !== "audit");
+            $("tab-review").classList.toggle("hidden", tab !== "review");
+            if (tab === "review") loadReview();
             // Lazy-load moderation the first time its (now-visible) tab opens, so
             // the scroll auto-fill works and a filtered first page can't strand
             // it on "No users to show".
@@ -332,6 +357,121 @@
             }
         };
     });
+
+    $("refreshReview").onclick = () => loadReview();
+
+    // ---- Review: held profiles + photo verification -----------------------
+    // Pose keys as in functions/photo_verification.js (POSES).
+    const POSE_TEXT = {
+        thumbsUp: "Thumbs-up next to the face",
+        peace: "Peace sign (two fingers) next to the face",
+        touchNose: "Touching the nose with one finger",
+        handOnHead: "One hand on top of the head",
+        openHand: "Open hand next to the face",
+        pointUp: "Pointing up with one finger next to the face",
+    };
+
+    function photoStrip(u) {
+        const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
+        return imgs.length
+            ? imgs.map((url) => `<a href="${esc(url)}" target="_blank"><img src="${esc(url)}" class="w-32 h-44 object-cover rounded-lg border border-[#2a2040]"></a>`).join("")
+            : "<span class='text-gray-500 text-sm'>No photos</span>";
+    }
+
+    async function loadReview() {
+        $("holdList").innerHTML = "";
+        $("photoList").innerHTML = "";
+        $("holdStatus").textContent = "Loading…";
+        $("photoStatus").textContent = "Loading…";
+        try {
+            const held = await db.collection("users").where("reviewHold", "==", true).limit(50).get();
+            held.docs.forEach((doc) => {
+                const u = doc.data();
+                const el = document.createElement("div");
+                el.className = "border border-[#2a2040] rounded-xl p-4";
+                el.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div>
+                            <span class="text-white font-semibold">${esc(u.publicId || doc.id)}</span>
+                            <span class="text-amber-400 text-xs ml-2">${esc(u.reviewHoldReason || "")} · ${esc(String(u.reviewHoldReports || "?"))} reporters</span>
+                            <div class="text-gray-500 text-xs font-mono mt-0.5 select-all">${esc(doc.id)}</div>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <button class="relBtn bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Release</button>
+                            <button class="banBtn bg-red-700 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Blacklist</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">${photoStrip(u)}</div>`;
+                el.querySelector(".relBtn").onclick = async () => {
+                    try {
+                        await db.collection("users").doc(doc.id).update({
+                            reviewHold: false,
+                            reviewHoldClearedAtCount: Number(u.reviewHoldReports) || 0,
+                        });
+                        el.remove();
+                    } catch (e) { alert("Release failed: " + fmtErr(e)); }
+                };
+                el.querySelector(".banBtn").onclick = () => blacklist(doc.id, u.publicId || doc.id, el);
+                $("holdList").appendChild(el);
+            });
+            $("holdStatus").textContent = held.empty ? "No profiles held." : "";
+        } catch (e) {
+            $("holdStatus").innerHTML = "<span class='text-red-400'>Failed: " + esc(fmtErr(e)) + "</span>";
+        }
+
+        try {
+            const pending = await db.collection("photoVerifications").where("status", "==", "pending").limit(30).get();
+            for (const doc of pending.docs) {
+                const v = doc.data();
+                const userSnap = await db.collection("users").doc(doc.id).get();
+                const u = userSnap.data() || {};
+                let selfieUrl = "";
+                try { selfieUrl = await storage.ref(v.storagePath).getDownloadURL(); } catch (_) {}
+                const el = document.createElement("div");
+                el.className = "border border-[#2a2040] rounded-xl p-4";
+                el.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div>
+                            <span class="text-white font-semibold">${esc(v.publicId || u.publicId || doc.id)}</span>
+                            <div class="text-purple-300 text-sm mt-1">Pose: ${esc(POSE_TEXT[v.pose] || v.pose)}</div>
+                            <div class="text-gray-500 text-xs font-mono mt-0.5 select-all">${esc(doc.id)}</div>
+                        </div>
+                        <div class="flex gap-2 flex-wrap items-center">
+                            <button class="okBtn bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Approve</button>
+                            <select class="why bg-[#17102a] text-gray-200 text-sm rounded-lg px-2 py-2">
+                                <option value="pose">Pose doesn't match</option>
+                                <option value="face">Not the same person</option>
+                                <option value="other">Unusable photo</option>
+                            </select>
+                            <button class="noBtn bg-red-700 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Reject</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 flex-wrap items-start">
+                        ${selfieUrl ? `<a href="${esc(selfieUrl)}" target="_blank"><img src="${esc(selfieUrl)}" class="w-40 h-56 object-cover rounded-lg border-2 border-purple-500"></a>` : "<span class='text-red-400 text-sm'>Selfie missing</span>"}
+                        <div class="flex gap-2 flex-wrap">${photoStrip(u)}</div>
+                    </div>`;
+                const review = async (approve) => {
+                    el.querySelectorAll("button").forEach((b) => (b.disabled = true));
+                    try {
+                        await functions.httpsCallable("adminReviewPhotoVerification")({
+                            uid: doc.id, approve,
+                            reason: approve ? null : el.querySelector(".why").value,
+                        });
+                        el.remove();
+                    } catch (e) {
+                        el.querySelectorAll("button").forEach((b) => (b.disabled = false));
+                        alert("Review failed: " + fmtErr(e));
+                    }
+                };
+                el.querySelector(".okBtn").onclick = () => review(true);
+                el.querySelector(".noBtn").onclick = () => review(false);
+                $("photoList").appendChild(el);
+            }
+            $("photoStatus").textContent = pending.empty ? "No selfies waiting." : "";
+        } catch (e) {
+            $("photoStatus").innerHTML = "<span class='text-red-400'>Failed: " + esc(fmtErr(e)) + "</span>";
+        }
+    }
 
     // ---- Growth dashboard ------------------------------------------------
     function snapNum(s, path) {

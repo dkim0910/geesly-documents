@@ -49,7 +49,38 @@
     </header>
 
     <main class="pt-16">
-        <section class="min-h-[70vh] flex items-center justify-center px-6 py-24">
+        <!-- geesly.net/invite/<code>: GitHub Pages serves this page for any
+             unknown path, so an invite link lands here when the app isn't
+             installed (with the app, Android App Links / iOS Universal Links
+             open it instead). The script below shows this section. -->
+        <section id="invite" class="hidden min-h-[70vh] flex items-center justify-center px-6 py-24">
+            <div class="max-w-xl text-center">
+                <img src="/lib/images/icon-192.png" alt="Geesly" width="72" height="72" class="h-16 w-16 rounded-2xl bg-logo object-contain mx-auto mb-6">
+                <h1 class="text-headline sm:text-display-sm text-fg mb-4">You're invited to Geesly</h1>
+                <p class="text-fg-muted leading-relaxed mb-8">
+                    Install Geesly and create your account. Then, within 30 days, open
+                    Settings &rarr; Invite friends and enter this code: you get 50 free Corns,
+                    and your friend gets 10 (for up to 10 friends a month).
+                </p>
+                <p class="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-2">Invite code</p>
+                <p id="inviteCode" class="text-5xl font-extrabold tracking-tighter text-primary-text mb-4 select-all"></p>
+                <button id="copyInvite" type="button" class="inline-flex items-center bg-surface hover:bg-surface-variant text-fg text-sm font-semibold px-6 py-3 rounded-full transition-colors mb-10">
+                    Copy code
+                </button>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://apps.apple.com/app/id6756942405" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-full transition-colors">
+                        App Store
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-full transition-colors">
+                        Google Play
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="notFound" class="min-h-[70vh] flex items-center justify-center px-6 py-24">
             <div class="max-w-xl text-center">
                 <p class="text-7xl sm:text-8xl font-extrabold tracking-tighter text-primary-text mb-4">404</p>
                 <h1 class="text-headline sm:text-display-sm text-fg mb-4">This page doesn't exist</h1>
@@ -82,6 +113,25 @@
             </div>
         </section>
     </main>
+
+    <script>
+    (function () {
+        var m = location.pathname.match(/^\/invite\/([A-Za-z0-9-]{4,12})\/?$/);
+        if (!m) return;
+        var code = m[1].replace(/-/g, '').toUpperCase();
+        document.title = 'You\'re invited to Geesly';
+        document.getElementById('inviteCode').textContent = code;
+        document.getElementById('invite').classList.remove('hidden');
+        document.getElementById('notFound').classList.add('hidden');
+        var btn = document.getElementById('copyInvite');
+        btn.addEventListener('click', function () {
+            var done = function () { btn.textContent = 'Copied'; };
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(code).then(done, function () {});
+            }
+        });
+    })();
+    </script>
 
     <footer class="border-t border-line-soft py-8">
         <div class="max-w-6xl mx-auto px-6 text-center">

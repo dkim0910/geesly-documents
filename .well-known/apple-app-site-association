@@ -6,7 +6,8 @@
         "components": [
           { "/": "/profile*", "comment": "Open a user profile in the app" },
           { "/": "/chat*", "comment": "Open a chat in the app" },
-          { "/": "/premium*", "comment": "Open the premium/purchase page in the app" }
+          { "/": "/premium*", "comment": "Open the premium/purchase page in the app" },
+          { "/": "/invite/*", "comment": "Open Invite friends with a friend's code" }
         ]
       }
     ]
