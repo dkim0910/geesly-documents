@@ -168,19 +168,19 @@
                 <h3>A. Information You Provide</h3>
                 <ul>
                     <li><strong>Account Credentials:</strong> Your email address and sign-in details from Google or Apple Sign-In. Your email address is never shown to other users. So that one person can't open a second account with the same address, we keep a one-way code of it (a SHA-256 hash) with your account; it is deleted with your account (except the invite-code record described in Section 7)</li>
-                    <li><strong>Profile Information:</strong> Name, public ID (username), age, date of birth, gender, photos (2-6 images), bio, interests, personality traits, MBTI type, and languages spoken</li>
-                    <li><strong>Demographics & Lifestyle:</strong> Job title, company, school, height, body type, education level, relationship intent, workout frequency, smoking and drinking habits, dietary preferences, religious beliefs, political views, zodiac sign, and race/ethnicity. Religious beliefs, political views, race/ethnicity and the gender you're interested in are sensitive details: they are optional, shown on your profile only if you add them, and you can remove them at any time</li>
+                    <li><strong>Profile Information:</strong> Name, public ID (username), age, date of birth, gender, photos (2-6 images), bio, answers to profile prompts, interests, personality traits, MBTI type (not currently shown to other users), and languages spoken</li>
+                    <li><strong>Demographics & Lifestyle:</strong> Job title, company, school, height, body type, education level, relationship intent, workout frequency, smoking and drinking habits, dietary preferences, religious beliefs, political views, and race/ethnicity. Your zodiac sign is worked out from your date of birth and shown on your profile. Religious beliefs, political views and race/ethnicity are sensitive details: they are optional, shown on your profile only if you add them, and you can remove them at any time. The gender you're interested in is sensitive too: you have to choose it (or "Everyone") because matching depends on it. It isn't shown on your profile, but see Section 3 for what other users' apps receive</li>
                     <li><strong>Preferences:</strong> Gender preference, age range, height range, preferred body styles, and other matching criteria</li>
                     <li><strong>User Content:</strong> Messages in chats (subject to spam detection filters) and Skein messages (short introduction messages, up to 140 characters, sent together with a "Skein" super-like)</li>
                     <li><strong>Phone Verification (optional):</strong> If you verify your phone number, we store the number, its country code and when it was verified. The verification code is sent by text message through Firebase Authentication (Google). Your number is never shown to other users &mdash; your profile only shows a verified badge. To apply blocks by phone number, we keep the verified number from Firebase Authentication in an internal index that the app can't read</li>
-                    <li><strong>Blocked Numbers:</strong> Phone numbers you choose to enter in the optional "Block by phone number" feature. These are stored in standardized (E.164) format with your account and used solely to hide you and the blocked person from each other's discovery feeds. Blocking by number only takes effect against users who have verified that phone number in the app. The people you block are not notified. The numbers stay on your account until you remove them or delete your account</li>
+                    <li><strong>Blocked Numbers:</strong> Phone numbers you choose to enter in the optional "Block by phone number" feature. These are stored in standardized (E.164) format with your account and used solely to hide you and the blocked person from each other in the app. Blocking by number only takes effect against users who have verified that phone number in the app. The people you block are not notified. Because a block works both ways, each person's app receives a list of the accounts it has to hide (without the reason or the number), so someone who examined their app's data could tell that a block exists between them and another account, and someone who blocks a number could tell which account that number belongs to. The numbers stay on your account until you remove them or delete your account</li>
                 </ul>
 
                 <h3>B. Information We Collect Automatically</h3>
                 <ul>
-                    <li><strong>Usage Data:</strong> Activity within the app including likes (4–5 stars), passes (1–3 stars), matches, chat invitations sent/received, profiles viewed, rating progress (earn 1 Corn per 12 ratings), hourly rating limits (6 per hour on free accounts), features used, and login times</li>
+                    <li><strong>Usage Data:</strong> Activity within the app including likes (4–5 stars), passes (1–2 stars), 3-star ratings (neither a like nor a pass), matches, chat invitations sent/received, profiles viewed, rating progress (earn 1 Corn per 12 ratings), hourly rating limits (6 per hour on free accounts), features used, and login times</li>
                     <li><strong>Device Information:</strong> Device model, operating system, IP address, device identifiers, mobile network information, and app version</li>
-                    <li><strong>Location Data:</strong> Your device's location, used to suggest nearby matches. We store it rounded to about 1 km (a 0.01&deg; grid), with its geohash (encoded location) &mdash; never your exact position. Matches are suggested within 300km (approximately 186 miles), closest first. People farther away are not shown. Users without location data may still be shown, after everyone nearby. Other users are shown your city and approximate distance, not your coordinates; turning off "Share location" in Settings → Privacy hides your city and distance from them. To show a city name, coordinates are looked up with your device's built-in location service (Apple or Google). You can revoke the location permission in device settings, though it will severely limit your visibility to other users</li>
+                    <li><strong>Location Data:</strong> Your device's location, used to suggest nearby matches and, if you turned on reminder notifications, to send them at a suitable local time. We store it rounded to about 1 km (a 0.01&deg; grid), with its geohash (encoded location) &mdash; never your exact position. Matches are suggested within 300km (approximately 186 miles), nearest first. People farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used, so people anywhere may be shown to you. Users without location data may still be shown, after everyone nearby. Other users are shown your city and approximate distance, not your coordinates; turning off "Share location" in Settings → Privacy hides your city and distance from them and stops updating your location (the last approximate location stays on your profile record and is still used to suggest you to people nearby). To show a city name, coordinates are looked up with your device's built-in location service (Apple or Google). You can revoke the location permission in device settings, though it will severely limit your visibility to other users</li>
                     <li><strong>Analytics:</strong> App performance data, crash reports, and usage patterns via Firebase Analytics (which includes Google Analytics) and Crashlytics (see Section 12)</li>
                     <li><strong>Notification Token:</strong> A push-notification token for your device, so we can send you notifications</li>
                     <li><strong>Invite Codes:</strong> Your personal invite code; how many friends used it this month and in total; and, if you entered a friend's code, which code and when. The friend is told that someone joined with their code, but not who</li>
@@ -198,7 +198,7 @@
                 <p>We use the information we collect to:</p>
                 <ul>
                     <li><strong>Provide the Service:</strong> Create your account, display your profile to other users, and facilitate messaging</li>
-                    <li><strong>Matchmaking:</strong> Show you people of the gender you're looking for within 300km, closest first. Anyone who sent you a Skein comes first; at the same distance, Premium members come next, then the profiles that best fit your preferences (age range, body type, height, shared interests and more), people who were active recently, and people whose rating score is similar to yours. Preferences change the order; they don't hide anyone</li>
+                    <li><strong>Matchmaking:</strong> Show you people of the gender you're looking for within 300km, nearest first, in distance ranges (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km). Anyone who sent you a Skein comes first; within the same distance range, Premium members come next, then the profiles with the best combined score for how well they fit your preferences (age range, body type and height), how much you have in common (interests, personality traits, smoking and drinking, religion, political views and education level), how recently they were active, and how close their rating score is to yours. These change the order; they don't hide anyone</li>
                     <li><strong>Safety & Moderation:</strong>
                         <ul>
                             <li>Check each message as it is sent for links, phone numbers and repeated spam</li>
@@ -212,7 +212,7 @@
                     <li><strong>Transactions:</strong> Process premium subscriptions and Corn purchases via app stores, manage virtual currency balances, and handle restore purchases</li>
                     <li><strong>Gamification:</strong> Track rating progress, award Corns for user engagement (1 Corn per 12 ratings), manage hourly rating limits (6 profiles per hour on free accounts), and unlock rate limit with 20 Corns</li>
                     <li><strong>Invite Codes:</strong> Credit 50 Corns to a new member who enters a friend's code and 10 Corns to that friend (up to 10 friends per month), and check that each account and each email address uses a code only once</li>
-                    <li><strong>Communications:</strong> Send push notifications and in-app alerts about matches, likes, Skeins, chat invitations, new messages, and when you can rate again. We use email (Gmail) only to send user reports and service statistics to our own team</li>
+                    <li><strong>Communications:</strong> Send push notifications and in-app alerts about matches, likes, Skeins, chat invitations (and whether yours were accepted or declined), new messages, invite-code rewards and when you can rate again, and &mdash; only if you opted in &mdash; reminder notifications (Section 13). We use email (Gmail) only to send user reports and service statistics to our own team</li>
                     <li><strong>Analytics:</strong> Track usage trends via Firebase Analytics to improve features, fix bugs, and optimize performance</li>
                     <li><strong>Advertising:</strong> Offer optional rewarded video ads through Google AdMob; watching one earns 1 Corn (see Section 12)</li>
                 </ul>
@@ -222,7 +222,7 @@
                 <h2>3. Information Sharing and Disclosure</h2>
                 <p>We do not sell your personal data. We share information only as follows:</p>
                 <ul>
-                    <li><strong>With Other Users:</strong> Your profile (photos, bio, interests and the details you add) is shown to other users for dating purposes, along with your age (not your date of birth) and your city and approximate distance unless you turn off location sharing. Your email address, phone number, exact date of birth, the people and numbers you've blocked, and your device's notification token are kept in a private part of your account that only you and our team can access. Messages are visible to you and your chat partner; the first 50 characters of a message also appear in the push notification sent to them</li>
+                    <li><strong>With Other Users:</strong> Your profile (photos, bio, interests and the details you add) is shown to other users for dating purposes, along with your age (not your date of birth), your zodiac sign, and your city and approximate distance unless you turn off location sharing. To show you to someone, their app downloads your public profile record. Besides what's on screen, that record contains your approximate location (about 1 km), the month and year you were born, the gender you're interested in, when you were last active, the profiles you've liked, passed on or matched with and who has liked you, your rating score, and whether you have Premium and until when. The app doesn't display these, but someone using modified software could read them. Your email address, phone number, exact date of birth, the people and numbers you've blocked, and your device's notification token are kept in a private part of your account that only you and our team can access. Messages are visible to you and your chat partner. Push notifications about another person show their public ID; a chat notification doesn't include the message, while a Skein notification shows the Skein's message</li>
                     <li><strong>Service Providers:</strong> We share data with trusted third parties including:
                         <ul>
                             <li>Google Firebase: Cloud hosting, Firestore database, Storage, Authentication (including phone verification by text message), Cloud Functions, Analytics, Crashlytics, Cloud Messaging (push notifications), Remote Config, and App Check for security</li>
@@ -244,11 +244,11 @@
                 <h2>4. Spam Detection and Message Filtering</h2>
                 <p><strong>Automatic Message Blocking:</strong> To protect users from spam and unwanted contact sharing, we automatically block messages that contain:</p>
                 <ul>
-                    <li><strong>URLs and Links:</strong> Any web addresses, domain names, or links (http://, https://, www., .com, .net, etc.)</li>
-                    <li><strong>Phone Numbers:</strong> All common phone number formats including international numbers</li>
+                    <li><strong>URLs and Links:</strong> Web addresses and links (http://, https://, www., and addresses ending in .com, .net, .kr and other common endings)</li>
+                    <li><strong>Phone Numbers:</strong> Common phone number formats, both international (+…) and national (for example 010-1234-5678)</li>
                     <li><strong>Repeated Spam:</strong> Sending the same message 5+ times in your last 10 messages</li>
                 </ul>
-                <p>These filters run in real-time before messages are sent. You'll receive a notification if your message is blocked.</p>
+                <p>These filters run in the app before a chat message or a Skein message is sent. You'll see a notice if your message is blocked.</p>
             </section>
 
             <section>
@@ -260,9 +260,9 @@
                 <ul>
                     <li><strong>Explicit Adult Content:</strong> Full nudity or sexually explicit material (bikini and swimwear are permitted)</li>
                     <li><strong>Violent Content:</strong> Images containing violence or weapons</li>
-                    <li><strong>Minor Detection:</strong> Images that may contain or depict minors (anyone under 18)</li>
-                    <li><strong>Spam/Promotional Content:</strong> QR codes, advertisements, promotional material, or commercial content</li>
-                    <li><strong>Stock Photos:</strong> Professional stock or watermark images that are not of you</li>
+                    <li><strong>Children:</strong> Images that appear to show children, based on the labels the analysis returns (such as child, baby or teenager)</li>
+                    <li><strong>Spam/Promotional Content:</strong> QR codes, barcodes, screenshots, posters, advertisements and other promotional material</li>
+                    <li><strong>Stock Photos:</strong> Images recognised as stock photography</li>
                 </ul>
 
                 <h3>B. How It Works</h3>
@@ -274,6 +274,7 @@
                     <li>You receive immediate feedback if an image is rejected, with the reason</li>
                     <li>Approved images are then uploaded to your profile</li>
                     <li>New and changed profile photos also enter a moderation queue and may additionally be reviewed by our moderation team</li>
+                    <li>If the analysis can't run because of a technical problem, a photo may be accepted without it; it still enters the moderation queue</li>
                 </ul>
 
                 <h3>C. Data Handling</h3>
@@ -303,8 +304,8 @@
                     <li><strong>Correction:</strong> Update your profile information via app settings at any time</li>
                     <li><strong>Deletion:</strong> Delete your account in the app: open Settings and tap Delete Account at the bottom. Your profile, photos, messages, matches and other account data are permanently deleted by our server-side deletion process, typically within seconds; the records listed under "Kept after deletion" in Section 7 are kept. If you signed in with Apple, the app also tells Apple to end Geesly's access to your Apple ID. Deleting your account does not cancel a subscription — cancel it in the App Store or Google Play</li>
                     <li><strong>Device Permissions:</strong> Revoke permissions for Location, Photos, or Notifications through your device settings at any time</li>
-                    <li><strong>Notification Preferences:</strong> Manage push notifications, alerts, vibration and marketing emails in Settings → Notifications</li>
-                    <li><strong>Privacy Settings:</strong> In Settings → Privacy you can hide your online status, turn on Incognito mode (you are hidden from discovery, and your likes don't notify anyone or create matches), and stop sharing your location</li>
+                    <li><strong>Notification Preferences:</strong> Manage push notifications, alerts, vibration, marketing emails, and reminders &amp; tips in Settings → Notifications</li>
+                    <li><strong>Privacy Settings:</strong> In Settings → Privacy you can hide your online status from other users' screens (your last-active time stays on your profile record, see Section 3), turn on Incognito mode (you are hidden from discovery, your likes don't notify anyone or create matches, and you can't send Skeins), and stop sharing your location (this hides your city and distance)</li>
                     <li><strong>Blocking:</strong> Block users to prevent them from seeing your profile or contacting you, or block people you know by their phone number</li>
                     <li><strong>Suspended Accounts:</strong> If your account is suspended you can't sign in, so email us to appeal or to have your data deleted</li>
                 </ul>
@@ -325,23 +326,24 @@
                             <li>Skein records, sent and received (including their messages)</li>
                             <li>Your invite code and the record of a code you entered</li>
                             <li>References in other users' matches, likes and blocked lists, including blocks by phone number</li>
-                            <li>Local app cache and SharedPreferences/UserDefaults</li>
+                            <li>The app's saved settings (SharedPreferences/UserDefaults) and cached photos on your device</li>
                         </ul>
                     </li>
                     <li><strong>Automatic Cleanup:</strong>
                         <ul>
                             <li>Notifications: Auto-deleted after 7 days</li>
-                            <li>Chat Invitations: Answered invitations are deleted after 7 days; pending invitations stay until they are answered</li>
-                            <li>Matches & Likes: Reset monthly (1st of each month), except matches with an active chat, blocked users, pending invitations and pending Skeins</li>
+                            <li>Chat Invitations: Answered invitations are deleted 7 days after they were sent or on the 1st of the month, whichever comes first; pending invitations stay until they are answered</li>
+                            <li>Matches & Likes: Reset monthly (1st of each month, 00:00 UTC), except matches with an active chat, blocked users, pending invitations and pending Skeins; chats without any messages are deleted then too. Passes (1–2 stars) are kept until you delete your account</li>
                             <li>Rating Progress: Tracked for Corn rewards, resets after earning</li>
                         </ul>
                     </li>
                     <li><strong>Kept after deletion:</strong> Some records are kept, including after you delete your account:
                         <ul>
                             <li>Reports and the conversation included with them, for as long as needed for safety investigations and legal purposes</li>
+                            <li>Push notifications already queued for other people (for example, that you liked them), until the 7-day cleanup</li>
                             <li>Records of purchases and rewarded-ad credits, for accounting and fraud prevention (Apple, Google and RevenueCat keep their own records too)</li>
                             <li>For accounts suspended or removed by our team, the email address, to prevent abuse</li>
-                            <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again. It can't be turned back into your address and isn't linked to your profile</li>
+                            <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again. It isn't linked to your profile, and your address can only be matched to it by someone who already knows the address</li>
                         </ul>
                     </li>
                     <li><strong>Suspended Accounts:</strong> Accounts suspended for spam or fake profiles stay suspended. Contact us if you believe this is a mistake</li>
@@ -355,7 +357,7 @@
                     <li>TLS/SSL encryption for all data in transit</li>
                     <li>Secure cloud infrastructure (Google Firebase with App Check)</li>
                     <li>Firebase Authentication for secure login</li>
-                    <li>Rate limiting in Cloud Functions (max 10 notifications per minute, max 3 reports per minute)</li>
+                    <li>Rate limiting in Cloud Functions (up to 10 notifications per minute to one person, and 3 report emails per minute from one reporter)</li>
                     <li>Spam detection filters to prevent malicious content</li>
                     <li>Automatic suspension of accounts that many different users report for spam or as fake</li>
                 </ul>
@@ -389,8 +391,8 @@
                 <p>We use Firebase Analytics (Google Analytics for Firebase) and Firebase Crashlytics to understand how the app is used and to fix problems. They collect:</p>
                 <ul>
                     <li>Device information and identifiers</li>
-                    <li>Usage patterns and feature engagement, such as screens opened and actions like rating, matching, unlocking or reporting (these events can include the anonymous user ID of the other profile involved)</li>
-                    <li>When you finish setting up your profile: your gender, age range, zodiac sign, number of photos, and up to five of your interests</li>
+                    <li>Usage patterns and feature engagement: screens opened, the steps of profile setup, language and appearance settings, and a few actions (rewinding a rating, sending a Skein, ending a chat and the reason chosen, and sharing or using an invite code). These events don't include other users' IDs</li>
+                    <li>When you finish setting up your profile: your gender, age range, zodiac sign, number of photos, whether you shared a location, and up to five of your interests</li>
                     <li>App performance and crash data (via Firebase Crashlytics)</li>
                     <li>Session duration and frequency</li>
                 </ul>
@@ -407,12 +409,13 @@
                         <ul>
                             <li>New matches (when you like each other)</li>
                             <li>Likes and Skeins (super-likes) received</li>
-                            <li>Chat invitations received</li>
+                            <li>Chat invitations received, and whether the ones you sent were accepted or declined</li>
                             <li>New messages in active chats</li>
                             <li>A friend joining with your invite code</li>
                         </ul>
                     </li>
-                    <li><strong>Reminders:</strong> A notification from the app itself when you can rate again after reaching the hourly limit</li>
+                    <li><strong>Reminders &amp; tips (only if you opt in):</strong> Up to 3 notifications a day, at about 11:00, 15:00 and 19:00 your local time (worked out from your approximate location), suggesting you open Geesly and rate profiles. They are advertising, so we send them only if you ticked the reminders box when signing in or turned on Settings → Notifications → Reminders &amp; tips, and you can turn them off there at any time; the app shows the date each time you agree or opt out. The sign-in box starts checked in some countries, and you can uncheck it before signing in; in South Korea, the EU/EEA and the UK it starts unchecked and you need to check it yourself. We don't send one while you're using the app, if you haven't shared a location, or if push notifications or alerts are off in Settings. In Korean, they begin with "(광고)" (advertisement) and say how to opt out</li>
+                    <li><strong>Rating reminder:</strong> A notification from the app itself when you can rate again after reaching the hourly limit</li>
                     <li><strong>Marketing Emails:</strong> Only if you agreed at sign-up or turned them on in Settings → Notifications → Email Marketing, which you can turn off at any time. The sign-up checkbox starts checked in some countries, and you can uncheck it before signing in; in South Korea, the EU/EEA and the UK it starts unchecked and you need to check it yourself</li>
                 </ul>
                 <p>You can manage push notification and alert preferences in Settings → Notifications.</p>
@@ -451,7 +454,7 @@
                 <ul>
                     <li><strong>Contract Performance:</strong> To provide dating and matchmaking services</li>
                     <li><strong>Legitimate Interests:</strong> To improve services, prevent fraud, detect spam, ensure user safety, and maintain security</li>
-                    <li><strong>Consent:</strong> For optional features such as phone verification, location services, the sensitive profile details you choose to add (Section 1A), and marketing emails</li>
+                    <li><strong>Consent:</strong> For optional features such as phone verification, location services, the sensitive profile details you choose to add (Section 1A), marketing emails, and reminder notifications</li>
                     <li><strong>Legal Obligations:</strong> To comply with laws, respond to legal requests, and protect rights</li>
                 </ul>
             </section>
@@ -463,7 +466,7 @@
                     <li><strong>Encrypted in transit:</strong> Using TLS/SSL (Firebase default)</li>
                     <li><strong>Stored securely:</strong> On Firebase Firestore servers</li>
                     <li><strong>Filtered for spam:</strong> URLs, phone numbers, and repeated messages are blocked before sending</li>
-                    <li><strong>Accessible by:</strong> You and your chat partner. A short preview (up to 50 characters) appears in your partner's push notification, and our team sees a conversation only when it is reported</li>
+                    <li><strong>Accessible by:</strong> You and your chat partner. Chat push notifications don't include the message (a Skein notification shows the Skein's message), and our team sees a conversation only when it is reported</li>
                     <li><strong>Limited to 200 characters:</strong> Per message</li>
                     <li><strong>Subject to review:</strong> If reported by users (a report made from the chat includes the last 20 messages)</li>
                     <li><strong>Deleted when:</strong> Either user deletes their account, blocks the other user, or ends the chat (copies included in a report are kept, see Section 7)</li>
@@ -481,7 +484,7 @@
                     <li>1 Corn per 12 profile ratings</li>
                     <li>1 Corn per rewarded video ad watched (optional)</li>
                     <li>7 Corns for rating the app (one time)</li>
-                    <li>Bonus Corns with premium subscriptions</li>
+                    <li>Bonus Corns with the first paid period of a premium subscription (not during a free trial)</li>
                 </ul>
                 <h3>Using Corns:</h3>
                 <ul>
