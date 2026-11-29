@@ -297,18 +297,18 @@
                 <ul>
                     <li><strong>Explicit Adult Content:</strong> Full nudity or sexually explicit material (bikini and swimwear are permitted)</li>
                     <li><strong>Violent Content:</strong> Images depicting violence or weapons</li>
-                    <li><strong>Minors:</strong> Any images containing or depicting persons under 18 years of age</li>
-                    <li><strong>Spam/Promotional Content:</strong> QR codes, advertisements, barcodes, promotional material, or commercial content</li>
-                    <li><strong>Stock Photos:</strong> Professional stock images that are not of you</li>
+                    <li><strong>Children:</strong> Images that appear to show children, based on the labels the analysis returns</li>
+                    <li><strong>Spam/Promotional Content:</strong> QR codes, barcodes, screenshots, posters, advertisements and other promotional material</li>
+                    <li><strong>Stock Photos:</strong> Images recognised as stock photography</li>
                 </ul>
-                <p>You will receive immediate feedback if your image is rejected, along with the reason. This scanning is performed in real-time during upload to protect our community and ensure compliance with our policies. By uploading images, you consent to this automated analysis.</p>
+                <p>You will receive immediate feedback if your image is rejected, along with the reason. This scanning is performed in real-time during upload to protect our community and ensure compliance with our policies. Automated analysis can miss things: if it can't run because of a technical problem, a photo may be accepted without it, and every new or changed photo also enters our moderation queue. The rules in Section 4 apply to every photo, whether or not the scan catches it. By uploading images, you consent to this automated analysis.</p>
 
                 <h3>B. Automatic Spam Detection</h3>
-                <p>Messages are automatically blocked if they contain:</p>
+                <p>Chat messages and Skein messages are automatically blocked if they contain:</p>
                 <ul>
-                    <li><strong>URLs/Links:</strong> Any web addresses or links</li>
-                    <li><strong>Phone Numbers:</strong> Any phone number in any format</li>
-                    <li><strong>Repeated Spam:</strong> Same message sent 5+ times</li>
+                    <li><strong>URLs/Links:</strong> Web addresses and links</li>
+                    <li><strong>Phone Numbers:</strong> Phone numbers in common formats</li>
+                    <li><strong>Repeated Spam:</strong> Same message sent 5+ times in your last 10</li>
                 </ul>
                 <p>You will receive an error notification explaining why your message was blocked.</p>
 
@@ -349,13 +349,13 @@
                 <h3>How It Works:</h3>
                 <ul>
                     <li><strong>4 or 5 Stars = Like:</strong> The other user can see that someone liked them and you appear in their Favorites; when you both like each other, it's an automatic match</li>
-                    <li><strong>3 Stars = Maybe:</strong> Neither a like nor a pass; the profile moves to your "seen users" list</li>
-                    <li><strong>1–2 Stars = Pass:</strong> The profile won't be shown to you again</li>
-                    <li><strong>Skein (Super-Like):</strong> Premium users can send a Skein — a super-like with a short message — which puts them at the very top of the recipient's feed until acted on. If the recipient already liked them, it's an instant match and the message starts the chat. You can send one Skein per person, and not to someone you've matched with or who is blocked</li>
+                    <li><strong>3 Stars = Maybe:</strong> Neither a like nor a pass; the profile is marked as seen and can come back after the monthly reset</li>
+                    <li><strong>1–2 Stars = Pass:</strong> The profile won't be shown to you again, unless that person sends you a Skein</li>
+                    <li><strong>Skein (Super-Like):</strong> Skeins come with Premium (Section 8), and a balance left after Premium ends can still be used. A Skein is a super-like with a short message that puts the sender at the very top of the recipient's feed, at any distance, until acted on. If the recipient already liked them, it's an instant match and the message starts the chat. You can send one Skein per person, not to someone you've matched with or who is blocked, and not while Incognito is on</li>
                     <li><strong>Rewind:</strong> Premium users can undo their previous rating and re-rate that profile (not available once a match has formed)</li>
                     <li><strong>User Score:</strong> Each like you receive adds a point and each pass (1–2 stars) removes one; people with a score similar to yours rank higher in your feed</li>
-                    <li><strong>Incognito:</strong> In Settings → Privacy you can hide from discovery; while Incognito is on, your likes don't notify anyone or create matches</li>
-                    <li><strong>Distance Ranking:</strong> Profiles are shown within 300km (186 miles), closest first; people farther away are not shown</li>
+                    <li><strong>Incognito:</strong> In Settings → Privacy you can hide from discovery; while Incognito is on, your likes don't notify anyone or create matches, and you can't send Skeins</li>
+                    <li><strong>Distance Ranking:</strong> Profiles are shown within 300km (186 miles), nearest distance range first (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km); people farther away are not shown. If you haven't shared a location yourself, distance can't be used and people anywhere may be shown</li>
                     <li><strong>Location Ranking:</strong> Users without location data are shown last</li>
                 </ul>
 
@@ -363,18 +363,17 @@
                 <p>Profiles you see are determined by:</p>
                 <ul>
                     <li>The gender you're looking for (other genders aren't shown)</li>
-                    <li>Distance, closest first; at the same distance, Premium members come first</li>
-                    <li>How well a profile fits your preferences (age range, height, body type, shared interests and more) — these change the order, not who can appear</li>
-                    <li>Location proximity (within 300km limit)</li>
-                    <li>Recent activity, and a rating score similar to yours</li>
-                    <li>Users you haven't seen before</li>
+                    <li>Distance range, nearest first; within the same range, Premium members come first</li>
+                    <li>A combined score for how well a profile fits your preferences (age range, height, body type), what you have in common (interests, personality traits, smoking and drinking, religion, political views, education level), recent activity, and a rating score similar to yours — this changes the order, not who can appear</li>
+                    <li>Location proximity (within 300km limit, when you've shared a location)</li>
+                    <li>Users you haven't rated yet (profiles you rated 3 or more stars can come back after the monthly reset)</li>
                 </ul>
 
                 <h3>Limitations:</h3>
                 <ul>
                     <li><strong>Hourly Limit:</strong> 6 profile ratings per hour on a free account; Premium members have no hourly limit</li>
                     <li><strong>Unlock Limit:</strong> Spend 20 Corns to rate 6 more profiles immediately</li>
-                    <li><strong>Monthly Reset:</strong> On the 1st of each month, your likes, the list of people who liked you, your seen users, and matches without any messages are reset. Matches with an active chat, pending chat invitations, pending Skeins, blocked users, and profiles you passed on (1–2 stars) stay as they are. Corns and Skeins are not affected</li>
+                    <li><strong>Monthly Reset:</strong> On the 1st of each month (00:00 UTC), your likes, the list of people who liked you, your seen users, and matches without any messages are reset, and chats without messages and answered chat invitations are deleted. Matches with an active chat, pending chat invitations, pending Skeins, blocked users, and profiles you passed on (1–2 stars) stay as they are. Corns and Skeins are not affected</li>
                     <li><strong>No Guarantees:</strong> Geesly does not guarantee matches, connections, or relationship outcomes</li>
                 </ul>
             </section>
@@ -390,7 +389,7 @@
                     <li>1 Corn per 12 profile ratings</li>
                     <li>1 Corn per rewarded video ad watched (optional; ads are served by Google AdMob, and the Corn is credited once the ad network confirms the view)</li>
                     <li>7 Corns for rating the app (one time)</li>
-                    <li>Bonus Corns with premium subscriptions</li>
+                    <li>Bonus Corns with the first paid period of a premium subscription</li>
                     <li>Purchase Corns via in-app purchases</li>
                 </ul>
 
@@ -438,13 +437,14 @@
                 <p>Geesly offers premium subscriptions with benefits including:</p>
                 <ul>
                     <li>Unlimited ratings (no hourly limit)</li>
+                    <li>See who likes you: the people who liked you are shown unblurred in Favorites and named in Alerts</li>
                     <li>Unlimited chat unlocks</li>
                     <li>Unlimited profile views</li>
-                                        <li>Send unlimited chat invitations</li>
-                    <li>Bonus Corns with each paid period (not during a free trial)</li>
+                    <li>Send unlimited chat invitations</li>
+                    <li>Bonus Corns with your first paid period (not during a free trial)</li>
                     <li>Skeins (super-likes with a message) each billing period: 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year)</li>
                     <li>Rewind: undo your previous rating and re-rate that profile</li>
-                    <li>Priority placement: shown first among people at the same distance</li>
+                    <li>Priority placement: shown first among people in the same distance range</li>
                 </ul>
 
                 <h3>B. Auto-Renewal</h3>
@@ -509,7 +509,7 @@
                     <li><strong>End Chat:</strong> Remove match and delete all messages</li>
                     <li><strong>Block User:</strong> Prevents all future contact and deletes messages</li>
                     <li><strong>Block by Phone Number:</strong> Hide people you know by entering their number (after verifying your own). Only enter numbers you are lawfully entitled to use. Blocking works only against users who have verified that number, and they are not notified</li>
-                    <li><strong>Report User:</strong> Flag inappropriate behavior (includes last 20 messages)</li>
+                    <li><strong>Report User:</strong> Flag inappropriate behavior (a report made from the chat includes the last 20 messages)</li>
                 </ul>
 
                 <h3>Message Retention:</h3>
@@ -532,7 +532,7 @@
                     <li>Chat messages and conversations</li>
                     <li>Chat unlock records</li>
                     <li>Your presence in other users' blocked lists</li>
-                    <li>Local app cache and preferences</li>
+                    <li>Saved settings and cached photos on your device</li>
                     <li>Match and like data</li>
                     <li>Rating history</li>
                     <li>Corn balance (forfeited, no refund)</li>
@@ -553,7 +553,8 @@
                     <li>User reports, including any conversation included with them, for as long as needed for safety and legal purposes</li>
                     <li>Payment transaction records (as required by law)</li>
                     <li>Blacklist records for banned users</li>
-                    <li>Aggregated, anonymized analytics data</li>
+                    <li>Analytics data, which isn't linked to your account</li>
+                    <li>Push notifications already queued for other people, until the 7-day cleanup</li>
                 </ul>
             </section>
 
