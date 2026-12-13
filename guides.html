@@ -2,7 +2,6 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-7400069037778721">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FW6NKFV3N"></script>
     <script>
@@ -10,6 +9,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-4FW6NKFV3N');
+      // Taps on the App Store and Google Play buttons
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="apps.apple.com/"], a[href*="play.google.com/store/apps"]');
+        if (a) gtag('event', 'store_click', { store: a.href.indexOf('apps.apple.com') > -1 ? 'app_store' : 'google_play' });
+      });
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dating Tips & Advice — Geesly Dating App</title>
@@ -99,10 +103,6 @@
     }
     </script>
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7400069037778721"
-         crossorigin="anonymous"></script>
-
     <link rel="stylesheet" href="/lib/tailwind.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,7 +129,7 @@
                 <a href="safety.html" class="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Safety</a>
                 <a href="guides.html" class="text-sm font-semibold text-fg transition-colors">Guides</a>
                 <div class="flex items-center gap-2">
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dguides" target="_blank" rel="noopener noreferrer"
                        aria-label="Get it on Google Play"
                        class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-colors">
                         <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
@@ -206,20 +206,6 @@
         </div>
       </article>
 
-      <!-- In-article ad: sits between real article content (manual unit, not Auto Ads).
-           Replace data-ad-slot with the In-article unit ID from your AdSense dashboard. -->
-      <div class="max-w-4xl mx-auto px-6 py-4">
-          <ins class="adsbygoogle"
-               style="display:block; text-align:center;"
-               data-ad-layout="in-article"
-               data-ad-format="fluid"
-               data-ad-client="ca-pub-7400069037778721"
-               data-ad-slot="REPLACE_WITH_IN_ARTICLE_SLOT_ID"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-      </div>
-
       <!-- Article 2: First Date Tips -->
       <article class="py-20" id="first-date">
         <div class="max-w-4xl mx-auto px-6">
@@ -253,20 +239,6 @@
             </div>
         </div>
       </article>
-
-      <!-- In-article ad: sits between real article content (manual unit, not Auto Ads).
-           Replace data-ad-slot with the In-article unit ID from your AdSense dashboard. -->
-      <div class="max-w-4xl mx-auto px-6 py-4">
-          <ins class="adsbygoogle"
-               style="display:block; text-align:center;"
-               data-ad-layout="in-article"
-               data-ad-format="fluid"
-               data-ad-client="ca-pub-7400069037778721"
-               data-ad-slot="REPLACE_WITH_IN_ARTICLE_SLOT_ID"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-      </div>
 
       <!-- Article 3: Maximizing Your Matches -->
       <article class="py-20" id="maximize-matches">
@@ -360,7 +332,7 @@
             <h2 class="text-headline sm:text-display text-fg mb-6">Put These Tips Into Practice</h2>
             <p class="text-lg text-fg-muted mb-10">Download Geesly and start building real connections today. It's free.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dguides" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center justify-center gap-5 px-7 py-4 rounded-full bg-primary hover:bg-primary-dark text-on-primary font-bold transition-colors w-full sm:w-64">
                     Download on Google Play
                 </a>

@@ -2,7 +2,6 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-7400069037778721">
     <!-- Naver Search Advisor ownership tag (added 2026-12-05). It is Naver's only proof that we own the site: keep it. -->
     <meta name="naver-site-verification" content="0c6cb1566b1caffbb4089b1983a57fdece4d2933" />
     <!-- Google tag (gtag.js) -->
@@ -12,10 +11,12 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-4FW6NKFV3N');
+      // Taps on the App Store and Google Play buttons
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="apps.apple.com/"], a[href*="play.google.com/store/apps"]');
+        if (a) gtag('event', 'store_click', { store: a.href.indexOf('apps.apple.com') > -1 ? 'app_store' : 'google_play' });
+      });
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7400069037778721"
-         crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geesly — Dating App | Meet People & Find Real Matches</title>
     <meta name="description" content="Free dating app built on a 5-star rating system — rate profiles, match with people nearby, and start chatting. Download Geesly free on Android and iOS.">
@@ -273,7 +274,7 @@
             <a href="safety.html" class="hidden sm:block text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Safety</a>
             <a href="guides.html" class="hidden sm:block text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Guides</a>
             <div class="flex items-center gap-2">
-                <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener noreferrer"
                    aria-label="Get it on Google Play"
                    class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-colors">
                     <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
@@ -318,7 +319,7 @@
 
             <!-- Download Buttons -->
             <div class="flex flex-col sm:flex-row gap-4">
-                <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center justify-center gap-5 px-7 py-4 rounded-full bg-primary hover:bg-primary-dark text-on-primary font-bold text-base transition-colors w-full sm:w-52">
                     <svg fill="currentColor" viewBox="0 0 24 24" class="w-8 h-8 shrink-0">
                         <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
@@ -771,7 +772,7 @@
         <p class="text-xl text-fg-muted mb-12 max-w-xl mx-auto">Join 17,000+ people already finding real connections on Geesly. Free to download, free to match.</p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+            <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-5 px-8 py-5 rounded-full bg-primary hover:bg-primary-dark text-on-primary font-bold text-lg transition-colors w-full sm:w-64">
                 <svg fill="currentColor" viewBox="0 0 24 24" class="w-8 h-8 shrink-0">
                     <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>

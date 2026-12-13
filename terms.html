@@ -2,7 +2,6 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-7400069037778721">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FW6NKFV3N"></script>
     <script>
@@ -10,10 +9,12 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-4FW6NKFV3N');
+      // Taps on the App Store and Google Play buttons
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="apps.apple.com/"], a[href*="play.google.com/store/apps"]');
+        if (a) gtag('event', 'store_click', { store: a.href.indexOf('apps.apple.com') > -1 ? 'app_store' : 'google_play' });
+      });
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7400069037778721"
-         crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Service — Geesly Dating App</title>
     <meta name="description" content="Read Geesly's Terms of Service. Understand the rules, community guidelines, and your rights when using our free dating app on Android and iOS.">
@@ -116,7 +117,7 @@
                 <a href="privacy.html" class="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Privacy</a>
                 <a href="terms.html" class="text-sm font-semibold text-fg transition-colors">Terms</a>
                 <div class="flex items-center gap-2">
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dterms" target="_blank" rel="noopener noreferrer"
                        aria-label="Get it on Google Play"
                        class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-colors">
                         <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
