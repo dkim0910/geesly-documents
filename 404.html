@@ -2,7 +2,6 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-7400069037778721">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FW6NKFV3N"></script>
     <script>
@@ -10,6 +9,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-4FW6NKFV3N');
+      // Taps on the App Store and Google Play buttons
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="apps.apple.com/"], a[href*="play.google.com/store/apps"]');
+        if (a) gtag('event', 'store_click', { store: a.href.indexOf('apps.apple.com') > -1 ? 'app_store' : 'google_play' });
+      });
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Not Found — Geesly</title>
@@ -72,7 +76,7 @@
                        class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-full transition-colors">
                         App Store
                     </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dnot_found" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-full transition-colors">
                         Google Play
                     </a>
@@ -93,7 +97,7 @@
                     <a href="/" class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-full transition-colors">
                         Back to home
                     </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm" target="_blank" rel="noopener noreferrer"
+                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dnot_found" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center bg-surface hover:bg-surface-variant text-fg text-sm font-semibold px-6 py-3 rounded-full transition-colors">
                         Get the app
                     </a>
