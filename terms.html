@@ -61,7 +61,7 @@
       "inLanguage": "en-US",
       "isPartOf": { "@type": "WebSite", "name": "Geesly", "url": "https://geesly.net" },
       "publisher": { "@type": "Organization", "name": "Geesly", "url": "https://geesly.net" },
-      "dateModified": "2026-11-22"
+      "dateModified": "2026-12-12"
     }
     </script>
     <link rel="stylesheet" href="/lib/tailwind.css">
@@ -354,21 +354,24 @@
                     <li><strong>4 or 5 Stars = Like:</strong> The other user can see that someone liked them and you appear in their Favorites; when you both like each other, it's an automatic match</li>
                     <li><strong>3 Stars = Maybe:</strong> Neither a like nor a pass; the profile is marked as seen and can come back after the monthly reset</li>
                     <li><strong>1–2 Stars = Pass:</strong> The profile won't be shown to you again, unless that person sends you a Skein</li>
-                    <li><strong>Skein (Super-Like):</strong> Skeins come with Premium (Section 8), and a balance left after Premium ends can still be used. A Skein is a super-like with a short message that puts the sender at the very top of the recipient's feed, at any distance, until acted on. If the recipient already liked them, it's an instant match and the message starts the chat. You can send one Skein per person, not to someone you've matched with or who is blocked, and not while Incognito is on</li>
+                    <li><strong>Skein (Super-Like):</strong> Skeins come with Premium (Section 8), and a balance left after Premium ends can still be used. A Skein is a super-like with a short message that puts the sender at the very top of the recipient's feed, at any distance or age, until acted on. If the recipient already liked them, it's an instant match and the message starts the chat. You can send one Skein per person, not to someone you've matched with or who is blocked, and not while Incognito is on</li>
                     <li><strong>Rewind:</strong> Premium users can undo their previous rating and re-rate that profile (not available once a match has formed)</li>
                     <li><strong>User Score:</strong> Each like you receive adds a point and each pass (1–2 stars) removes one; people with a score similar to yours rank higher in your feed</li>
                     <li><strong>Incognito:</strong> In Settings → Privacy you can hide from discovery; while Incognito is on, your likes don't notify anyone or create matches, and you can't send Skeins</li>
-                    <li><strong>Distance Ranking:</strong> Profiles are shown within the maximum distance you set in Settings → Discovery (up to 300km / 186 miles; 300km until you change it), nearest distance range first (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km); people farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used and people anywhere may be shown</li>
+                    <li><strong>Distance Ranking:</strong> Profiles are shown within the maximum distance you set in Settings → Discovery (up to 320km, or 200 miles if you use miles; the most until you change it) plus 50km (about 31 miles), nearest distance range first (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km, then beyond 300 km); people farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used and people anywhere may be shown</li>
                     <li><strong>Location Ranking:</strong> Users without location data are shown last</li>
+                    <li><strong>Age Range:</strong> People more than 5 years outside your age range are not shown, except someone who sent you a Skein; people inside it come before the rest. Until you set a range in Settings → Discovery, it runs from 5 years younger to 10 years older than you</li>
+                    <li><strong>Likes First:</strong> People who already liked you come right after anyone who sent you a Skein, so liking them back makes a match straight away</li>
                 </ul>
 
                 <h3>Matching Algorithm:</h3>
                 <p>Profiles you see are determined by:</p>
                 <ul>
                     <li>The gender you're looking for (other genders aren't shown)</li>
-                    <li>Distance range, nearest first; within the same range, Premium members come first</li>
-                    <li>A combined score for how well a profile fits your preferences (age range, height, body type), what you have in common (interests, personality traits, smoking and drinking, religion, political views, education level), recent activity, and a rating score similar to yours — this changes the order, not who can appear</li>
-                    <li>Location proximity (within your maximum distance, when you've shared a location)</li>
+                    <li>People who already liked you first (after Skeins), then distance range, nearest first; within the same range, Premium members come first</li>
+                    <li>Your age range (until you set one: 5 years younger to 10 years older than you), plus 5 years either side</li>
+                    <li>A combined score for how well a profile fits your preferences (age range, closest to it first, height, body type), what you have in common (interests, personality traits, smoking and drinking, religion, political views, education level), recent activity, and a rating score similar to yours — this changes the order, not who can appear</li>
+                    <li>Location proximity (within your maximum distance plus 50km, when you've shared a location)</li>
                     <li>Users you haven't rated yet (profiles you rated 3 or more stars can come back after the monthly reset)</li>
                 </ul>
 
