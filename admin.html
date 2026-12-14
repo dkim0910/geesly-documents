@@ -221,6 +221,16 @@
         .btn-danger:hover:not(:disabled) { background: rgb(var(--c-danger)); border-color: transparent; color: rgb(var(--c-page)); }
         .btn-ghost { border-color: transparent; color: rgb(var(--c-fg-muted)); }
 
+        /* A click that is being worked on: a spinner on the button itself,
+           which stays disabled, at full strength, until the work ends. */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        button.is-busy:disabled { opacity: 1; cursor: progress; }
+        .btn.is-busy::before {
+            content: ""; flex: none; width: 13px; height: 13px;
+            border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
         .seg {
             display: inline-flex; padding: 3px; gap: 2px;
             border: 1px solid var(--c-line-soft); border-radius: 999px;
@@ -409,6 +419,11 @@
         .photos-app .ph.xs { --ph-h: 240px; }
         .photos-app .ph > a { height: 100%; }
         .photos-app .ph img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+        /* The verification selfie is not a profile photo and the app never
+           shows it: it stays whole, so the pose being checked is never cut off. */
+        .photos-app .ph.is-selfie { --ph-h: 320px; width: auto; height: auto; aspect-ratio: auto; min-width: 140px; }
+        .photos-app .ph.is-selfie > a { height: auto; }
+        .photos-app .ph.is-selfie img { width: auto; height: var(--ph-h); max-width: 100%; object-fit: contain; }
         .ph > a { display: block; }
         .ph img {
             display: block; height: var(--ph-h); width: auto; max-width: 100%;
@@ -430,10 +445,24 @@
         .ph.is-broken img { visibility: hidden; }   /* no browser broken-image icon */
         .ph-del {
             position: absolute; top: 8px; right: 8px; width: 32px; height: 32px;
-            display: grid; place-items: center;
-            border: 0; border-radius: 50%;
-            background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 20px; line-height: 1;
+            padding: 0; border: 0; border-radius: 50%;
+            background: rgba(0, 0, 0, 0.62); color: #fff;
             transition: background 0.15s;
+        }
+        /* The cross is two drawn bars. (The "×" character sits low and to one
+           side of its own box, so it was never in the middle of the circle.) */
+        .ph-del::before, .ph-del::after {
+            content: ""; position: absolute; top: 50%; left: 50%;
+            width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 1px;
+            background: currentColor;
+        }
+        .ph-del::before { transform: rotate(45deg); }
+        .ph-del::after { transform: rotate(-45deg); }
+        .ph-del.is-busy::before { display: none; }
+        .ph-del.is-busy::after {
+            width: 16px; height: 16px; margin: -8px 0 0 -8px;
+            border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+            background: none; transform: none; animation: spin 0.7s linear infinite;
         }
         .ph-del:hover:not(:disabled) { background: rgb(var(--c-danger)); }
         .photos-divider { align-self: stretch; width: 1px; background: var(--c-line-soft); }
@@ -609,6 +638,7 @@
                One to a row made a single profile three screens long. */
             .photos-app .ph { width: calc(50% - 5px); height: auto; }
             .photos-app .ph.sm, .photos-app .ph.xs { width: calc((100% - 20px) / 3); height: auto; }
+            .photos-app .ph.is-selfie { --ph-h: 260px; }
             .photos-divider { display: none; }
             .actions .btn { flex: 1 1 auto; }
             /* A moderation card's six actions, in order of weight: the
@@ -621,6 +651,11 @@
             .mcard .appBtn, .mcard .refreshBtn, .mcard .skipBtn { grid-column: span 2; border-color: var(--c-line); }
             .cu-filters .seg { width: 100%; }
             .lbl-long { display: none; }
+            /* Review: two even columns. Approve gets its own row, and the
+               reason sits beside the Reject it belongs to. */
+            .item .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+            .item .okBtn { grid-column: 1 / -1; }
+            .item .select { width: 100%; min-width: 0; }
         }
         @media (max-width: 350px) {
             .mcard .banBtn, .mcard .delBtn { grid-column: span 6; }
@@ -901,8 +936,8 @@
 
             <!-- Deleted but fine: login intact, so they re-onboard on the same uid. -->
             <div class="card panel">
-                <h2 class="panel-title">Deleted, will re-onboard normally</h2>
-                <p class="panel-sub">Wiped accounts whose login still works. Next time they open the app they land on onboarding with the same account. Nothing to do.</p>
+                <h2 id="auditWipedTitle" class="panel-title">Deleted, will re-onboard normally</h2>
+                <p id="auditWipedSub" class="panel-sub">Wiped accounts whose login still works. Next time they open the app they land on onboarding with the same account. Nothing to do.</p>
                 <div id="auditWiped" class="rows panel-body"></div>
             </div>
 
@@ -1157,7 +1192,7 @@
         });
     });
 
-    $("refreshReview").onclick = () => loadReview();
+    $("refreshReview").onclick = () => { loadReview(); spinUntil($("refreshReview"), () => !revBusy); };
 
     // ---- Review: held profiles + photo verification -----------------------
     // Pose keys as in functions/photo_verification.js (POSES).
@@ -1169,6 +1204,21 @@
         openHand: "Open hand next to the face",
         pointUp: "Pointing up with one finger next to the face",
     };
+
+    // A photo that fails to load says so on its tile, wherever it is drawn.
+    // (Tiles with a handler of their own, on the moderation cards, in the
+    // Users list and in App view, deal with it themselves. `error` does not
+    // bubble, hence the capture.)
+    document.addEventListener("error", (e) => {
+        const img = e.target;
+        if (!(img instanceof HTMLImageElement) || img.onerror) return;
+        const tile = img.closest(".ph");
+        if (!tile || tile.classList.contains("is-broken")) return;
+        tile.classList.add("is-broken");
+        const flag = tile.querySelector(".ph-flag");
+        if (flag) flag.textContent += " · NOT FOUND";
+        else tile.insertAdjacentHTML("beforeend", "<span class='ph-flag'>NOT FOUND</span>");
+    }, true);
 
     function photoStrip(u) {
         const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
@@ -1221,13 +1271,20 @@
                     </div>
                     <div class="photos">${photoStrip(u)}</div>`;
                 el.querySelector(".relBtn").onclick = async () => {
+                    const btn = el.querySelector(".relBtn");
+                    setBusy(btn, "Releasing…");
+                    const free = holdOthers(el, btn);
                     try {
                         await db.collection("users").doc(doc.id).update({
                             reviewHold: false,
                             reviewHoldClearedAtCount: Number(u.reviewHoldReports) || 0,
                         });
                         el.remove();
-                    } catch (e) { alert("Release failed: " + fmtErr(e)); }
+                    } catch (e) {
+                        free();
+                        clearBusy(btn);
+                        alert("Release failed: " + fmtErr(e));
+                    }
                 };
                 el.querySelector(".banBtn").onclick = () => blacklist(doc.id, u.publicId || doc.id, el);
                 return el;
@@ -1282,7 +1339,9 @@
                         ${photoStrip(u)}
                     </div>`;
                 const review = async (approve) => {
-                    el.querySelectorAll("button").forEach((b) => (b.disabled = true));
+                    const btn = el.querySelector(approve ? ".okBtn" : ".noBtn");
+                    setBusy(btn, approve ? "Approving…" : "Rejecting…");
+                    const free = holdOthers(el, btn);
                     try {
                         await functions.httpsCallable("adminReviewPhotoVerification")({
                             uid: doc.id, approve,
@@ -1290,7 +1349,8 @@
                         });
                         el.remove();
                     } catch (e) {
-                        el.querySelectorAll("button").forEach((b) => (b.disabled = false));
+                        free();
+                        clearBusy(btn);
                         alert("Review failed: " + fmtErr(e));
                     }
                 };
@@ -2306,6 +2366,10 @@
     // ---- Image moderation ------------------------------------------------
     let modCursor = null;
     let modBusy = false;
+    // Counts the resets (Refresh, a filter). A page that was asked for before
+    // a reset belongs to the old list and is thrown away when it arrives:
+    // kept, it moved the new list's cursor past the profiles before it.
+    let modGen = 0;
     let modHasMore = true;
     let modLoaded = false; // moderation tab lazy-loaded on first open
     let modGender = "all"; // "all" | "Male" | "Female"
@@ -2321,6 +2385,7 @@
     // Users tab state.
     let usrCursor = null;
     let usrBusy = false;
+    let usrGen = 0;   // as modGen, for the Users list
     let usrHasMore = true;
     let usrLoaded = false; // users tab lazy-loaded on first open
     let usrChecked = 0;    // rows loaded + image-checked so far
@@ -2328,17 +2393,20 @@
     const USR_PAGE = 50;
 
     $("onlyUnreviewed").onchange = () => resetModeration();
-    $("refreshGrowth").onclick = () => { loadGrowth(true); loadCountries(true); };
-    $("refreshMod").onclick = () => resetModeration();
-    $("refreshUsers").onclick = () => resetUsers();
+    $("refreshGrowth").onclick = () => {
+        let pending = true;
+        Promise.allSettled([loadGrowth(true), loadCountries(true)]).then(() => (pending = false));
+        spinUntil($("refreshGrowth"), () => !pending && !ctyBusy);
+    };
+    $("refreshMod").onclick = () => { resetModeration(); spinUntil($("refreshMod"), () => !modBusy); };
+    $("refreshUsers").onclick = () => { resetUsers(); spinUntil($("refreshUsers"), () => !usrBusy); };
 
     // Bulk delete accounts with fewer than 2 photos (broken/moderated-out), keeping
     // the email. Age-guarded server-side so in-progress signups aren't touched.
     $("cleanupNoImagesBtn").onclick = async () => {
         const btn = $("cleanupNoImagesBtn");
-        btn.disabled = true;
         const original = btn.textContent;
-        btn.textContent = "Scanning…";
+        setBusy(btn, "Scanning…");
         try {
             const fn = functions.httpsCallable("adminDeleteUsersWithoutImages");
             const preview = (await fn({ dryRun: true })).data;
@@ -2365,8 +2433,7 @@
         } catch (e) {
             alert("Cleanup failed: " + (e.message || e));
         } finally {
-            btn.disabled = false;
-            btn.textContent = original;
+            clearBusy(btn, original);
         }
     };
 
@@ -2375,9 +2442,8 @@
     // so allow the function's full 9 minutes (the SDK's default is 70 s).
     $("migratePrivateBtn").onclick = async () => {
         const btn = $("migratePrivateBtn");
-        btn.disabled = true;
         const original = btn.textContent;
-        btn.textContent = "Counting…";
+        setBusy(btn, "Counting…");
         const counts = (r) =>
             `Users: ${r.users}\n` +
             `Email / Apple name moved off the public doc: ${r.moved}\n` +
@@ -2398,8 +2464,7 @@
         } catch (e) {
             alert("Migration failed: " + (e.message || e));
         } finally {
-            btn.disabled = false;
-            btn.textContent = original;
+            clearBusy(btn, original);
         }
     };
 
@@ -2407,9 +2472,8 @@
     // behind; they re-onboard and reappear). Previews first, then confirms.
     $("cleanupOrphansBtn").onclick = async () => {
         const btn = $("cleanupOrphansBtn");
-        btn.disabled = true;
         const original = btn.textContent;
-        btn.textContent = "Scanning…";
+        setBusy(btn, "Scanning…");
         try {
             const fn = functions.httpsCallable("adminCleanupOrphanAuth");
             const preview = (await fn({ dryRun: true })).data;
@@ -2433,8 +2497,7 @@
         } catch (e) {
             alert("Cleanup failed: " + (e.message || e));
         } finally {
-            btn.disabled = false;
-            btn.textContent = original;
+            clearBusy(btn, original);
         }
     };
 
@@ -2462,6 +2525,7 @@
     // `force` sticks for the whole load cycle (the auto-fill keeps calling
     // loadModeration), so a Refresh re-reads every page from the server.
     function resetModeration() {
+        modGen++;
         modCursor = null;
         modHasMore = true;
         modHiddenGone = 0;
@@ -2472,6 +2536,47 @@
         modRetried.clear();
         $("modList").innerHTML = "";
         loadModeration();
+    }
+
+    // ---- Busy buttons ------------------------------------------------------
+    // A click that starts work shows it on the button: a spinner (.is-busy), a
+    // "doing" label, and no second click until the work ends.
+    function setBusy(btn, label) {
+        if (!btn) return;
+        if (btn.dataset.idle == null) btn.dataset.idle = btn.textContent;
+        btn.classList.add("is-busy");
+        btn.setAttribute("aria-busy", "true");
+        btn.disabled = true;
+        if (label) btn.textContent = label;
+    }
+    // The work is over. `label` is what the button says now (by default what
+    // it said before); `off` leaves it disabled, for an action done for good.
+    function clearBusy(btn, label, off) {
+        if (!btn) return;
+        const idle = btn.dataset.idle;
+        delete btn.dataset.idle;
+        btn.classList.remove("is-busy");
+        btn.removeAttribute("aria-busy");
+        btn.disabled = !!off;
+        if (label != null) btn.textContent = label;
+        else if (idle != null) btn.textContent = idle;
+    }
+    // While one action on a card or row is on its way, the other buttons there
+    // wait, so two writes cannot cross. Returns the function that frees them.
+    function holdOthers(el, btn) {
+        const held = [...el.querySelectorAll("button")].filter((b) => b !== btn && !b.disabled);
+        held.forEach((b) => (b.disabled = true));
+        return () => held.forEach((b) => (b.disabled = false));
+    }
+    // A section's Refresh button spins until that section has stopped loading.
+    function spinUntil(btn, isIdle) {
+        if (btn.classList.contains("is-busy")) return;
+        setBusy(btn);
+        const timer = setInterval(() => {
+            if (!isIdle()) return;
+            clearInterval(timer);
+            clearBusy(btn);
+        }, 120);
     }
 
     function esc(s) {
@@ -2538,6 +2643,7 @@
     }
 
     function resetUsers() {
+        usrGen++;
         usrCursor = null;
         usrHasMore = true;
         usrChecked = 0;
@@ -2550,6 +2656,7 @@
     async function loadUsers() {
         if (usrBusy || !usrHasMore) return;
         usrBusy = true;
+        const gen = usrGen;
         $("usersStatus").textContent = "Loading…";
         const brokenOnly = $("brokenOnly").checked;
         try {
@@ -2558,6 +2665,7 @@
                 .limit(USR_PAGE);
             if (usrCursor) q = q.startAfter(usrCursor);
             const snap = await q.get();   // always the server (see "Local cache")
+            if (gen !== usrGen) return;   // reset meanwhile: not this list's page
             if (!snap.empty) usrCursor = snap.docs[snap.docs.length - 1];
 
             const list = $("usersList");
@@ -2625,7 +2733,7 @@
                     el.querySelector(".imgSummary").innerHTML =
                         `${imgs.length} listed · <span class="t-good">${working} ok</span>` +
                         (broken ? ` · <span class="t-bad">${broken} broken</span>` : "");
-                    if (working < 2) usrBroken++; // missing or too few working
+                    if (working < 2 && gen === usrGen) usrBroken++; // missing or too few working
                     // "Broken only" filter: hide rows that have >=2 working images.
                     if (brokenOnly && working >= 2) el.classList.add("hidden");
                 }));
@@ -2635,6 +2743,7 @@
 
             // Wait for all image checks so hiding/auto-fill + counts reflect reality.
             await Promise.all(pageChecks);
+            if (gen !== usrGen) return;
             usrChecked += snap.size;
             renderUsersCount();
 
@@ -2644,13 +2753,16 @@
                 ? (usrHasMore ? "Loading…" : "No users.")
                 : (usrHasMore ? "" : "End of list.");
         } catch (e) {
+            if (gen !== usrGen) return;
             usrHasMore = false;
             $("usersStatus").innerHTML =
                 "<span class='t-bad'>Failed to load users: " + esc(e.message) + "</span>";
         } finally {
             usrBusy = false;
+            // Reset while this page was on its way: start the new list.
+            if (gen !== usrGen) setTimeout(loadUsers, 0);
             // Keep auto-filling until the page can scroll (or we run out).
-            if (usrHasMore &&
+            else if (usrHasMore &&
                 !$("tab-users").classList.contains("hidden") &&
                 document.body.offsetHeight <= window.innerHeight + 200) {
                 setTimeout(loadUsers, 150);
@@ -2770,8 +2882,10 @@
             //    reports uids with no login as `notFound` — those are the people
             //    who can never get back in on their own.
             const noLogin = new Set();
+            const unknown = new Set();   // the lookup failed: login not checked
             const authEmail = {};
             let lookupFailed = false;
+            let lookupError = "";
             for (let i = 0; i < wiped.length; i += 100) {
                 const chunk = wiped.slice(i, i + 100);
                 try {
@@ -2783,6 +2897,8 @@
                 } catch (e) {
                     console.warn("adminLookupEmails failed:", e && e.code, e && e.message);
                     lookupFailed = true;
+                    lookupError = fmtErr(e);
+                    chunk.forEach((r) => unknown.add(r.uid));
                 }
             }
 
@@ -2791,27 +2907,36 @@
             // blank one is just a dead doc, not a locked-out person.
             const locked = wiped.filter((r) => noLogin.has(r.uid));
             const lockedBlocked = locked.filter((r) => (r.email || authEmail[r.uid]));
-            const fine = wiped.filter((r) => !noLogin.has(r.uid));
+            // Only a login the lookup confirmed counts as fine. (With the lookup
+            // down, every wiped account used to be listed as "login OK".)
+            const unchecked = wiped.filter((r) => unknown.has(r.uid));
+            const fine = wiped.filter((r) => !noLogin.has(r.uid) && !unknown.has(r.uid));
             const dupes = [...byEmail.entries()].filter(([, rows]) => rows.length > 1);
 
             // 4. Summary tiles.
             const tile = (label, value, cls) => `
                 <div class="card stat">
                     <div class="stat-label">${label}</div>
-                    <div class="stat-value sm ${cls || ""}">${fmtNum(value)}</div>
+                    <div class="stat-value sm ${cls || ""}">${typeof value === "number" ? fmtNum(value) : esc(value)}</div>
                 </div>`;
             $("auditSummary").innerHTML =
                 tile("User docs", all.length) +
-                tile("Locked out of sign-in", lockedBlocked.length, lockedBlocked.length ? "t-bad" : "t-good") +
+                (lookupFailed
+                    // Not counted, or counted only in part.
+                    ? tile("Locked out of sign-in", lockedBlocked.length ? lockedBlocked.length + "+" : "?", "t-warn")
+                    : tile("Locked out of sign-in", lockedBlocked.length, lockedBlocked.length ? "t-bad" : "t-good")) +
                 tile("Blacklisted", blacklisted.length, blacklisted.length ? "t-warn" : "") +
                 tile("Duplicated emails", dupes.length, dupes.length ? "t-warn" : "");
 
             // 5. Locked out — each with a "Let back in".
+            const lookupNote = lookupFailed
+                ? `<p class='note t-warn'>Logins could not be checked: the adminLookupEmails call failed (${esc(lookupError)}). ` +
+                  `${fmtNum(unchecked.length)} wiped account${unchecked.length === 1 ? " is" : "s are"} listed below as not checked, and any of them may be locked out.</p>`
+                : "";
             if (!locked.length) {
-                $("auditLocked").innerHTML = lookupFailed
-                    ? "<p class='note t-warn'>Could not reach adminLookupEmails, so login status is unknown. Deploy the function and refresh.</p>"
-                    : "<p class='note t-good'>Nobody is locked out.</p>";
+                $("auditLocked").innerHTML = lookupNote || "<p class='note t-good'>Nobody is locked out.</p>";
             } else {
+                if (lookupNote) $("auditLocked").innerHTML = lookupNote;
                 $("releaseAllBtn").classList.remove("hidden");
                 locked.forEach((r) => {
                     const email = r.email || authEmail[r.uid] || "";
@@ -2840,9 +2965,19 @@
             }
 
             // 7. Wiped but fine.
-            $("auditWiped").innerHTML = fine.length
+            $("auditWiped").innerHTML = (fine.length || unchecked.length)
                 ? ""
                 : "<p class='note t-subtle'>None.</p>";
+            // The panel only promises a working login when one was confirmed.
+            $("auditWipedTitle").textContent = unchecked.length
+                ? "Deleted accounts" : "Deleted, will re-onboard normally";
+            $("auditWipedSub").textContent = unchecked.length
+                ? "Wiped accounts. A working login means they land on onboarding with the same account the next time they open the app. Where the login could not be checked, that is not known."
+                : "Wiped accounts whose login still works. Next time they open the app they land on onboarding with the same account. Nothing to do.";
+            unchecked.forEach((r) => {
+                $("auditWiped").appendChild(audRow(r.uid, r.email || "",
+                    "<span class='pill pill-warn dot'>login not checked</span>", ""));
+            });
             fine.forEach((r) => {
                 $("auditWiped").appendChild(audRow(r.uid, r.email || authEmail[r.uid] || "",
                     "<span class='pill pill-good dot'>login OK &middot; re-onboards on this uid</span>", ""));
@@ -2890,18 +3025,16 @@
             "them at sign-in. They come back as a brand-new account and go " +
             "through onboarding.\n\nThe email is no longer kept as a record.")) return false;
         const btn = el && el.querySelector(".audRelease");
-        if (btn) { btn.disabled = true; btn.textContent = "Releasing…"; }
+        setBusy(btn, "Releasing…");
         try {
             const ref = db.collection("users").doc(uid);
             await ref.collection("private").doc("profile").delete().catch(() => {});
             await ref.delete();
-            if (el) {
-                el.classList.add("is-done");
-                if (btn) btn.textContent = "Released";
-            }
+            clearBusy(btn, "Released", true);
+            if (el) el.classList.add("is-done");
             return true;
         } catch (e) {
-            if (btn) { btn.disabled = false; btn.textContent = "Let back in"; }
+            clearBusy(btn, "Let back in");
             if (!skipConfirm) alert("Failed to release: " + fmtErr(e));
             return false;
         }
@@ -2916,15 +3049,14 @@
             "Every leftover email record listed here is deleted, so each person " +
             "can sign up again and onboard. Their email is no longer kept.")) return;
         const btn = $("releaseAllBtn");
-        btn.disabled = true;
+        setBusy(btn, `Releasing… 0/${rows.length}`);
         let ok = 0, failed = 0;
         for (const el of rows) {
             const uid = el.dataset.uid;
             (await releaseUser(uid, "", el, true)) ? ok++ : failed++;
             btn.textContent = `Releasing… ${ok + failed}/${rows.length}`;
         }
-        btn.disabled = false;
-        btn.textContent = "Let all back in";
+        clearBusy(btn, "Let all back in");
         alert(`Released ${ok} account(s)` + (failed ? `, ${failed} failed` : "") + ".");
     };
 
@@ -2933,18 +3065,18 @@
     async function unblacklistUser(uid, label, el) {
         if (!confirm("Lift the ban on " + label + "?\n\nTheir profile becomes visible in the app again.")) return;
         const btn = el.querySelector(".audUnban");
-        btn.disabled = true;
+        setBusy(btn, "Lifting ban…");
         try {
             await db.collection("users").doc(uid).update({ isBlacklisted: false });
+            clearBusy(btn, "Un-blacklisted", true);
             el.classList.add("is-done");
-            btn.textContent = "Un-blacklisted";
         } catch (e) {
-            btn.disabled = false;
+            clearBusy(btn);
             alert("Failed to un-blacklist: " + fmtErr(e));
         }
     }
 
-    $("refreshAudit").onclick = () => loadAudit(true);
+    $("refreshAudit").onclick = () => { loadAudit(true); spinUntil($("refreshAudit"), () => !audBusy); };
 
     // Photo review state. "Mark reviewed" stores the exact photo set it approved
     // in `imagesReviewedUrls`; a profile is reviewed only while every current
@@ -3152,7 +3284,7 @@
                 <div class="ph imgTile${isNew ? " is-new" : ""}">
                     <a href="${esc(url)}" target="_blank"><img src="${esc(url)}" alt="" loading="lazy"></a>
                     ${isNew ? "<span class='ph-flag'>NEW</span>" : ""}
-                    <button class="ph-del imgDel" data-url="${esc(url)}" title="Delete this photo" aria-label="Delete this photo">&times;</button>
+                    <button class="ph-del imgDel" data-url="${esc(url)}" title="Delete this photo" aria-label="Delete this photo"></button>
                 </div>`;
             }).join("")
             : "<span class='t-subtle small'>No photos</span>";
@@ -3219,19 +3351,17 @@
     async function refreshCard(uid, el, manual) {
         modRetried.add(uid);
         const btn = el.querySelector(".refreshBtn");
-        if (btn.disabled) return;
-        btn.disabled = true;
-        btn.textContent = "Refreshing…";
+        if (btn.disabled) return;   // already on its way, or another action on this card is
+        setBusy(btn, "Refreshing…");
         try {
             const snap = await db.collection("users").doc(uid).get({ source: "server" });
-            btn.textContent = "Refresh";
+            clearBusy(btn);
             if (!el.isConnected) return;   // skipped, or the queue reloaded, meanwhile
             const fresh = snap.exists ? buildModCard(uid, snap.data() || {}) : null;
             if (fresh) el.replaceWith(fresh);
             else markCardGone(el, "This profile no longer exists: the account was deleted. Nothing to review.");
         } catch (e) {
-            btn.disabled = false;
-            btn.textContent = "Refresh";
+            clearBusy(btn);
             if (manual) alert("Could not refresh this profile: " + fmtErr(e));
             else console.warn("Refresh after a failed photo:", uid, fmtErr(e));
         }
@@ -3240,6 +3370,7 @@
     async function loadModeration() {
         if (modBusy || !modHasMore) return;
         modBusy = true;
+        const gen = modGen;
         $("modStatus").textContent = modScanned
             ? `Checking older profiles… ${fmtNum(modScanned)} checked`
             : "Loading…";
@@ -3266,6 +3397,7 @@
                 firstPage ? db.collection("users").where("imagesReviewed", "==", false).get() : null,
                 q.get(),
             ]);
+            if (gen !== modGen) return;   // reset meanwhile: not this list's page
             if (!snap.empty) modCursor = snap.docs[snap.docs.length - 1];
             modScanned += snap.size;
             const docs = (flagged ? flagged.docs : []).concat(snap.docs);
@@ -3300,14 +3432,17 @@
                               : "No users to show." + hiddenNote)
                 : (modHasMore ? "" : "End of list." + hiddenNote);
         } catch (e) {
+            if (gen !== modGen) return;
             modHasMore = false;
             $("modStatus").innerHTML =
                 "<span class='t-bad'>Failed to load users: " + esc(e.message) + "</span>";
         } finally {
             modBusy = false;
+            // Reset while this page was on its way: start the new list.
+            if (gen !== modGen) setTimeout(loadModeration, 0);
             // Keep loading until the page is tall enough to scroll (or we run out),
             // so the client-side "unreviewed only" filter can't strand a short page.
-            if (modHasMore &&
+            else if (modHasMore &&
                 !$("tab-moderation").classList.contains("hidden") &&
                 document.body.offsetHeight <= window.innerHeight + 200) {
                 setTimeout(loadModeration, 0);
@@ -3349,6 +3484,7 @@
     // leave Skip live so the card can be cleared out of the way.
     function markCardGone(el, msg) {
         el.classList.add("is-done");
+        el.dataset.closed = "1";
         el.querySelectorAll("button").forEach((b) => (b.disabled = true));
         let note = el.querySelector(".goneNote");
         if (!note) {
@@ -3374,11 +3510,12 @@
 
     async function markReviewed(uid, el) {
         const btn = el.querySelector(".reviewBtn");
-        btn.disabled = true;
         // Approve exactly the photos on this card (photos deleted here are
         // already gone from it). If the user changed their photos after the
         // card loaded, those aren't in this set, so the profile comes back.
         const approved = [...el.querySelectorAll(".imgDel")].map((b) => b.dataset.url);
+        setBusy(btn, "Saving…");
+        const free = holdOthers(el, btn);
         try {
             await db.collection("users").doc(uid).update({
                 imagesReviewed: true,
@@ -3386,14 +3523,17 @@
                 imagesReviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
                 imagesReviewedBy: auth.currentUser.uid
             });
+            free();
+            clearBusy(btn, "Reviewed", true);
             el.classList.add("is-done");
-            btn.textContent = "Reviewed";
         } catch (e) {
-            if (await profileIsGone(uid)) {
+            const gone = await profileIsGone(uid);
+            free();
+            clearBusy(btn);
+            if (gone) {
                 markCardGone(el, "This profile no longer exists — nothing to review. Skipping.");
                 return;
             }
-            btn.disabled = false;
             alert("Failed to mark reviewed: " + fmtErr(e));
         }
     }
@@ -3401,17 +3541,21 @@
     async function blacklist(uid, publicId, el) {
         if (!confirm("Blacklist " + publicId + "? They will be banned from the app.")) return;
         const btn = el.querySelector(".banBtn");
-        btn.disabled = true;
+        setBusy(btn, "Blacklisting…");
+        const free = holdOthers(el, btn);
         try {
             await db.collection("users").doc(uid).update({ isBlacklisted: true });
+            free();
+            clearBusy(btn, "Blacklisted", true);
             el.classList.add("is-done");
-            btn.textContent = "Blacklisted";
         } catch (e) {
-            if (await profileIsGone(uid)) {
+            const gone = await profileIsGone(uid);
+            free();
+            clearBusy(btn);
+            if (gone) {
                 markCardGone(el, "This profile no longer exists — nothing to blacklist. Skipping.");
                 return;
             }
-            btn.disabled = false;
             alert("Failed to blacklist: " + fmtErr(e));
         }
     }
@@ -3424,17 +3568,28 @@
             "next time they open the app they start over at onboarding on the same " +
             "account.\n\nThis is NOT a ban — use Blacklist to keep someone out. " +
             "This cannot be undone.")) return;
+        // The wipe runs on the server and takes a few seconds.
+        const btn = el.querySelector(".delBtn, .usrDelBtn");
+        setBusy(btn, "Deleting…");
+        const free = holdOthers(el, btn);
         try {
             // Server-side: wipes data + storage and scrubs the user doc to
             // email-only, keeping the login so they re-onboard on the same uid
             // (see adminDeleteUser Cloud Function).
             await functions.httpsCallable("adminDeleteUser")({ uid });
+            free();
+            clearBusy(btn, "Deleted", true);
             markCardDeleted(el);
-        } catch (e) { alert("Failed to delete: " + fmtErr(e)); }
+        } catch (e) {
+            free();
+            clearBusy(btn);
+            alert("Failed to delete: " + fmtErr(e));
+        }
     }
 
     function markCardDeleted(el) {
         el.classList.add("is-done");
+        el.dataset.closed = "1";
         const delBtn = el.querySelector(".delBtn, .usrDelBtn");
         if (delBtn) delBtn.textContent = "Deleted";
         el.querySelectorAll("button").forEach((b) => (b.disabled = true));
@@ -3443,6 +3598,10 @@
     // Delete a single photo. The app requires >= 2 photos, so if removing one
     // would drop below that, delete the whole profile instead (re-onboard).
     async function deleteImage(uid, url, publicId, el, btn) {
+        // The spinner takes the place of the cross from the click to the end,
+        // the questions in between included.
+        setBusy(btn);
+        const free = holdOthers(el, btn);
         try {
             const ref = db.collection("users").doc(uid);
             const snap = await ref.get();
@@ -3500,6 +3659,11 @@
                 return;
             }
             alert("Failed to delete photo: " + fmtErr(e));
+        } finally {
+            // A card that was closed on the way (profile gone, account wiped)
+            // keeps every button off; otherwise they all come back.
+            if (el.dataset.closed) { clearBusy(btn, null, true); }
+            else { free(); clearBusy(btn); }
         }
     }
 </script>
