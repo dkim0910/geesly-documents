@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geesly Admin</title>
     <!-- Internal admin tool: keep it out of search engines. -->
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0d0618">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#0E0B14" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F4F2F8" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="/lib/images/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <!-- Decodes the country outlines used by Growth > By country. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
     <!-- Firebase (compat SDK via CDN — no build step) -->
     <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
@@ -16,190 +22,934 @@
     <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-storage-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-functions-compat.js"></script>
     <style>
-        body { background-color: #0d0618; }
-        .card { background-color: #17102a; border: 1px solid #2a2040; }
+        /*
+         * The admin page in the site's design system: flat surfaces, one purple
+         * accent, pill buttons, Plus Jakarta Sans. Plain CSS, no build step — the
+         * page builds its markup in JS, which the site's Tailwind build can't see.
+         *
+         * Layout: a fixed sidebar of sections on the left (a sticky top bar on
+         * phones), one working column on the right.
+         *
+         * The colour tokens are a copy of tailwind.input.css (dark by default,
+         * light when the system asks for it) — keep the two in step. "R G B"
+         * channels, used as rgb(var(--c-x)) or rgb(var(--c-x) / .5).
+         */
+        :root {
+            color-scheme: dark;
+            --c-page: 14 11 20;
+            --c-page-alt: 22 18 29;
+            --c-surface: 26 22 34;
+            --c-surface-variant: 36 31 46;
+            --c-primary: 167 139 250;
+            --c-primary-dark: 139 92 246;
+            --c-on-primary: 22 15 38;
+            --c-primary-text: 196 181 253;
+            --c-primary-soft: rgba(167, 139, 250, 0.14);
+            --c-fg: 244 241 250;
+            --c-fg-muted: 183 176 196;
+            --c-fg-subtle: 156 149 169;
+            --c-line: rgba(255, 255, 255, 0.14);
+            --c-line-soft: rgba(255, 255, 255, 0.07);
+            --c-success: 52 211 153;
+            --c-danger: 248 113 113;
+            --c-warning: 251 191 36;
+            /* Chart series, in this fixed order (checked for colour-blind
+               separation against the card surface). Men and Women keep their
+               colour in every chart. Never reuse the status colours above. */
+            --c-series-total: 152 135 239;
+            --c-series-active: 231 102 36;
+            --c-series-men: 51 140 237;
+            --c-series-women: 226 77 139;
+            --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.45);
+            --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                color-scheme: light;
+                --c-page: 244 242 248;
+                --c-page-alt: 250 249 252;
+                --c-surface: 255 255 255;
+                --c-surface-variant: 238 234 244;
+                --c-primary: 112 65 232;
+                --c-primary-dark: 90 47 208;
+                --c-on-primary: 255 255 255;
+                --c-primary-text: 90 47 208;
+                --c-primary-soft: rgba(112, 65, 232, 0.10);
+                --c-fg: 23 19 31;
+                --c-fg-muted: 91 85 104;
+                --c-fg-subtle: 110 104 121;
+                --c-line: rgba(23, 19, 31, 0.14);
+                --c-line-soft: rgba(23, 19, 31, 0.08);
+                --c-success: 5 150 105;
+                --c-danger: 198 47 47;
+                --c-warning: 180 83 9;
+                --c-series-total: 106 76 226;
+                --c-series-active: 207 90 22;
+                --c-series-men: 37 125 224;
+                --c-series-women: 217 80 138;
+                --shadow-pop: 0 14px 36px rgba(23, 19, 31, 0.16);
+            }
+        }
+
+        /* ---- Base ---- */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: rgb(var(--c-page));
+            color: rgb(var(--c-fg));
+            font: 500 14px/1.5 var(--font);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, p { margin: 0; }
+        button, select, input { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        img { display: block; max-width: 100%; }
+        a { color: rgb(var(--c-primary-text)); }
+        strong, b { font-weight: 700; }
+        :focus-visible { outline: 2px solid rgb(var(--c-primary)); outline-offset: 2px; }
+        .hidden { display: none !important; }
+
+        .mono {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: rgb(var(--c-fg-subtle));
+            word-break: break-all;
+            user-select: all;
+        }
+        .t-strong { color: rgb(var(--c-fg)); font-weight: 700; }
+        .t-muted { color: rgb(var(--c-fg-muted)); }
+        .t-subtle { color: rgb(var(--c-fg-subtle)); }
+        .t-good { color: rgb(var(--c-success)); }
+        .t-warn { color: rgb(var(--c-warning)); }
+        .t-bad { color: rgb(var(--c-danger)); }
+        .t-accent { color: rgb(var(--c-primary-text)); }
+        .small { font-size: 13px; }
+        .num { font-variant-numeric: tabular-nums; }
+
+        /* ---- Sign-in gate ---- */
+        body.is-booting .gate { visibility: hidden; }
+        .gate { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+        .gate-card {
+            width: 100%; max-width: 380px; padding: 36px 28px;
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
+            text-align: center;
+        }
+        .gate-title { font-size: 24px; line-height: 1.25; letter-spacing: -0.5px; font-weight: 800; }
+        .gate-msg { color: rgb(var(--c-fg-muted)); margin-bottom: 8px; }
+
+        /* ---- Shell: sidebar + working column ---- */
+        .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+        .side {
+            position: sticky; top: 0; height: 100vh;
+            display: flex; flex-direction: column;
+            padding: 20px 12px 16px;
+            background: rgb(var(--c-page-alt));
+            border-right: 1px solid var(--c-line-soft);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; padding: 2px 10px 14px; }
+        .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: #9D7EDA; padding: 5px; flex: none; }
+        .brand-logo.lg { width: 56px; height: 56px; border-radius: 16px; padding: 8px; }
+        .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.1; }
+        .brand-tag {
+            font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            color: rgb(var(--c-fg-subtle));
+        }
+        .nav { display: flex; flex-direction: column; gap: 2px; }
+        .nav-group {
+            padding: 16px 10px 6px;
+            font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            color: rgb(var(--c-fg-subtle));
+        }
+        .tab {
+            width: 100%; padding: 9px 10px;
+            border: 0; border-radius: 10px; background: none;
+            color: rgb(var(--c-fg-muted)); font-weight: 600; text-align: left;
+            transition: background 0.15s, color 0.15s;
+        }
+        .tab:hover { background: rgb(var(--c-surface)); color: rgb(var(--c-fg)); }
+        .tab.is-active { background: var(--c-primary-soft); color: rgb(var(--c-primary-text)); font-weight: 700; }
+        .side-foot {
+            margin-top: auto; padding: 12px 10px 0;
+            border-top: 1px solid var(--c-line-soft);
+            display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+        }
+        .acct { font-size: 12px; color: rgb(var(--c-fg-subtle)); word-break: break-all; }
+
+        .main { min-width: 0; padding: 28px 32px 96px; }
+        .main > section { max-width: 1120px; margin: 0 auto; }
+
+        .page-head {
+            display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+            gap: 12px 24px; margin-bottom: 20px;
+        }
+        .page-title { font-size: 24px; line-height: 1.25; letter-spacing: -0.5px; font-weight: 800; }
+        .page-sub { margin-top: 4px; max-width: 68ch; color: rgb(var(--c-fg-muted)); text-wrap: pretty; }
+        .page-meta { margin-top: 2px; font-size: 13px; color: rgb(var(--c-fg-subtle)); }
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+        /* Filters stay in reach while the queue scrolls under them. */
+        .filterbar {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 8px 16px; padding: 10px 0; margin-bottom: 14px;
+            background: rgb(var(--c-page) / 0.9);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--c-line-soft);
+        }
+
+        /* ---- Controls ---- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            min-height: 36px; padding: 0 16px;
+            border: 1px solid var(--c-line); border-radius: 999px;
+            background: transparent; color: rgb(var(--c-fg));
+            font-weight: 700; font-size: 13px; white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .btn:hover:not(:disabled) { background: rgb(var(--c-surface-variant)); }
+        .btn-sm { min-height: 30px; padding: 0 12px; font-size: 12px; }
+        .btn-lg { min-height: 46px; padding: 0 24px; font-size: 15px; }
+        .btn-primary { background: rgb(var(--c-primary)); border-color: transparent; color: rgb(var(--c-on-primary)); }
+        .btn-primary:hover:not(:disabled) { background: rgb(var(--c-primary-dark)); }
+        .btn-good { background: rgb(var(--c-success)); border-color: transparent; color: rgb(var(--c-page)); }
+        .btn-good:hover:not(:disabled) { background: rgb(var(--c-success) / 0.85); }
+        .btn-danger { border-color: rgb(var(--c-danger) / 0.4); color: rgb(var(--c-danger)); }
+        .btn-danger:hover:not(:disabled) { background: rgb(var(--c-danger)); border-color: transparent; color: rgb(var(--c-page)); }
+        .btn-ghost { border-color: transparent; color: rgb(var(--c-fg-muted)); }
+
+        .seg {
+            display: inline-flex; padding: 3px; gap: 2px;
+            border: 1px solid var(--c-line-soft); border-radius: 999px;
+            background: rgb(var(--c-surface));
+        }
+        .seg button {
+            min-height: 30px; padding: 0 14px;
+            border: 0; border-radius: 999px; background: none;
+            color: rgb(var(--c-fg-muted)); font-weight: 700; font-size: 13px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .seg button:hover { color: rgb(var(--c-fg)); }
+        .seg button.is-active { background: var(--c-primary-soft); color: rgb(var(--c-primary-text)); }
+
+        .switch {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-weight: 600; font-size: 13px; color: rgb(var(--c-fg-muted)); cursor: pointer;
+        }
+        .switch input {
+            appearance: none; -webkit-appearance: none; flex: none;
+            position: relative; width: 36px; height: 22px; margin: 0;
+            border: 1px solid var(--c-line); border-radius: 999px;
+            background: rgb(var(--c-surface-variant)); cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .switch input::after {
+            content: ""; position: absolute; top: 2px; left: 2px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: rgb(var(--c-fg-subtle));
+            transition: transform 0.15s, background 0.15s;
+        }
+        .switch input:checked { background: rgb(var(--c-primary)); border-color: transparent; }
+        .switch input:checked::after { transform: translateX(14px); background: rgb(var(--c-on-primary)); }
+
+        .select {
+            min-height: 36px; padding: 0 12px;
+            border: 1px solid var(--c-line); border-radius: 999px;
+            background: rgb(var(--c-surface)); font-weight: 600; font-size: 13px;
+        }
+
+        /* Dropdown for the rarely used, destructive cleanups. */
+        .menu { position: relative; }
+        .menu > summary { list-style: none; }
+        .menu > summary::-webkit-details-marker { display: none; }
+        .menu-pop {
+            position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+            width: min(340px, calc(100vw - 32px)); padding: 6px;
+            box-shadow: var(--shadow-pop);
+        }
+        .menu-item { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+        .menu-item + .menu-item { border-top: 1px solid var(--c-line-soft); }
+        .menu-title { font-weight: 700; }
+        .menu-desc { font-size: 12.5px; color: rgb(var(--c-fg-muted)); margin-top: 2px; }
+
+        /* ---- Surfaces ---- */
+        .card {
+            background: rgb(var(--c-surface));
+            border: 1px solid var(--c-line-soft);
+            border-radius: 18px;
+        }
+        .panel { padding: 20px; }
+        .panel + .panel, .panel-gap { margin-top: 16px; }
+        .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+        .panel-title { font-size: 16px; line-height: 1.3; letter-spacing: -0.2px; font-weight: 800; }
+        .panel-sub { margin-top: 4px; max-width: 78ch; font-size: 13px; color: rgb(var(--c-fg-muted)); text-wrap: pretty; }
+        .panel-body { margin-top: 14px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+        .grid-2 > .panel { margin-top: 0; }
+        .section-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 8px 16px; margin: 28px 0 12px;
+        }
+        .section-title { font-size: 18px; line-height: 1.3; letter-spacing: -0.3px; font-weight: 800; }
+        .section-head + .panel, .section-head + .grid-2 { margin-top: 0; }
+
+        /* Country table: the counts in columns, the gender split as a bar. */
+        .crow {
+            display: grid; align-items: center; gap: 0 18px;
+            grid-template-columns: minmax(0, 1.5fr) 60px 60px 60px 52px 96px minmax(120px, 2fr);
+            margin: 0 -10px; padding: 9px 10px; border-top: 1px solid var(--c-line-soft); font-size: 14px;
+        }
+        /* A row with a key opens the list of that country's users. */
+        .crow[data-key] { cursor: pointer; transition: background 0.15s; }
+        .crow[data-key]:hover { background: rgb(var(--c-fg) / 0.05); }
+        .crow.is-open, .crow.is-open:hover { background: var(--c-primary-soft); }
+        .crow.is-head {
+            padding: 0 10px 8px; border-top: 0;
+            font-size: 12px; font-weight: 600; color: rgb(var(--c-fg-subtle));
+        }
+        .crow .n { text-align: right; font-variant-numeric: tabular-nums; color: rgb(var(--c-fg-muted)); }
+        .crow.is-head .n { color: inherit; }
+        .crow .n.is-total { color: rgb(var(--c-fg)); font-weight: 700; }
+        .cname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+        .crow.is-rest .cname { font-weight: 500; color: rgb(var(--c-fg-muted)); }
+        .cbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+        .cbar i { flex: 1 1 0; min-width: 0; }
+        .is-men { background: rgb(var(--c-series-men)); }
+        .is-women { background: rgb(var(--c-series-women)); }
+        .is-other { background: rgb(var(--c-fg-subtle) / 0.55); }
+        .ckey { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+        .ckey span { display: inline-flex; align-items: center; gap: 5px; }
+        .ckey i { width: 8px; height: 8px; border-radius: 50%; }
+        .ctable-foot { margin-top: 12px; }
+        .cu-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+        .cu-filters .seg { flex-wrap: wrap; border-radius: 19px; }
+        .cu-filters .seg button span { margin-left: 5px; font-weight: 500; opacity: 0.75; font-variant-numeric: tabular-nums; }
+        .ctable-foot:empty, #countryStatus:empty { display: none; }
+        @media (max-width: 820px) {
+            .crow { grid-template-columns: minmax(0, 1fr) 52px 52px 52px; gap: 0 12px; }
+            .crow .c-other, .crow .c-ratio { display: none; }
+            .crow .cbar, .crow .ckey { grid-column: 1 / -1; margin-top: 6px; }
+        }
+        .chart-box { position: relative; }
+        .empty { padding: 32px 0; text-align: center; font-size: 13px; color: rgb(var(--c-fg-subtle)); }
+        .status { padding: 28px 0; text-align: center; font-size: 13px; color: rgb(var(--c-fg-subtle)); }
+        .note { font-size: 13px; }
+
+        /* ---- State: pills ---- */
+        .pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            min-height: 22px; padding: 1px 9px; border-radius: 999px;
+            background: rgb(var(--c-surface-variant)); color: rgb(var(--c-fg-muted));
+            font-size: 11.5px; font-weight: 700; line-height: 1.3;
+        }
+        .pill.dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+        .pill-good { background: rgb(var(--c-success) / 0.14); color: rgb(var(--c-success)); }
+        .pill-warn { background: rgb(var(--c-warning) / 0.14); color: rgb(var(--c-warning)); }
+        .pill-bad { background: rgb(var(--c-danger) / 0.14); color: rgb(var(--c-danger)); }
+        .pill-accent { background: var(--c-primary-soft); color: rgb(var(--c-primary-text)); }
+
+        /* ---- Growth ---- */
+        .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .stat { padding: 16px 18px; }
+        .stat-label { font-size: 13px; font-weight: 600; color: rgb(var(--c-fg-muted)); }
+        .stat-value {
+            margin-top: 4px;
+            font-size: 32px; line-height: 1.15; letter-spacing: -1px; font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-value.sm { font-size: 26px; }
+        .stat-sub { min-height: 18px; margin-top: 2px; font-size: 12px; color: rgb(var(--c-fg-subtle)); }
+        .stat-deltas { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; }
+        .delta { display: flex; gap: 8px; font-size: 12px; color: rgb(var(--c-fg-subtle)); font-variant-numeric: tabular-nums; }
+        .delta > span:first-child { width: 26px; flex: none; }
+        .delta .is-up { color: rgb(var(--c-success)); font-weight: 700; }
+        .delta .is-down { color: rgb(var(--c-danger)); font-weight: 700; }
+
+        /* ---- Profile cards (moderation queue, review) ---- */
+        .queue { display: flex; flex-direction: column; gap: 14px; }
+        .mcard { padding: 16px; transition: opacity 0.2s; }
+        .item { padding: 16px 0; border-top: 1px solid var(--c-line-soft); transition: opacity 0.2s; }
+        .item-head, .mcard-head {
+            display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+            gap: 12px 16px; margin-bottom: 14px;
+        }
+        .who { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .who-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+        .who-name { font-size: 17px; line-height: 1.3; letter-spacing: -0.3px; font-weight: 800; word-break: break-word; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .is-done { opacity: 0.5; }
+        .goneNote { margin-top: 12px; }
+
+        .photos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+        /* A photo is shown whole, never cropped: every tile has the same height
+           and is as wide as its photo. (Fixed 3:4 tiles used to fill the shape
+           and cut off whatever stuck out, the top and bottom of a tall phone
+           photo for one.) The minimum width keeps the flag and the delete
+           button apart on a narrow photo; a photo narrower than that, or one
+           too wide for the row, sits centred with the tile colour beside it. */
+        .ph {
+            --ph-h: 260px;
+            position: relative; flex: none; min-width: 140px; max-width: 100%;
+            border-radius: 14px; overflow: hidden;
+            background: rgb(var(--c-surface-variant));
+        }
+        .ph.sm { --ph-h: 200px; min-width: 104px; }
+        .ph.xs { --ph-h: 150px; min-width: 78px; }
+        /* "As in the app": the tile has the shape of the photo area on the
+           app's home card (--ph-ar, set from the phone sizes in APV_DEVICES)
+           and the photo fills it, cut exactly as the app cuts it. This is the
+           largest a photo is ever shown to other people, so the tiles are big. */
+        .photos-app .ph {
+            --ph-h: 440px; min-width: 0; height: var(--ph-h); aspect-ratio: var(--ph-ar);
+        }
+        .photos-app .ph.sm { --ph-h: 320px; }
+        .photos-app .ph.xs { --ph-h: 240px; }
+        .photos-app .ph > a { height: 100%; }
+        .photos-app .ph img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+        .ph > a { display: block; }
+        .ph img {
+            display: block; height: var(--ph-h); width: auto; max-width: 100%;
+            margin: 0 auto; object-fit: contain;
+        }
+        .ph.is-new::after, .ph.is-selfie::after, .ph.is-broken::after {
+            content: ""; position: absolute; inset: 0; border-radius: inherit;
+            border: 3px solid rgb(var(--c-warning)); pointer-events: none;
+        }
+        .ph.is-selfie::after { border-color: rgb(var(--c-primary)); }
+        .ph-flag {
+            position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 999px;
+            background: rgb(var(--c-warning)); color: rgb(var(--c-page));
+            font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+        }
+        .ph.is-selfie .ph-flag { background: rgb(var(--c-primary)); color: rgb(var(--c-on-primary)); }
+        .ph.is-broken::after { border-color: rgb(var(--c-danger)); }
+        .ph.is-broken .ph-flag { background: rgb(var(--c-danger)); }
+        .ph.is-broken img { visibility: hidden; }   /* no browser broken-image icon */
+        .ph-del {
+            position: absolute; top: 8px; right: 8px; width: 32px; height: 32px;
+            display: grid; place-items: center;
+            border: 0; border-radius: 50%;
+            background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 20px; line-height: 1;
+            transition: background 0.15s;
+        }
+        .ph-del:hover:not(:disabled) { background: rgb(var(--c-danger)); }
+        .photos-divider { align-self: stretch; width: 1px; background: var(--c-line-soft); }
+
+        /* ---- App view: a profile's photos on the app's home card ----
+           Sizes, gradients and colours inside .phone are the app's own
+           (geesly/lib/main.dart, UserProfileCard), in the app's points, and
+           the whole phone is scaled to fit the window. They do not follow
+           this page's light/dark theme: the card is always dark in the app. */
+        .appview {
+            position: fixed; inset: 0; z-index: 60;
+            display: flex; align-items: center; justify-content: center; gap: 32px;
+            padding: 20px; overflow: auto;
+            background: rgb(var(--c-page) / 0.9); backdrop-filter: blur(10px);
+        }
+        .appview-side { width: 260px; flex: none; }
+        .appview-side h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+        .appview-side .who-name { display: block; margin-top: 14px; }
+        .appview-side p { margin-top: 10px; font-size: 13px; color: rgb(var(--c-fg-muted)); text-wrap: pretty; }
+        .appview-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+        .phone-box { flex: none; }
+        .phone {
+            position: relative; overflow: hidden; transform-origin: top left;
+            border-radius: 44px; background: #0E0B14; color: #F4F1FA;
+            box-shadow: 0 0 0 9px #1c1824, 0 0 0 10px rgba(255, 255, 255, 0.14), var(--shadow-pop);
+            font-family: var(--font); user-select: none;
+        }
+        .phone.is-android { border-radius: 30px; }
+        .pc { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; background: #2A2433; }
+        .pc-blur { position: absolute; left: 0; right: 0; overflow: hidden; }
+        .pc-blur > i { position: absolute; inset: 0; background-size: cover; filter: blur(24px); }
+        .pc-photo { position: absolute; left: 0; right: 0; }
+        .pc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .pc-missing {
+            position: absolute; inset: 0; display: grid; place-items: center;
+            font-size: 13px; color: #CFC8DB;
+        }
+        .pc-scrim { position: absolute; left: 0; right: 0; pointer-events: none; }
+        .pc-segs { position: absolute; left: 20px; right: 20px; display: flex; gap: 4px; pointer-events: none; }
+        .pc-segs i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.32); }
+        .pc-segs i.is-on { background: #fff; }
+        .pc-tap { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: none; cursor: pointer; }
+        .pc-id { position: absolute; left: 16px; right: 16px; pointer-events: none; }
+        .pc-idrow { display: flex; align-items: flex-end; gap: 12px; padding: 0 4px; }
+        .pc-idtext { flex: 1; min-width: 0; }
+        .pc-name {
+            display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+            font-size: 34px; line-height: 1.05; letter-spacing: -1px; font-weight: 800; color: #F4F1FA;
+        }
+        .pc-name span { font-weight: 500; color: #CFC8DB; }
+        .pc-name svg { width: 24px; height: 24px; margin-left: 6px; vertical-align: -2px; fill: #A78BFA; }
+        .pc-city { margin-top: 6px; font-size: 15px; color: #CFC8DB; }
+        .pc-info, .ph-pill, .ph-bell {
+            display: grid; place-items: center; flex: none;
+            border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1);
+        }
+        .pc-info { width: 48px; height: 48px; border-radius: 50%; font-size: 17px; font-weight: 700; }
+        .pc-beaks {
+            display: flex; align-items: center; height: 72px; margin-top: 18px; padding: 0 8px;
+            border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1);
+        }
+        .pc-beaks i { flex: 1; height: 30px; margin: 0 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
+        .ph-status {
+            position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-end;
+            justify-content: space-between; padding: 0 30px 8px; font-size: 15px; font-weight: 700;
+        }
+        .ph-head {
+            position: absolute; left: 0; right: 0; height: 56px; display: flex; align-items: center;
+            gap: 6px; padding: 0 12px 0 20px;
+        }
+        .ph-head b { flex: 1; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+        .ph-pill { height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+        .ph-bell { width: 40px; height: 40px; border-radius: 50%; }
+        .ph-tabs { position: absolute; display: flex; align-items: center; font-size: 11px; font-weight: 600; color: #CFC8DB; }
+        .ph-tabs span { flex: 1; text-align: center; }
+        .ph-tabs.is-float {
+            left: 20px; right: 20px; height: 64px; padding: 4px; border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(40, 35, 50, 0.72);
+            backdrop-filter: blur(16px);
+        }
+        .ph-tabs.is-float span:first-child {
+            align-self: stretch; display: grid; place-items: center; border-radius: 28px;
+            background: rgba(255, 255, 255, 0.22); color: #C4B5FD; font-weight: 700;
+        }
+        .ph-tabs.is-solid { left: 0; right: 0; bottom: 0; align-items: flex-start; background: #0E0B14; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+        .ph-tabs.is-solid span { height: 56px; line-height: 56px; }
+        .ph-tabs.is-solid span:first-child { color: #C4B5FD; font-weight: 700; }
+        @media (max-width: 760px) {
+            .appview { flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 12px; }
+            .appview-side {
+                width: 100%; display: flex; flex-wrap: wrap; align-items: center;
+                justify-content: space-between; gap: 8px;
+            }
+            .appview-side h2, .appview-side p, .appview-side .who-name, .appview-side .mono,
+            #apvPrev, #apvNext, #apvOpen { display: none; }
+            .appview-row { margin-top: 0; }
+        }
+
+        /* ---- Rows (users, audit) ---- */
+        .list > .row { padding: 14px 18px; border-bottom: 1px solid var(--c-line-soft); }
+        .list > .row:last-child { border-bottom: 0; }
+        .rows > .row, .rows > .dupe { padding: 12px 0; border-top: 1px solid var(--c-line-soft); }
+        .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; transition: opacity 0.2s; }
+        .row-main { min-width: 0; }
+        .row-title { font-weight: 700; word-break: break-all; }
+        .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: rgb(var(--c-fg-muted)); }
+        .thumbs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
+        .thumbs:empty { display: none; }
+        .dupe-line {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 4px 16px; padding-top: 6px; font-size: 13px;
+        }
+        .counter { margin-bottom: 12px; font-size: 13px; color: rgb(var(--c-fg-muted)); font-variant-numeric: tabular-nums; }
+
+        .tab-short { display: none; }
+        .nowrap { white-space: nowrap; }
+
+        /* ---- Phones and small tablets: the sidebar becomes a slim header and
+           the five sections a tab bar along the bottom, all in reach of a
+           thumb. (As a strip under the header they did not all fit, and the
+           ones off the edge looked like they were not there.) ---- */
+        @media (max-width: 900px) {
+            .shell { display: block; }
+            .side {
+                position: static; height: auto;
+                flex-direction: row; align-items: center; gap: 12px;
+                padding: 10px 16px;
+                border-right: 0; border-bottom: 1px solid var(--c-line-soft);
+            }
+            .brand { padding: 0; }
+            .brand-tag { display: none; }
+            .side-foot { margin: 0 0 0 auto; padding: 0; border: 0; flex-direction: row; align-items: center; }
+            .acct { display: none; }
+            .nav {
+                position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+                flex-direction: row; gap: 2px;
+                padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+                background: rgb(var(--c-page-alt)); border-top: 1px solid var(--c-line-soft);
+            }
+            .nav-group { display: none; }
+            .tab {
+                flex: 1 1 0; width: auto; min-width: 0; min-height: 44px; padding: 0 2px;
+                border-radius: 12px; text-align: center; font-size: 12px;
+                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            }
+            .tab-long { display: none; }
+            .tab-short { display: inline; }
+            .main { padding: 20px 16px calc(92px + env(safe-area-inset-bottom)); }
+            .filterbar { position: relative; }
+            /* The dropdown hangs from the whole filter bar, edge to edge. Hung
+               from its own button it ran off the left side of the screen. */
+            .menu { position: static; }
+            .menu-pop { left: 0; right: 0; width: auto; }
+            .grid-2 { grid-template-columns: minmax(0, 1fr); }
+        }
+        /* Fingers need bigger targets than a mouse pointer. */
+        @media (pointer: coarse) {
+            .btn-sm, .seg button { min-height: 38px; }
+            .ph-del { width: 40px; height: 40px; }
+        }
+        @media (max-width: 1180px) {
+            .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            .page-title { font-size: 22px; }
+            /* The two phrases of a meta line go one under the other, without
+               a separator left hanging at the end of the first. */
+            .page-meta .nowrap { display: block; }
+            .meta-sep { display: none; }
+            .ph { --ph-h: 220px; min-width: 132px; }
+            .ph.sm { --ph-h: 160px; min-width: 88px; }
+            /* Cut as in the app: two to a row, three where they are secondary.
+               One to a row made a single profile three screens long. */
+            .photos-app .ph { width: calc(50% - 5px); height: auto; }
+            .photos-app .ph.sm, .photos-app .ph.xs { width: calc((100% - 20px) / 3); height: auto; }
+            .photos-divider { display: none; }
+            .actions .btn { flex: 1 1 auto; }
+            /* A moderation card's six actions, in order of weight: the
+               decision on top, the two removals, then the three that change
+               nothing. */
+            .mcard .actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
+            .mcard .actions .btn { padding: 0 6px; }
+            .mcard .reviewBtn { grid-column: span 6; min-height: 46px; }
+            .mcard .banBtn, .mcard .delBtn { grid-column: span 3; }
+            .mcard .appBtn, .mcard .refreshBtn, .mcard .skipBtn { grid-column: span 2; border-color: var(--c-line); }
+            .cu-filters .seg { width: 100%; }
+            .lbl-long { display: none; }
+        }
+        @media (max-width: 350px) {
+            .mcard .banBtn, .mcard .delBtn { grid-column: span 6; }
+            .stat-value { font-size: 26px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
+        }
     </style>
 </head>
-<body class="text-gray-200 min-h-screen">
-<div class="max-w-6xl mx-auto px-4 py-8">
+<body class="is-booting">
 
-    <header class="flex items-center justify-between mb-8">
-        <h1 class="text-2xl font-bold text-white">Geesly Admin</h1>
-        <div id="userBar" class="text-sm text-gray-400"></div>
-    </header>
-
-    <!-- Signed-out / access-denied state -->
-    <div id="gate" class="card rounded-2xl p-8 text-center max-w-md mx-auto">
-        <p id="gateMsg" class="mb-6 text-gray-300">Sign in with an admin account to continue.</p>
-        <button id="signInBtn" class="bg-purple-600 hover:bg-purple-500 text-white font-semibold px-6 py-3 rounded-xl">
-            Sign in with Google
-        </button>
-        <button id="signOutBtn" class="hidden mt-4 text-sm text-gray-400 underline">Sign out</button>
+<!-- Signed-out / access-denied state -->
+<div id="gate" class="gate">
+    <div class="gate-card card">
+        <img class="brand-logo lg" src="/lib/images/icon-192.png" alt="">
+        <h1 class="gate-title">Geesly Admin</h1>
+        <p id="gateMsg" class="gate-msg">Sign in with an admin account to continue.</p>
+        <button id="signInBtn" class="btn btn-primary btn-lg">Sign in with Google</button>
+        <button id="signOutBtn" class="hidden btn btn-ghost">Sign out</button>
     </div>
+</div>
 
-    <!-- Authenticated admin app -->
-    <div id="app" class="hidden">
-        <nav class="flex gap-2 mb-6">
-            <button data-tab="growth" class="tab bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Growth</button>
-            <button data-tab="moderation" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Image moderation</button>
-            <button data-tab="users" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Users</button>
-            <button data-tab="audit" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Blacklist &amp; recovery</button>
-            <button data-tab="review" class="tab bg-[#17102a] text-gray-300 px-4 py-2 rounded-lg text-sm font-semibold">Review</button>
+<!-- Authenticated admin app -->
+<div id="app" class="shell hidden">
+    <aside class="side">
+        <div class="brand">
+            <img class="brand-logo" src="/lib/images/icon-192.png" alt="">
+            <div>
+                <div class="brand-name">Geesly</div>
+                <div class="brand-tag">Admin</div>
+            </div>
+        </div>
+        <nav class="nav" aria-label="Sections">
+            <div class="nav-group">Overview</div>
+            <button data-tab="growth" class="tab is-active">Growth</button>
+            <div class="nav-group">Moderation</div>
+            <button data-tab="moderation" class="tab"><span class="tab-long">Image moderation</span><span class="tab-short">Photos</span></button>
+            <button data-tab="review" class="tab">Review</button>
+            <div class="nav-group">Accounts</div>
+            <button data-tab="users" class="tab">Users</button>
+            <button data-tab="audit" class="tab"><span class="tab-long">Blacklist &amp; recovery</span><span class="tab-short">Blacklist</span></button>
         </nav>
+        <div class="side-foot">
+            <div id="userBar" class="acct"></div>
+            <button id="signOutAppBtn" class="btn btn-sm">Sign out</button>
+        </div>
+    </aside>
 
+    <main class="main">
         <!-- Growth tab -->
         <section id="tab-growth">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <p class="text-gray-400 text-sm">Current totals with change vs ~7 days and ~30 days ago (from daily stats snapshots).</p>
-                <button id="refreshGrowth" class="bg-[#17102a] hover:bg-purple-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg" title="Ignore the local cache and re-read from Firestore">Refresh</button>
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">Growth</h1>
+                    <p class="page-sub">Totals from the daily stats snapshot, with the change against about 7 and 30 days ago.</p>
+                    <p id="growthMeta" class="page-meta num"></p>
+                </div>
+                <div class="toolbar">
+                    <button id="refreshGrowth" class="btn" title="Ignore the local cache and re-read from Firestore">Refresh</button>
+                </div>
             </div>
-            <div id="growthGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <p class="text-gray-500">Loading…</p>
+            <div id="growthGrid" class="stat-grid">
+                <p class="t-subtle">Loading…</p>
             </div>
 
-            <!-- Trend chart -->
-            <div class="card rounded-2xl p-5 mt-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <h2 class="text-white font-semibold">User trend</h2>
-                    <div class="flex gap-2">
-                        <button data-range="week" class="rtab bg-[#17102a] text-gray-300 px-3 py-1.5 rounded-lg text-sm font-semibold">Weekly</button>
-                        <button data-range="month" class="rtab bg-purple-600 text-white px-3 py-1.5 rounded-lg text-sm font-semibold">Monthly</button>
-                        <button data-range="year" class="rtab bg-[#17102a] text-gray-300 px-3 py-1.5 rounded-lg text-sm font-semibold">Yearly</button>
-                    </div>
+            <!-- One period control for every chart over time. -->
+            <div class="section-head">
+                <h2 class="section-title">Over time</h2>
+                <div class="seg">
+                    <button data-range="day" class="rtab">Daily</button>
+                    <button data-range="week" class="rtab">Weekly</button>
+                    <button data-range="month" class="rtab is-active">Monthly</button>
+                    <button data-range="year" class="rtab">Yearly</button>
                 </div>
-                <div class="relative" style="height: 320px;">
+            </div>
+            <div class="card panel">
+                <h2 class="panel-title">User trend</h2>
+                <p class="panel-sub">Counts at the end of each period.</p>
+                <div class="chart-box panel-body" style="height: 320px;">
                     <canvas id="growthChart"></canvas>
                 </div>
-                <p id="chartEmpty" class="hidden text-gray-500 text-sm text-center py-10">Not enough history yet to chart this range.</p>
+                <p id="chartEmpty" class="hidden empty">Not enough history yet to chart this range.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card panel">
+                    <h2 class="panel-title">Net new users</h2>
+                    <p class="panel-sub">Change in total users over each period. Deleted accounts count against sign-ups.</p>
+                    <div class="chart-box panel-body" style="height: 240px;"><canvas id="newChart"></canvas></div>
+                    <p id="newEmpty" class="hidden empty">Needs at least two periods of history.</p>
+                </div>
+                <div class="card panel">
+                    <h2 class="panel-title">Men per woman</h2>
+                    <p class="panel-sub">Gender balance at the end of each period. 1.00 is even.</p>
+                    <div class="chart-box panel-body" style="height: 240px;"><canvas id="ratioChart"></canvas></div>
+                    <p id="ratioEmpty" class="hidden empty">Needs at least two periods of history.</p>
+                </div>
             </div>
 
             <!-- Current age & gender breakdown (latest snapshot) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
-                <div class="card rounded-2xl p-5">
-                    <h2 class="text-white font-semibold mb-3">Age groups (current)</h2>
-                    <div class="relative" style="height: 260px;"><canvas id="ageChart"></canvas></div>
-                    <p id="ageEmpty" class="hidden text-gray-500 text-sm text-center py-8">No age data yet — appears after the next stats snapshot.</p>
+            <div class="section-head">
+                <h2 class="section-title">Latest snapshot</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card panel">
+                    <h2 class="panel-title">Age groups</h2>
+                    <p class="panel-sub">Users per age group.</p>
+                    <div class="chart-box panel-body" style="height: 260px;"><canvas id="ageChart"></canvas></div>
+                    <p id="ageEmpty" class="hidden empty">No age data yet. It appears after the next stats snapshot.</p>
                 </div>
-                <div class="card rounded-2xl p-5">
-                    <h2 class="text-white font-semibold mb-3">Gender (current)</h2>
-                    <div class="relative" style="height: 260px;"><canvas id="genderChart"></canvas></div>
+                <div class="card panel">
+                    <h2 class="panel-title">Gender</h2>
+                    <p class="panel-sub">Share of users.</p>
+                    <div class="chart-box panel-body" style="height: 260px;"><canvas id="genderChart"></canvas></div>
                 </div>
+            </div>
+
+            <!-- Men and women per country, counted live from the profiles. -->
+            <div class="section-head">
+                <h2 class="section-title">By country</h2>
+            </div>
+            <div class="card panel">
+                <p id="countryMeta" class="panel-sub" style="margin-top: 0;">Men and women in each country, by the location each profile last shared.</p>
+                <div id="countryList" class="panel-body"></div>
+                <p id="countryStatus" class="status"></p>
+                <div class="ctable-foot"><button id="countryMore" class="btn btn-sm hidden"></button></div>
+            </div>
+            <div id="countryUsers" class="card panel hidden">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="cuTitle" class="panel-title"></h2>
+                        <p id="cuSub" class="panel-sub"></p>
+                    </div>
+                    <button id="cuClose" class="btn btn-sm">Close</button>
+                </div>
+                <div class="cu-filters">
+                    <div id="cuGender" class="seg" role="group" aria-label="Gender"></div>
+                    <div id="cuAge" class="seg" role="group" aria-label="Age"></div>
+                </div>
+                <div id="cuList" class="rows panel-body"></div>
+                <div class="ctable-foot"><button id="cuMore" class="btn btn-sm hidden"></button></div>
             </div>
         </section>
 
         <!-- Moderation tab -->
         <section id="tab-moderation" class="hidden">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="flex gap-2">
-                    <button data-gender="all" class="gtab bg-purple-600 text-white px-3 py-1.5 rounded-lg text-sm font-semibold">All</button>
-                    <button data-gender="Male" class="gtab bg-[#17102a] text-gray-300 px-3 py-1.5 rounded-lg text-sm font-semibold">Men</button>
-                    <button data-gender="Female" class="gtab bg-[#17102a] text-gray-300 px-3 py-1.5 rounded-lg text-sm font-semibold">Women</button>
-                </div>
-                <div class="flex items-center gap-3 flex-wrap">
-                    <button id="cleanupNoImagesBtn" class="bg-[#17102a] hover:bg-red-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg">Delete profiles without photos (keep email)</button>
-                    <button id="cleanupOrphansBtn" class="bg-[#17102a] hover:bg-red-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg">Clean up orphaned logins</button>
-                    <button id="refreshMod" class="bg-[#17102a] hover:bg-purple-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg" title="Ignore the local cache and re-read from Firestore">Refresh</button>
-                    <label class="text-sm text-gray-400 flex items-center gap-2">
-                        <input type="checkbox" id="onlyUnreviewed" class="accent-purple-600" checked> Unreviewed only
-                    </label>
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">Image moderation</h1>
+                    <p class="page-sub">Check each profile's photos. A profile comes back here whenever its photos change.</p>
                 </div>
             </div>
-            <div id="modList" class="space-y-6"></div>
-            <div id="modStatus" class="text-center text-gray-500 text-sm py-8"></div>
-        </section>
-
-        <!-- Users tab: every user with UID, email, and live image-URL status -->
-        <section id="tab-users" class="hidden">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <p class="text-gray-400 text-sm">All users — UID, email, and whether each profile image URL actually loads.</p>
-                <div class="flex items-center gap-3 flex-wrap">
-                    <button id="refreshUsers" class="bg-[#17102a] hover:bg-purple-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg" title="Ignore the local cache and re-read from Firestore">Refresh</button>
-                    <label class="text-sm text-gray-400 flex items-center gap-2">
-                        <input type="checkbox" id="brokenOnly" class="accent-purple-600"> Broken / missing images only
+            <div class="filterbar">
+                <div class="toolbar">
+                    <div class="seg">
+                        <button data-gender="all" class="gtab is-active">All</button>
+                        <button data-gender="Male" class="gtab">Men</button>
+                        <button data-gender="Female" class="gtab">Women</button>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="onlyUnreviewed" checked> Unreviewed only
                     </label>
+                    <div id="photoView" class="seg" role="group" aria-label="Show photos">
+                        <button data-view="iphone" title="Photos cut the way the app's home card shows them on an iPhone"><span class="lbl-long">As on </span>iPhone</button>
+                        <button data-view="android" title="Photos cut the way the app's home card shows them on an Android phone"><span class="lbl-long">As on </span>Android</button>
+                        <button data-view="whole" title="The whole photo, uncropped">Whole<span class="lbl-long"> photo</span></button>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <button id="refreshMod" class="btn" title="Reload the whole queue">Refresh</button>
+                    <details class="menu">
+                        <summary class="btn">Cleanup tools</summary>
+                        <div class="menu-pop card">
+                            <div class="menu-item">
+                                <div>
+                                    <div class="menu-title">Profiles without photos</div>
+                                    <p class="menu-desc">Wipes accounts that have fewer than 2 photos. Scans first and asks before deleting. Login and email are kept.</p>
+                                </div>
+                                <button id="cleanupNoImagesBtn" class="btn btn-sm btn-danger">Delete profiles without photos</button>
+                            </div>
+                            <div class="menu-item">
+                                <div>
+                                    <div class="menu-title">Orphaned logins</div>
+                                    <p class="menu-desc">Removes logins that have no profile. Scans first and asks before deleting. The email is kept as a record.</p>
+                                </div>
+                                <button id="cleanupOrphansBtn" class="btn btn-sm btn-danger">Clean up orphaned logins</button>
+                            </div>
+                        </div>
+                    </details>
                 </div>
             </div>
-            <div id="usersCount" class="text-sm text-gray-300 mb-3">—</div>
-            <div id="usersList" class="space-y-2"></div>
-            <div id="usersStatus" class="text-center text-gray-500 text-sm py-8"></div>
+            <div id="modList" class="queue"></div>
+            <div id="modStatus" class="status"></div>
         </section>
 
-        <!-- Blacklist & recovery: who is banned, who got locked out by a delete,
-             and which emails are duplicated across more than one user doc. -->
         <!-- Review tab: profiles held after 5+ spam / fake-profile reporters
              (functions applyReviewHold) and selfies waiting for photo
              verification (functions/photo_verification.js). -->
         <section id="tab-review" class="hidden">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <p class="text-gray-400 text-sm">Held profiles are hidden from every deck until you release or blacklist them. A reviewed selfie is deleted.</p>
-                <button id="refreshReview" class="bg-[#17102a] hover:bg-purple-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg">Refresh</button>
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">Review</h1>
+                    <p class="page-sub">Held profiles are hidden from every deck until you release or blacklist them. A reviewed selfie is deleted.</p>
+                </div>
+                <div class="toolbar">
+                    <button id="refreshReview" class="btn">Refresh</button>
+                </div>
             </div>
-            <div class="card rounded-2xl p-5 mb-6">
-                <h2 class="text-white font-semibold mb-1">Held for review</h2>
-                <p class="text-gray-500 text-xs mb-4">5 or more different people reported them for spam or as a fake profile. Releasing re-holds them only after 5 more.</p>
-                <div id="holdList" class="space-y-4"></div>
-                <div id="holdStatus" class="text-gray-500 text-sm"></div>
+            <div class="card panel">
+                <h2 class="panel-title">Held for review</h2>
+                <p class="panel-sub">5 or more different people reported them for spam or as a fake profile. Releasing re-holds them only after 5 more.</p>
+                <div id="holdList" class="panel-body"></div>
+                <div id="holdStatus" class="note t-subtle"></div>
             </div>
-            <div class="card rounded-2xl p-5">
-                <h2 class="text-white font-semibold mb-1">Photo verification</h2>
-                <p class="text-gray-500 text-xs mb-4">Approve only if the selfie shows the same person as the profile photos, doing the requested pose.</p>
-                <div id="photoList" class="space-y-4"></div>
-                <div id="photoStatus" class="text-gray-500 text-sm"></div>
+            <div class="card panel">
+                <h2 class="panel-title">Photo verification</h2>
+                <p class="panel-sub">Approve only if the selfie shows the same person as the profile photos, doing the requested pose.</p>
+                <div id="photoList" class="panel-body"></div>
+                <div id="photoStatus" class="note t-subtle"></div>
             </div>
         </section>
 
+        <!-- Users tab: every user with UID, email, and live image-URL status -->
+        <section id="tab-users" class="hidden">
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">Users</h1>
+                    <p class="page-sub">Every account, with its UID, email, and whether each profile photo URL actually loads.</p>
+                </div>
+            </div>
+            <div class="filterbar">
+                <div id="usersCount" class="small t-muted num">—</div>
+                <div class="toolbar">
+                    <label class="switch">
+                        <input type="checkbox" id="brokenOnly"> Broken or missing photos only
+                    </label>
+                    <button id="refreshUsers" class="btn" title="Reload the list">Refresh</button>
+                </div>
+            </div>
+            <div id="usersList" class="card list"></div>
+            <div id="usersStatus" class="status"></div>
+        </section>
+
+        <!-- Blacklist & recovery: who is banned, who got locked out by a delete,
+             and which emails are duplicated across more than one user doc. -->
         <section id="tab-audit" class="hidden">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <p class="text-gray-400 text-sm">Scans every user doc: banned accounts, accounts a delete locked out of sign-in, and duplicated emails.</p>
-                <button id="refreshAudit" class="bg-[#17102a] hover:bg-purple-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg" title="Ignore the local cache and re-read from Firestore">Refresh</button>
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">Blacklist &amp; recovery</h1>
+                    <p class="page-sub">Scans every user doc for banned accounts, accounts a delete locked out of sign-in, and duplicated emails.</p>
+                </div>
+                <div class="toolbar">
+                    <button id="refreshAudit" class="btn" title="Ignore the local cache and re-read from Firestore">Refresh</button>
+                </div>
             </div>
 
-            <div id="auditSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"></div>
-            <div id="auditStatus" class="text-center text-gray-500 text-sm py-4">Loading…</div>
+            <div id="auditSummary" class="stat-grid"></div>
+            <div id="auditStatus" class="status">Loading…</div>
 
             <!-- Locked out: deleted under the old code, which destroyed the Auth
                  login while leaving the email behind. The app's duplicate-email
                  check then blocks them at sign-in forever. -->
-            <div class="card rounded-2xl p-5 mb-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-1">
-                    <h2 class="text-white font-semibold">Locked out of sign-in</h2>
-                    <button id="releaseAllBtn" class="hidden bg-[#17102a] hover:bg-green-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg">Let all back in</button>
+            <div class="card panel">
+                <div class="panel-head">
+                    <h2 class="panel-title">Locked out of sign-in</h2>
+                    <button id="releaseAllBtn" class="hidden btn btn-sm">Let all back in</button>
                 </div>
-                <p class="text-gray-500 text-sm mb-4">Deleted accounts whose Auth login is gone but whose email record remains. The app matches that email at sign-in and turns them away with &ldquo;Account Already Exists&rdquo;. Letting them back in drops the leftover record so they can sign up and onboard fresh.</p>
-                <div id="auditLocked" class="space-y-2"></div>
+                <p class="panel-sub">Deleted accounts whose Auth login is gone but whose email record remains. The app matches that email at sign-in and turns them away with &ldquo;Account Already Exists&rdquo;. Letting them back in drops the leftover record so they can sign up and onboard fresh.</p>
+                <div id="auditLocked" class="rows panel-body"></div>
             </div>
 
             <!-- Blacklisted: the actual ban list. -->
-            <div class="card rounded-2xl p-5 mb-6">
-                <h2 class="text-white font-semibold mb-1">Blacklisted</h2>
-                <p class="text-gray-500 text-sm mb-4">Banned accounts. The app signs these people out with a suspension notice on open.</p>
-                <div id="auditBlacklist" class="space-y-2"></div>
+            <div class="card panel">
+                <h2 class="panel-title">Blacklisted</h2>
+                <p class="panel-sub">Banned accounts. The app signs these people out with a suspension notice on open.</p>
+                <div id="auditBlacklist" class="rows panel-body"></div>
             </div>
 
             <!-- Deleted but fine: login intact, so they re-onboard on the same uid. -->
-            <div class="card rounded-2xl p-5 mb-6">
-                <h2 class="text-white font-semibold mb-1">Deleted &mdash; will re-onboard normally</h2>
-                <p class="text-gray-500 text-sm mb-4">Wiped accounts whose login still works. Next time they open the app they land on onboarding with the same account. Nothing to do.</p>
-                <div id="auditWiped" class="space-y-2"></div>
+            <div class="card panel">
+                <h2 class="panel-title">Deleted, will re-onboard normally</h2>
+                <p class="panel-sub">Wiped accounts whose login still works. Next time they open the app they land on onboarding with the same account. Nothing to do.</p>
+                <div id="auditWiped" class="rows panel-body"></div>
             </div>
 
             <!-- Duplicate emails across docs. -->
-            <div class="card rounded-2xl p-5">
-                <h2 class="text-white font-semibold mb-1">Duplicate emails</h2>
-                <p class="text-gray-500 text-sm mb-4">The same address on more than one user doc. Whichever doc the sign-in query hits first decides who gets blocked, so these are worth clearing.</p>
-                <div id="auditDupes" class="space-y-3"></div>
+            <div class="card panel">
+                <h2 class="panel-title">Duplicate emails</h2>
+                <p class="panel-sub">The same address on more than one user doc. Whichever doc the sign-in query hits first decides who gets blocked, so these are worth clearing.</p>
+                <div id="auditDupes" class="rows panel-body"></div>
             </div>
 
             <!-- One-off: functions/private_data.js adminMigratePrivateData. -->
-            <div class="card rounded-2xl p-5 mt-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-1">
-                    <h2 class="text-white font-semibold">Private-data migration</h2>
-                    <button id="migratePrivateBtn" class="bg-[#17102a] hover:bg-red-600 text-gray-300 hover:text-white text-sm font-semibold px-4 py-1.5 rounded-lg">Dry run, then migrate&hellip;</button>
+            <div class="card panel">
+                <div class="panel-head">
+                    <h2 class="panel-title">Private-data migration</h2>
+                    <button id="migratePrivateBtn" class="btn btn-sm btn-danger">Dry run, then migrate&hellip;</button>
                 </div>
-                <p class="text-gray-500 text-sm">For accounts nobody has written to since 2026-11-17: moves email and Apple name off the public profile, snaps location (~1&nbsp;km) and birth date (15th of the month), copies phone, blocks and push token into the private doc. Old apps still read those public copies, so they stay until the forced update. Counts first; nothing changes until you confirm. <strong class="text-gray-300">Take a Firestore export before the real run.</strong></p>
+                <p class="panel-sub">For accounts nobody has written to since 2026-11-17: moves email and Apple name off the public profile, snaps location (~1&nbsp;km) and birth date (15th of the month), copies phone, blocks and push token into the private doc. Old apps still read those public copies, so they stay until the forced update. Counts first; nothing changes until you confirm. <strong class="t-strong">Take a Firestore export before the real run.</strong></p>
             </div>
         </section>
+    </main>
+</div>
+
+<!-- App view: a profile's photos as the app's home card shows them. -->
+<div id="appView" class="appview hidden" role="dialog" aria-modal="true" aria-labelledby="appViewTitle">
+    <div class="appview-side">
+        <h2 id="appViewTitle">How it looks in the app</h2>
+        <span id="apvName" class="who-name"></span>
+        <div id="apvUid" class="mono"></div>
+        <div class="appview-row">
+            <div class="seg">
+                <button data-device="iphone" class="dtab is-active">iPhone</button>
+                <button data-device="android" class="dtab">Android</button>
+            </div>
+        </div>
+        <div class="appview-row">
+            <button id="apvPrev" class="btn btn-sm" aria-label="Previous photo">&larr;</button>
+            <span id="apvCount" class="small num t-muted"></span>
+            <button id="apvNext" class="btn btn-sm" aria-label="Next photo">&rarr;</button>
+            <a id="apvOpen" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">Open original</a>
+        </div>
+        <p>The home card other people see. The photo is cut exactly as the app cuts it on a phone this size: it fills the card, and whatever does not fit is cropped off the sides or the top and bottom.</p>
+        <p>The city, the rating bar and the tab bar are stand-ins that only mark the space they cover.</p>
+        <div class="appview-row">
+            <button id="apvClose" class="btn">Close</button>
+        </div>
     </div>
+    <div id="phoneBox" class="phone-box"></div>
 </div>
 
 <script>
@@ -225,12 +975,15 @@
     const functions = firebase.functions();
 
     // ---- Local cache -----------------------------------------------------
-    // Firestore keeps every doc this page reads in IndexedDB, so returning to a
-    // tab — or reopening the page entirely — is served off disk instead of
-    // re-reading (and re-billing) the same documents. Reads go cache-first
-    // while a tab's data is younger than its TTL; each tab's Refresh button
-    // forces a server read. Best-effort: a second open tab or a browser without
-    // IndexedDB simply falls back to network reads.
+    // Firestore keeps every doc this page reads in IndexedDB, so reopening the
+    // page can be served off disk instead of re-reading (and re-billing) the
+    // same documents. That is used only where one pass reads the whole dataset
+    // (the stats history, the country breakdown, the recovery scan): those go
+    // cache-first while younger than their TTL, and Refresh forces a server
+    // read. The moderation queue and the users list always read from the
+    // server. They load a page at a time, and a page taken from the cache can
+    // hold copies of any age: profiles that were deleted or changed their
+    // photos since, shown with photos that no longer exist.
     db.enablePersistence({ synchronizeTabs: true }).catch((e) => {
         console.warn("Firestore local cache unavailable:", e && e.code);
     });
@@ -238,8 +991,7 @@
     const CACHE_KEY = "geeslyAdminCache";
     const CACHE_TTL = {
         growth: 6 * 60 * 60 * 1000,   // snapshots are written daily
-        moderation: 10 * 60 * 1000,
-        users: 10 * 60 * 1000,
+        countries: 6 * 60 * 60 * 1000,
         audit: 10 * 60 * 1000
     };
 
@@ -294,14 +1046,31 @@
 
     const $ = (id) => document.getElementById(id);
 
+    // ---- Theme tokens & formatting ---------------------------------------
+    // Canvas (Chart.js) can't read CSS variables, so resolve a token to a
+    // colour here. Tokens are "R G B" channels; `alpha` is optional.
+    function tok(name, alpha) {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        if (!/^\d/.test(v)) return v;              // already a full colour value
+        const [r, g, b] = v.split(/\s+/);
+        return alpha == null ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+    function fmtNum(n) {
+        return typeof n === "number" ? n.toLocaleString("en-US") : (n ?? "—");
+    }
+
     // ---- Auth ------------------------------------------------------------
     $("signInBtn").onclick = () =>
         auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch((e) => {
             $("gateMsg").textContent = "Sign-in failed: " + e.message;
         });
     $("signOutBtn").onclick = () => auth.signOut();
+    $("signOutAppBtn").onclick = () => auth.signOut();
 
     auth.onAuthStateChanged((user) => {
+        // The gate stays hidden until the first auth answer, so a signed-in
+        // admin never sees the sign-in card flash by.
+        document.body.classList.remove("is-booting");
         if (!user) {
             $("app").classList.add("hidden");
             $("gate").classList.remove("hidden");
@@ -319,48 +1088,73 @@
             $("signInBtn").classList.add("hidden");
             $("signOutBtn").classList.remove("hidden");
             $("gateMsg").innerHTML =
-                "Access denied. This account is not an admin.<br><span class='text-xs text-gray-500'>UID: " +
-                user.uid + "</span>";
+                "Access denied. " + esc(user.email || "This account") + " is not an admin." +
+                "<br><span class='mono'>UID: " + esc(user.uid) + "</span>";
             return;
         }
         $("gate").classList.add("hidden");
         $("app").classList.remove("hidden");
         modLoaded = false;       // (re)load moderation lazily when its tab opens
+        revLoadedAt = 0;         // and the review queues
         usrLoaded = false;       // (re)load users list lazily when its tab opens
+        ctyLoaded = false;       // and the country breakdown
         loadGrowth();
+        showTab(location.hash.slice(1));
     });
 
     // ---- Tabs ------------------------------------------------------------
+    const TABS = ["growth", "moderation", "review", "users", "audit"];
+
+    // Shows one section and keeps it in the URL hash, so a reload or a
+    // bookmark comes back to the same place.
+    function showTab(tab) {
+        if (!TABS.includes(tab)) tab = "growth";
+        document.querySelectorAll(".tab").forEach((b) => {
+            const active = b.dataset.tab === tab;
+            b.classList.toggle("is-active", active);
+            if (active) {
+                b.setAttribute("aria-current", "page");
+                // On phones the sections are a sideways-scrolling strip.
+                b.scrollIntoView({ block: "nearest", inline: "center" });
+            } else b.removeAttribute("aria-current");
+        });
+        TABS.forEach((t) => $("tab-" + t).classList.toggle("hidden", t !== tab));
+        if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+        window.scrollTo(0, 0);
+        // The review queues reload on a visit only once they are a couple of
+        // minutes old; flipping between sections shows what is already there.
+        if (tab === "review" && Date.now() - revLoadedAt > REV_STALE_MS) loadReview();
+        // Lazy-load moderation the first time its (now-visible) tab opens, so
+        // the scroll auto-fill works and a filtered first page can't strand
+        // it on "No users to show".
+        if (tab === "moderation" && !modLoaded) {
+            modLoaded = true;
+            resetModeration();
+        }
+        // The country breakdown reads every profile, so it waits until
+        // Growth is actually on screen.
+        if (tab === "growth" && !ctyLoaded) {
+            ctyLoaded = true;
+            loadCountries();
+        }
+        if (tab === "users" && !usrLoaded) {
+            usrLoaded = true;
+            resetUsers();
+        }
+        if (tab === "audit" && !audLoaded) {
+            audLoaded = true;
+            loadAudit();
+        }
+    }
     document.querySelectorAll(".tab").forEach((btn) => {
-        btn.onclick = () => {
-            const tab = btn.dataset.tab;
-            document.querySelectorAll(".tab").forEach((b) => {
-                const active = b.dataset.tab === tab;
-                b.className = "tab px-4 py-2 rounded-lg text-sm font-semibold " +
-                    (active ? "bg-purple-600 text-white" : "bg-[#17102a] text-gray-300");
-            });
-            $("tab-growth").classList.toggle("hidden", tab !== "growth");
-            $("tab-moderation").classList.toggle("hidden", tab !== "moderation");
-            $("tab-users").classList.toggle("hidden", tab !== "users");
-            $("tab-audit").classList.toggle("hidden", tab !== "audit");
-            $("tab-review").classList.toggle("hidden", tab !== "review");
-            if (tab === "review") loadReview();
-            // Lazy-load moderation the first time its (now-visible) tab opens, so
-            // the scroll auto-fill works and a filtered first page can't strand
-            // it on "No users to show".
-            if (tab === "moderation" && !modLoaded) {
-                modLoaded = true;
-                resetModeration();
-            }
-            if (tab === "users" && !usrLoaded) {
-                usrLoaded = true;
-                resetUsers();
-            }
-            if (tab === "audit" && !audLoaded) {
-                audLoaded = true;
-                loadAudit();
-            }
-        };
+        btn.onclick = () => showTab(btn.dataset.tab);
+    });
+
+    // Close the cleanup menu when a click lands outside it.
+    document.addEventListener("click", (e) => {
+        document.querySelectorAll("details.menu[open]").forEach((m) => {
+            if (!m.contains(e.target)) m.open = false;
+        });
     });
 
     $("refreshReview").onclick = () => loadReview();
@@ -379,34 +1173,53 @@
     function photoStrip(u) {
         const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
         return imgs.length
-            ? imgs.map((url) => `<a href="${esc(url)}" target="_blank"><img src="${esc(url)}" class="w-32 h-44 object-cover rounded-lg border border-[#2a2040]"></a>`).join("")
-            : "<span class='text-gray-500 text-sm'>No photos</span>";
+            ? imgs.map((url) => `<div class="ph sm"><a href="${esc(url)}" target="_blank"><img src="${esc(url)}" alt="" loading="lazy"></a></div>`).join("")
+            : "<span class='t-subtle small'>No photos</span>";
     }
 
+    let revLoadedAt = 0;                  // when the review queues last loaded
+    let revBusy = false;
+    const REV_STALE_MS = 2 * 60 * 1000;
+
+    // Both queues load side by side, and what is on screen stays until the
+    // fresh list is ready, so a revisit or a Refresh doesn't blank the tab.
     async function loadReview() {
-        $("holdList").innerHTML = "";
-        $("photoList").innerHTML = "";
-        $("holdStatus").textContent = "Loading…";
-        $("photoStatus").textContent = "Loading…";
+        if (revBusy) return;
+        revBusy = true;
+        revLoadedAt = Date.now();
+        if (!$("holdList").children.length) $("holdStatus").textContent = "Loading…";
+        if (!$("photoList").children.length) $("photoStatus").textContent = "Loading…";
+        try {
+            await Promise.all([loadHeld(), loadSelfies()]);
+        } finally {
+            revBusy = false;
+        }
+    }
+
+    async function loadHeld() {
         try {
             const held = await db.collection("users").where("reviewHold", "==", true).limit(50).get();
-            held.docs.forEach((doc) => {
+            const rows = held.docs.map((doc) => {
                 const u = doc.data();
                 const el = document.createElement("div");
-                el.className = "border border-[#2a2040] rounded-xl p-4";
+                el.className = "item";
+                const heldWhy = [u.reviewHoldReason, (u.reviewHoldReports || "?") + " reporters"]
+                    .filter(Boolean).map((t) => esc(String(t))).join(" · ");
                 el.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                        <div>
-                            <span class="text-white font-semibold">${esc(u.publicId || doc.id)}</span>
-                            <span class="text-amber-400 text-xs ml-2">${esc(u.reviewHoldReason || "")} · ${esc(String(u.reviewHoldReports || "?"))} reporters</span>
-                            <div class="text-gray-500 text-xs font-mono mt-0.5 select-all">${esc(doc.id)}</div>
+                    <div class="item-head">
+                        <div class="who">
+                            <div class="who-line">
+                                <span class="who-name">${esc(u.publicId || doc.id)}</span>
+                                <span class="pill pill-warn dot">${heldWhy}</span>
+                            </div>
+                            <div class="mono">${esc(doc.id)}</div>
                         </div>
-                        <div class="flex gap-2 flex-wrap">
-                            <button class="relBtn bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Release</button>
-                            <button class="banBtn bg-red-700 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Blacklist</button>
+                        <div class="actions">
+                            <button class="relBtn btn btn-good">Release</button>
+                            <button class="banBtn btn btn-danger">Blacklist</button>
                         </div>
                     </div>
-                    <div class="flex gap-2 flex-wrap">${photoStrip(u)}</div>`;
+                    <div class="photos">${photoStrip(u)}</div>`;
                 el.querySelector(".relBtn").onclick = async () => {
                     try {
                         await db.collection("users").doc(doc.id).update({
@@ -417,43 +1230,56 @@
                     } catch (e) { alert("Release failed: " + fmtErr(e)); }
                 };
                 el.querySelector(".banBtn").onclick = () => blacklist(doc.id, u.publicId || doc.id, el);
-                $("holdList").appendChild(el);
+                return el;
             });
+            $("holdList").replaceChildren(...rows);
             $("holdStatus").textContent = held.empty ? "No profiles held." : "";
         } catch (e) {
-            $("holdStatus").innerHTML = "<span class='text-red-400'>Failed: " + esc(fmtErr(e)) + "</span>";
+            $("holdStatus").innerHTML = "<span class='t-bad'>Failed: " + esc(fmtErr(e)) + "</span>";
         }
+    }
 
+    async function loadSelfies() {
         try {
             const pending = await db.collection("photoVerifications").where("status", "==", "pending").limit(30).get();
-            for (const doc of pending.docs) {
+            // Every selfie needs its profile and a download URL: fetch them all
+            // at once instead of one selfie after another.
+            const items = await Promise.all(pending.docs.map(async (doc) => {
                 const v = doc.data();
-                const userSnap = await db.collection("users").doc(doc.id).get();
-                const u = userSnap.data() || {};
-                let selfieUrl = "";
-                try { selfieUrl = await storage.ref(v.storagePath).getDownloadURL(); } catch (_) {}
+                const [userSnap, selfieUrl] = await Promise.all([
+                    db.collection("users").doc(doc.id).get(),
+                    (async () => {
+                        try { return await storage.ref(v.storagePath).getDownloadURL(); }
+                        catch (_) { return ""; }
+                    })(),
+                ]);
+                return { doc, v, u: userSnap.data() || {}, selfieUrl };
+            }));
+            const rows = items.map(({ doc, v, u, selfieUrl }) => {
                 const el = document.createElement("div");
-                el.className = "border border-[#2a2040] rounded-xl p-4";
+                el.className = "item";
                 el.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                        <div>
-                            <span class="text-white font-semibold">${esc(v.publicId || u.publicId || doc.id)}</span>
-                            <div class="text-purple-300 text-sm mt-1">Pose: ${esc(POSE_TEXT[v.pose] || v.pose)}</div>
-                            <div class="text-gray-500 text-xs font-mono mt-0.5 select-all">${esc(doc.id)}</div>
+                    <div class="item-head">
+                        <div class="who">
+                            <div class="who-line">
+                                <span class="who-name">${esc(v.publicId || u.publicId || doc.id)}</span>
+                                <span class="pill pill-accent">Pose: ${esc(POSE_TEXT[v.pose] || v.pose)}</span>
+                            </div>
+                            <div class="mono">${esc(doc.id)}</div>
                         </div>
-                        <div class="flex gap-2 flex-wrap items-center">
-                            <button class="okBtn bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Approve</button>
-                            <select class="why bg-[#17102a] text-gray-200 text-sm rounded-lg px-2 py-2">
+                        <div class="actions">
+                            <button class="okBtn btn btn-good">Approve</button>
+                            <select class="why select" aria-label="Reason for rejecting">
                                 <option value="pose">Pose doesn't match</option>
                                 <option value="face">Not the same person</option>
                                 <option value="other">Unusable photo</option>
                             </select>
-                            <button class="noBtn bg-red-700 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Reject</button>
+                            <button class="noBtn btn btn-danger">Reject</button>
                         </div>
                     </div>
-                    <div class="flex gap-3 flex-wrap items-start">
-                        ${selfieUrl ? `<a href="${esc(selfieUrl)}" target="_blank"><img src="${esc(selfieUrl)}" class="w-40 h-56 object-cover rounded-lg border-2 border-purple-500"></a>` : "<span class='text-red-400 text-sm'>Selfie missing</span>"}
-                        <div class="flex gap-2 flex-wrap">${photoStrip(u)}</div>
+                    <div class="photos">
+                        ${selfieUrl ? `<div class="ph is-selfie"><a href="${esc(selfieUrl)}" target="_blank"><img src="${esc(selfieUrl)}" alt=""></a><span class="ph-flag">SELFIE</span></div><div class="photos-divider"></div>` : "<span class='t-bad small'>Selfie missing</span>"}
+                        ${photoStrip(u)}
                     </div>`;
                 const review = async (approve) => {
                     el.querySelectorAll("button").forEach((b) => (b.disabled = true));
@@ -470,11 +1296,12 @@
                 };
                 el.querySelector(".okBtn").onclick = () => review(true);
                 el.querySelector(".noBtn").onclick = () => review(false);
-                $("photoList").appendChild(el);
-            }
+                return el;
+            });
+            $("photoList").replaceChildren(...rows);
             $("photoStatus").textContent = pending.empty ? "No selfies waiting." : "";
         } catch (e) {
-            $("photoStatus").innerHTML = "<span class='text-red-400'>Failed: " + esc(fmtErr(e)) + "</span>";
+            $("photoStatus").innerHTML = "<span class='t-bad'>Failed: " + esc(fmtErr(e)) + "</span>";
         }
     }
 
@@ -499,38 +1326,86 @@
         return best;
     }
 
-    function deltaHtml(curr, prev) {
-        if (prev == null || curr == null) return "<span class='text-gray-500 text-xs'>—</span>";
-        const d = curr - prev;
-        if (d === 0) return "<span class='text-gray-500 text-xs'>no change</span>";
-        const pct = prev > 0 ? ((d / prev) * 100).toFixed(0) : "∞";
-        const up = d > 0;
-        const color = up ? "text-green-400" : "text-red-400";
-        const arrow = up ? "▲" : "▼";
-        return `<span class='${color} text-xs'>${arrow} ${Math.abs(d)} (${up ? "+" : "-"}${Math.abs(pct)}%)</span>`;
+    // The tiles. `share` adds "x% of users"; a `ratio` is a plain decimal,
+    // where a move up is neither good nor bad. Field meanings are those of
+    // the stats function that writes the snapshot (geesly/functions).
+    const GROWTH_METRICS = [
+        { label: "Total users", path: "totalUsers", sub: (s) => `as of ${s.date || "—"}` },
+        { label: "New sign-ups", path: "newUsers7d", sub: () => "in the last 7 days" },
+        { label: "Active users", path: "activeUsers", share: true, sub: () => "opened the app in 7 days" },
+        { label: "Verified users", path: "verifiedUsers", share: true, sub: () => "phone or World ID" },
+        { label: "Men", path: "genderCounts.male", share: true },
+        { label: "Women", path: "genderCounts.female", share: true },
+        { label: "In Korea", path: "koreaCount.total", share: true },
+        { label: "Men per woman", path: "maleToFemaleRatio", ratio: true,
+          sub: (s) => (s.koreaRatio && s.koreaRatio !== "N/A" ? `${s.koreaRatio} in Korea` : "") },
+    ];
+
+    // A metric's number in one snapshot, or null when that snapshot lacks it
+    // (older snapshots don't have every field).
+    function metricValue(s, m) {
+        const v = s ? snapNum(s, m.path) : null;
+        if (v == null || v === "") return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
     }
 
-    function card(label, curr, prev7, prev30) {
+    function deltaHtml(label, curr, prev, ratio) {
+        let body;
+        const d = prev == null || curr == null ? null : curr - prev;
+        if (d == null) body = "<span>—</span>";
+        else if (ratio ? Math.abs(d) < 0.005 : d === 0) body = "<span>no change</span>";
+        else {
+            const up = d > 0;
+            const arrow = up ? "▲" : "▼";
+            if (ratio) {
+                body = `<span class="t-muted">${arrow} ${Math.abs(d).toFixed(2)}</span>`;
+            } else {
+                // From a near-zero base ("1 → 106") a percentage says nothing.
+                const share = prev > 0 ? Math.abs((d / prev) * 100) : null;
+                const pct = share != null && share < 1000
+                    ? `${up ? "+" : "-"}${share.toFixed(0)}%` : "";
+                body = `<span class="${up ? "is-up" : "is-down"}">${arrow} ${fmtNum(Math.abs(d))}</span>` +
+                    (pct ? `<span>${pct}</span>` : "");
+            }
+        }
+        return `<div class="delta"><span>${label}</span>${body}</div>`;
+    }
+
+    function card(m, latest, p7, p30) {
+        const curr = metricValue(latest, m);
+        const total = Number(latest.totalUsers);
+        const notes = [];
+        if (m.share && curr != null && total > 0) {
+            const pct = (curr / total) * 100;   // one decimal while it is small
+            notes.push(`${pct < 10 ? pct.toFixed(1) : Math.round(pct)}% of users`);
+        }
+        const extra = m.sub ? m.sub(latest) : "";
+        if (extra) notes.push(extra);
         return `
-        <div class="card rounded-2xl p-5">
-            <div class="text-gray-400 text-sm">${label}</div>
-            <div class="text-3xl font-bold text-white mt-1">${curr ?? "—"}</div>
-            <div class="mt-3 flex flex-col gap-1">
-                <div>7d: ${deltaHtml(curr, prev7)}</div>
-                <div>30d: ${deltaHtml(curr, prev30)}</div>
+        <div class="card stat">
+            <div class="stat-label">${m.label}</div>
+            <div class="stat-value">${curr == null ? "—" : (m.ratio ? curr.toFixed(2) : fmtNum(curr))}</div>
+            <div class="stat-sub">${esc(notes.join(", "))}</div>
+            <div class="stat-deltas">
+                ${deltaHtml("7d", curr, metricValue(p7, m), m.ratio)}
+                ${deltaHtml("30d", curr, metricValue(p30, m), m.ratio)}
             </div>
         </div>`;
     }
 
+    let growthLatest = null; // newest snapshot, for the age and gender charts
     let growthSnaps = [];   // chronological (oldest → newest), for the chart
     let growthChart = null;
     let ageChart = null;
     let genderChart = null;
-    let chartRange = "month";  // bucket granularity: "week" | "month" | "year"
+    let newChart = null;
+    let ratioChart = null;
+    let chartRange = "month";  // bucket granularity: "day" | "week" | "month" | "year"
 
     async function loadGrowth(force) {
         const grid = $("growthGrid");
-        grid.innerHTML = "<p class='text-gray-500'>Loading…</p>";
+        grid.innerHTML = "<p class='t-subtle'>Loading…</p>";
         try {
             const snap = await cachedGet(db.collection("admin").doc("stats")
                 .collection("history").orderBy("timestamp", "desc").limit(500), "growth", force);
@@ -541,50 +1416,44 @@
                 if (cur.exists && cur.data().current) snaps = [cur.data().current];
             }
             if (snaps.length === 0) {
-                grid.innerHTML = "<p class='text-gray-500'>No stats snapshots yet.</p>";
+                grid.innerHTML = "<p class='t-subtle'>No stats snapshots yet.</p>";
                 return;
             }
             // Oldest → newest for charting (sort by date string defensively).
             growthSnaps = snaps.slice().filter((s) => s.date)
                 .sort((a, b) => a.date.localeCompare(b.date));
-            renderGrowthChart();
             const latest = snaps[0];
-            renderAgeChart(latest);
-            renderGenderChart(latest);
+            growthLatest = latest;
             const p7 = closestSnapshotBefore(snaps, latest.date, 7);
             const p30 = closestSnapshotBefore(snaps, latest.date, 30);
-            const metrics = [
-                ["Total users", "totalUsers"],
-                ["Active users", "activeUsers"],
-                ["Verified users", "verifiedUsers"],
-                ["Men", "genderCounts.male"],
-                ["Women", "genderCounts.female"],
-            ];
-            grid.innerHTML = metrics.map(([label, path]) =>
-                card(label, snapNum(latest, path),
-                    p7 ? snapNum(p7, path) : null,
-                    p30 ? snapNum(p30, path) : null)
-            ).join("") +
-            `<div class="card rounded-2xl p-5 sm:col-span-2 lg:col-span-1">
-                <div class="text-gray-400 text-sm">Latest snapshot</div>
-                <div class="text-white mt-1">${latest.date || "—"}</div>
-                <div class="text-gray-400 text-sm mt-2">M:F ratio ${latest.maleToFemaleRatio ?? "—"}</div>
-            </div>`;
+            grid.innerHTML = GROWTH_METRICS.map((m) => card(m, latest, p7, p30)).join("");
+            // Two phrases that each stay on one line, so a date is never split.
+            $("growthMeta").innerHTML =
+                `<span class="nowrap">Latest snapshot ${esc(latest.date || "—")}</span>` +
+                (growthSnaps.length
+                    ? `<span class="meta-sep"> · </span><span class="nowrap">${fmtNum(growthSnaps.length)} snapshots since ${esc(growthSnaps[0].date)}</span>`
+                    : "");
+            renderUsersCount();   // the Users tab takes its total from here
+            // Draw the charts in the page font, not in a fallback that gets
+            // swapped (and the charts redrawn) a moment later.
+            if (document.fonts && document.fonts.ready) {
+                await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+            }
+            renderCharts(true);
         } catch (e) {
-            grid.innerHTML = "<p class='text-red-400'>Failed to load stats: " + e.message + "</p>";
+            grid.innerHTML = "<p class='t-bad'>Failed to load stats: " + esc(e.message) + "</p>";
         }
     }
 
-    // Range toggle (Week / Month / Year) for the trend chart.
+    // Period toggle (Day / Week / Month / Year) for the charts over time.
     document.querySelectorAll(".rtab").forEach((btn) => {
         btn.onclick = () => {
             chartRange = btn.dataset.range;
             document.querySelectorAll(".rtab").forEach((b) => {
                 const active = b.dataset.range === btn.dataset.range;
-                b.className = "rtab px-3 py-1.5 rounded-lg text-sm font-semibold " +
-                    (active ? "bg-purple-600 text-white" : "bg-[#17102a] text-gray-300");
+                b.classList.toggle("is-active", active);
             });
-            renderGrowthChart();
+            renderTimeCharts(true);
         };
     });
 
@@ -600,22 +1469,330 @@
     }
 
     function bucketKeyOf(dateStr) {
+        if (chartRange === "day") return dateStr;                // YYYY-MM-DD
         if (chartRange === "year") return dateStr.slice(0, 4);   // YYYY
         if (chartRange === "month") return dateStr.slice(0, 7);  // YYYY-MM
         return isoWeekKey(dateStr);                              // YYYY-Www
     }
 
-    function renderGrowthChart() {
-        const canvas = $("growthChart");
-        if (!growthSnaps.length) return;
+    // ---- Chart styling shared by all the charts ---------------------------
+    const wideChart = () => window.innerWidth >= 640;
+    Chart.defaults.font.family =
+        getComputedStyle(document.documentElement).getPropertyValue("--font").trim();
+    Chart.defaults.font.size = 12;
+    Chart.defaults.font.weight = 500;
 
-        // Group snapshots by the selected period; keep the LAST snapshot in each
-        // period (its period-end total). growthSnaps is chronological, so a later
-        // snapshot in the same bucket overwrites the value but keeps its position.
+    function tooltipStyle() {
+        return {
+            backgroundColor: tok("--c-surface-variant"),
+            titleColor: tok("--c-fg"), bodyColor: tok("--c-fg-muted"),
+            borderColor: tok("--c-line"), borderWidth: 1,
+            padding: 10, cornerRadius: 10, boxPadding: 4, usePointStyle: true,
+        };
+    }
+
+    // Motion: one short ease, once, and none when the system asks for less.
+    // A redraw for a theme change passes animate = false, so nothing replays.
+    const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = (animate, extra) =>
+        (animate && !reducedMotion() ? { duration: 450, easing: "easeOutCubic", ...extra } : false);
+
+    // Lines draw in once from the left. Chart.js's own default raises every
+    // point up from the axis, which reads as a wobble on a time series.
+    function makeReveal(animate) {
+        let p = animate && !reducedMotion() ? 0 : 1;   // 0 → 1, how much is revealed
+        return {
+            id: "reveal",
+            beforeDraw(chart) { chart.$reveal = p; },
+            beforeDatasetsDraw(chart) {
+                if (p >= 1) return;
+                const { ctx, chartArea: a } = chart;
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(a.left - 8, a.top - 8, (a.width + 16) * p, a.height + 16);
+                ctx.clip();
+            },
+            afterDatasetsDraw(chart) { if (p < 1) chart.ctx.restore(); },
+            run(chart) {
+                if (p >= 1) return;
+                const t0 = performance.now();
+                const step = (now) => {
+                    if (!chart.ctx) return;                  // destroyed meanwhile
+                    const t = Math.min(1, (now - t0) / 700);
+                    p = 1 - Math.pow(1 - t, 3);              // ease-out
+                    chart.draw();
+                    if (t < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            },
+        };
+    }
+
+    // Snapshots grouped by the selected period, keeping the last one in each
+    // (its period-end value). growthSnaps is chronological, so a later
+    // snapshot in the same bucket overwrites the value but keeps its position.
+    function bucketed() {
         const buckets = new Map();
         for (const s of growthSnaps) {
             if (s.date) buckets.set(bucketKeyOf(s.date), s);
         }
+        return buckets;
+    }
+
+    // A hairline at the hovered period, behind the lines.
+    const crosshair = {
+        id: "crosshair",
+        beforeDatasetsDraw(chart) {
+            const active = chart.tooltip && chart.tooltip.getActiveElements();
+            if (!active || !active.length) return;
+            const { ctx, chartArea: { top, bottom } } = chart;
+            const x = active[0].element.x;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x, top);
+            ctx.lineTo(x, bottom);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = tok("--c-line");
+            ctx.stroke();
+            ctx.restore();
+        },
+    };
+
+    // Each line's name at its last point, so nobody has to match colours to
+    // the legend by eye. Skipped on narrow screens, where it would squeeze
+    // the plot.
+    const endLabels = {
+        id: "endLabels",
+        // opts.format: show the line's last value (formatted) instead of its name.
+        afterDatasetsDraw(chart, args, opts) {
+            if (!wideChart()) return;
+            const { ctx, chartArea } = chart;
+            const items = [];
+            chart.data.datasets.forEach((ds, i) => {
+                if (!chart.isDatasetVisible(i)) return;
+                const pts = chart.getDatasetMeta(i).data;
+                for (let j = pts.length - 1; j >= 0; j--) {
+                    if (ds.data[j] != null) {
+                        items.push({
+                            x: pts[j].x, y: pts[j].y,
+                            label: opts && opts.format ? opts.format(ds.data[j]) : ds.label,
+                        });
+                        break;
+                    }
+                }
+            });
+            // Keep labels at least a line apart, then pull the stack back
+            // inside the plot if that pushed it past the bottom.
+            items.sort((a, b) => a.y - b.y);
+            for (let i = 1; i < items.length; i++) {
+                if (items[i].y - items[i - 1].y < 15) items[i].y = items[i - 1].y + 15;
+            }
+            const over = items.length ? items[items.length - 1].y - chartArea.bottom : 0;
+            if (over > 0) items.forEach((it) => (it.y -= over));
+            ctx.save();
+            ctx.globalAlpha = chart.$reveal == null ? 1 : chart.$reveal;
+            ctx.font = `600 12px ${Chart.defaults.font.family}`;
+            ctx.fillStyle = tok("--c-fg-muted");
+            ctx.textBaseline = "middle";
+            items.forEach((it) => ctx.fillText(it.label, it.x + 10, it.y));
+            ctx.restore();
+        },
+    };
+
+    // The value at the end of each column (below it when it is negative).
+    // opts.signed writes a plus in front of gains.
+    const barValues = {
+        id: "barValues",
+        afterDatasetsDraw(chart, args, opts) {
+            const { ctx } = chart;
+            const signed = opts && opts.signed;
+            ctx.save();
+            ctx.font = `600 12px ${Chart.defaults.font.family}`;
+            ctx.fillStyle = tok("--c-fg-muted");
+            ctx.textAlign = "center";
+            chart.getDatasetMeta(0).data.forEach((bar, i) => {
+                const v = chart.data.datasets[0].data[i];
+                if (v == null) return;
+                ctx.textBaseline = v < 0 ? "top" : "bottom";
+                ctx.fillText((signed && v > 0 ? "+" : "") + fmtNum(v), bar.x, bar.y + (v < 0 ? 5 : -5));
+            });
+            ctx.restore();
+        },
+    };
+
+    // A dashed line at "even" (one man per woman), named at its right end.
+    const evenLine = {
+        id: "evenLine",
+        beforeDatasetsDraw(chart) {
+            const { ctx, chartArea: a, scales: { y } } = chart;
+            if (y.min > 1 || y.max < 1) return;
+            const py = y.getPixelForValue(1);
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([6, 4]);
+            ctx.moveTo(a.left, py);
+            ctx.lineTo(a.right, py);
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = tok("--c-fg-subtle");
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.font = `600 11px ${Chart.defaults.font.family}`;
+            ctx.fillStyle = tok("--c-fg-subtle");
+            ctx.textAlign = "right";
+            ctx.textBaseline = "bottom";
+            ctx.fillText("Even 1.00", a.right, py - 4);
+            ctx.restore();
+        },
+    };
+
+    function renderTimeCharts(animate) {
+        renderGrowthChart(animate);
+        renderNewUsersChart(animate);
+        renderRatioChart(animate);
+    }
+    function renderCharts(animate) {
+        renderTimeCharts(animate);
+        renderAgeChart(growthLatest, animate);
+        renderGenderChart(growthLatest, animate);
+    }
+
+    // Canvas doesn't follow CSS, so redraw when the colours (light/dark) or
+    // the font the charts were drawn with change. Quietly: no animation.
+    function redrawCharts() {
+        if (growthLatest) renderCharts(false);
+    }
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", redrawCharts);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawCharts);
+
+    const axisX = () => ({
+        ticks: { color: tok("--c-fg-subtle"), maxTicksLimit: 8, maxRotation: 0 },
+        grid: { display: false }, border: { color: tok("--c-line") },
+    });
+
+    // How many periods of bars stay readable in each range.
+    const BAR_WINDOW = { day: 30, week: 26, month: 12, year: 20 };
+
+    // Net change in total users from one period to the next.
+    function renderNewUsersChart(animate) {
+        const canvas = $("newChart");
+        if (!growthSnaps.length) return;
+        const buckets = bucketed();
+        const keys = [...buckets.keys()];
+        // A change needs the period before it, so the first one gets no bar.
+        const rows = keys.slice(1).map((key, i) => {
+            const now = Number(buckets.get(key).totalUsers);
+            const before = Number(buckets.get(keys[i]).totalUsers);
+            return { key, change: Number.isFinite(now) && Number.isFinite(before) ? now - before : null };
+        }).slice(-BAR_WINDOW[chartRange]);
+        if (newChart) { newChart.destroy(); newChart = null; }
+        canvas.classList.toggle("hidden", !rows.length);
+        $("newEmpty").classList.toggle("hidden", !!rows.length);
+        if (!rows.length) return;
+
+        const gain = tok("--c-series-total"), loss = tok("--c-fg-subtle");
+        // A number on every bar only while each has room for one.
+        const labelled = canvas.parentElement.clientWidth / rows.length >= 40;
+        newChart = new Chart(canvas.getContext("2d"), {
+            type: "bar",
+            data: { labels: rows.map((r) => r.key), datasets: [{
+                label: "Net new users", data: rows.map((r) => r.change),
+                backgroundColor: rows.map((r) => (r.change < 0 ? loss : gain)),
+                borderRadius: 4, maxBarThickness: 24,
+            }] },
+            plugins: labelled ? [barValues] : [],
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                animation: motion(animate),
+                layout: { padding: { top: labelled ? 20 : 4, bottom: labelled ? 6 : 0 } },
+                scales: {
+                    x: axisX(),
+                    y: {
+                        ticks: {
+                            color: tok("--c-fg-subtle"), precision: 0, maxTicksLimit: 6,
+                            callback: (v) => fmtNum(v),
+                        },
+                        // The zero line is the baseline the bars grow from.
+                        grid: { color: (c) => (c.tick.value === 0 ? tok("--c-line") : tok("--c-line-soft")) },
+                        border: { display: false },
+                    },
+                },
+                plugins: {
+                    legend: { display: false },
+                    barValues: { signed: true },
+                    tooltip: {
+                        ...tooltipStyle(), displayColors: false,
+                        callbacks: { label: (c) => `${c.parsed.y > 0 ? "+" : ""}${fmtNum(c.parsed.y)} users` },
+                    },
+                },
+            },
+        });
+    }
+
+    // Men per woman at the end of each period.
+    function renderRatioChart(animate) {
+        const canvas = $("ratioChart");
+        if (!growthSnaps.length) return;
+        const rows = [...bucketed().entries()].map(([key, s]) => {
+            const g = s.genderCounts || {};
+            const men = Number(g.male), women = Number(g.female);
+            return { key, ratio: women > 0 && Number.isFinite(men) ? men / women : null };
+        });
+        const enough = rows.filter((r) => r.ratio != null).length >= 2;
+        if (ratioChart) { ratioChart.destroy(); ratioChart = null; }
+        canvas.classList.toggle("hidden", !enough);
+        $("ratioEmpty").classList.toggle("hidden", enough);
+        if (!enough) return;
+
+        const color = tok("--c-series-total");
+        const few = rows.length <= 40;
+        const reveal = makeReveal(animate);
+        ratioChart = new Chart(canvas.getContext("2d"), {
+            type: "line",
+            data: { labels: rows.map((r) => r.key), datasets: [{
+                label: "Men per woman", data: rows.map((r) => r.ratio),
+                borderColor: color, backgroundColor: color,
+                tension: 0.25, borderWidth: 2, borderJoinStyle: "round", borderCapStyle: "round",
+                pointRadius: few ? 4 : 0, pointHoverRadius: 5,
+                pointBackgroundColor: color, pointHoverBackgroundColor: color,
+                pointBorderColor: tok("--c-surface"), pointHoverBorderColor: tok("--c-surface"),
+                pointBorderWidth: 2, pointHoverBorderWidth: 2,
+            }] },
+            plugins: [reveal, crosshair, evenLine, endLabels],
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                animation: false,
+                interaction: { mode: "index", intersect: false },
+                layout: { padding: { right: wideChart() ? 44 : 4 } },
+                scales: {
+                    x: axisX(),
+                    y: {
+                        // Not from zero: the movement is in the decimals. "Even" stays in view.
+                        suggestedMin: 1,
+                        ticks: {
+                            color: tok("--c-fg-subtle"), maxTicksLimit: 6,
+                            callback: (v) => Number(v).toFixed(2),
+                        },
+                        grid: { color: tok("--c-line-soft") }, border: { display: false },
+                    },
+                },
+                plugins: {
+                    legend: { display: false },
+                    endLabels: { format: (v) => Number(v).toFixed(2) },
+                    tooltip: {
+                        ...tooltipStyle(), displayColors: false,
+                        callbacks: { label: (c) => `${c.parsed.y.toFixed(2)} men per woman` },
+                    },
+                },
+            },
+        });
+        reveal.run(ratioChart);
+    }
+
+    function renderGrowthChart(animate) {
+        const canvas = $("growthChart");
+        if (!growthSnaps.length) return;
+
+        const buckets = bucketed();
         const keys = [...buckets.keys()];
 
         if (keys.length < 2) {
@@ -634,36 +1811,80 @@
             const v = path.split(".").reduce((o, k) => (o ? o[k] : undefined), s);
             return v == null ? null : Number(v);
         };
-        const series = (label, path, color) => ({
-            label, data: keys.map((k) => num(buckets.get(k), path)),
-            borderColor: color, backgroundColor: color + "33",
-            tension: 0.25, pointRadius: keys.length > 40 ? 0 : 3, borderWidth: 2,
-        });
+        const few = keys.length <= 40;
+        const series = (label, path, token, fill) => {
+            const color = tok(token);
+            return {
+                label, data: keys.map((k) => num(buckets.get(k), path)),
+                borderColor: color,
+                backgroundColor: fill ? tok(token, 0.1) : color,
+                fill: !!fill,
+                tension: 0.25, borderWidth: 2, borderJoinStyle: "round", borderCapStyle: "round",
+                pointRadius: few ? 4 : 0, pointHoverRadius: 5,
+                pointBackgroundColor: color, pointHoverBackgroundColor: color,
+                pointBorderColor: tok("--c-surface"), pointHoverBorderColor: tok("--c-surface"),
+                pointBorderWidth: 2, pointHoverBorderWidth: 2,
+            };
+        };
+        // Fixed order: a series keeps its colour whatever else is on the chart.
         const datasets = [
-            series("Total users", "totalUsers", "#a78bfa"),
-            series("Active", "activeUsers", "#34d399"),
-            series("Men", "genderCounts.male", "#60a5fa"),
-            series("Women", "genderCounts.female", "#f472b6"),
+            series("Total users", "totalUsers", "--c-series-total", true),
+            series("Active", "activeUsers", "--c-series-active"),
+            series("Men", "genderCounts.male", "--c-series-men"),
+            series("Women", "genderCounts.female", "--c-series-women"),
         ];
 
         if (growthChart) growthChart.destroy();
+        const reveal = makeReveal(animate);
         growthChart = new Chart(canvas.getContext("2d"), {
             type: "line",
             data: { labels, datasets },
+            plugins: [reveal, crosshair, endLabels],
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: false,
                 interaction: { mode: "index", intersect: false },
+                layout: { padding: { right: wideChart() ? 84 : 4 } },
                 scales: {
-                    x: { ticks: { color: "#9ca3af", maxTicksLimit: 8 }, grid: { color: "#241b3a" } },
-                    y: { beginAtZero: true, ticks: { color: "#9ca3af" }, grid: { color: "#241b3a" } },
+                    x: {
+                        ticks: { color: tok("--c-fg-subtle"), maxTicksLimit: 8, maxRotation: 0 },
+                        grid: { display: false }, border: { color: tok("--c-line") },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: tok("--c-fg-subtle"), precision: 0, maxTicksLimit: 6,
+                            callback: (v) => fmtNum(v),
+                        },
+                        grid: { color: tok("--c-line-soft") }, border: { display: false },
+                    },
                 },
-                plugins: { legend: { labels: { color: "#d1d5db" } } },
+                plugins: {
+                    legend: {
+                        align: "end",
+                        labels: {
+                            color: tok("--c-fg-muted"), usePointStyle: true, pointStyle: "circle",
+                            boxWidth: 8, boxHeight: 8, padding: 16,
+                        },
+                    },
+                    tooltip: {
+                        ...tooltipStyle(),
+                        callbacks: {
+                            label: (c) => ` ${c.dataset.label}: ${fmtNum(c.parsed.y)}`,
+                            labelColor: (c) => ({
+                                borderColor: c.dataset.borderColor,
+                                backgroundColor: c.dataset.borderColor,
+                            }),
+                        },
+                    },
+                },
             },
         });
+        reveal.run(growthChart);
     }
 
-    function renderAgeChart(latest) {
+    function renderAgeChart(latest, animate) {
         const ag = latest && latest.ageGroups;
         if (!ag || Object.keys(ag).length === 0) {
             $("ageChart").classList.add("hidden");
@@ -680,32 +1901,407 @@
         if (ageChart) ageChart.destroy();
         ageChart = new Chart($("ageChart").getContext("2d"), {
             type: "bar",
-            data: { labels, datasets: [{ label: "Users", data, backgroundColor: "#a78bfa" }] },
+            data: { labels, datasets: [{
+                label: "Users", data,
+                backgroundColor: tok("--c-series-total"),
+                borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: false,
+                maxBarThickness: 24,
+            }] },
+            plugins: [barValues],
             options: {
                 responsive: true, maintainAspectRatio: false,
+                animation: motion(animate),
+                layout: { padding: { top: 20 } },
                 scales: {
-                    x: { ticks: { color: "#9ca3af" }, grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { color: "#9ca3af", precision: 0 }, grid: { color: "#241b3a" } },
+                    x: {
+                        // Six short labels: keep them level and keep them all,
+                        // on a narrow phone chart too.
+                        ticks: { color: tok("--c-fg-subtle"), maxRotation: 0, autoSkip: false },
+                        grid: { display: false }, border: { color: tok("--c-line") },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: tok("--c-fg-subtle"), precision: 0, maxTicksLimit: 6,
+                            callback: (v) => fmtNum(v),
+                        },
+                        grid: { color: tok("--c-line-soft") }, border: { display: false },
+                    },
                 },
-                plugins: { legend: { display: false } },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        ...tooltipStyle(), displayColors: false,
+                        callbacks: { label: (c) => `${fmtNum(c.parsed.y)} users` },
+                    },
+                },
             },
         });
     }
 
-    function renderGenderChart(latest) {
+    function renderGenderChart(latest, animate) {
         const gc = (latest && latest.genderCounts) || {};
         const labels = ["Men", "Women", "Other"];
         const data = [Number(gc.male) || 0, Number(gc.female) || 0, Number(gc.other) || 0];
+        const total = data.reduce((a, b) => a + b, 0);
+        const share = (n) => (total ? ` (${Math.round((n / total) * 100)}%)` : "");
         if (genderChart) genderChart.destroy();
         genderChart = new Chart($("genderChart").getContext("2d"), {
             type: "doughnut",
-            data: { labels, datasets: [{ data, backgroundColor: ["#60a5fa", "#f472b6", "#9ca3af"] }] },
+            data: { labels, datasets: [{
+                data,
+                // Men and Women keep the colours they have in the trend chart.
+                backgroundColor: [tok("--c-series-men"), tok("--c-series-women"), tok("--c-fg-subtle")],
+                borderColor: tok("--c-surface"), borderWidth: 2, hoverOffset: 4,
+            }] },
             options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { position: "bottom", labels: { color: "#d1d5db" } } },
+                responsive: true, maintainAspectRatio: false, cutout: "64%",
+                // One quick sweep; no spin-and-grow.
+                animation: motion(animate, { animateRotate: true, animateScale: false }),
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            color: tok("--c-fg-muted"), usePointStyle: true, pointStyle: "circle",
+                            boxWidth: 8, boxHeight: 8, padding: 16,
+                            // Count and share next to each name, so the
+                            // numbers don't hide behind a hover.
+                            generateLabels: (chart) =>
+                                Chart.overrides.doughnut.plugins.legend.labels.generateLabels(chart)
+                                    .map((l, i) => ({
+                                        ...l, lineWidth: 0,
+                                        text: `${l.text}  ${fmtNum(data[i])}${share(data[i])}`,
+                                    })),
+                        },
+                    },
+                    tooltip: {
+                        ...tooltipStyle(),
+                        callbacks: { label: (c) => ` ${c.label}: ${fmtNum(c.parsed)}${share(c.parsed)}` },
+                    },
+                },
             },
         });
     }
+
+    // ---- Growth: men and women by country --------------------------------
+    // A profile stores no country, only the position it last shared (on a
+    // ~1 km grid). Each position is matched to a country outline here in the
+    // browser; no position leaves the page. The outlines are a public map
+    // file (Natural Earth, 1:50m, from the world-atlas package).
+    const ATLAS_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
+    const CTY_TOP = 12;        // rows shown before "Show all"
+    // The outlines are simplified, so a position on the coast can fall just
+    // outside its country. Within this distance (about 33 km) the nearest
+    // country takes it.
+    const CTY_NEAR_DEG = 0.3;
+    let atlas = null;          // [{ name, polys: [{ box, rings }] }]
+    let ctyLoaded = false;     // loaded lazily, the first time Growth is shown
+    let ctyBusy = false;
+    let ctyShowAll = false;
+    let ctyData = null;        // what renderCountries draws
+    let ctyOpen = null;        // key of the country whose users are listed
+    let cuGender = "all";      // "all" | "male" | "female" | "other"
+    let cuAge = "all";         // "all" | an AGE_GROUPS label | "none"
+    let cuShown = 0;           // users listed so far
+    let cuCurrent = [];        // the filtered users, as listed
+    const CU_PAGE = 30;
+    // The age groups of the daily stats.
+    const AGE_GROUPS = [["18-24", 18, 24], ["25-29", 25, 29], ["30-34", 30, 34],
+        ["35-39", 35, 39], ["40-49", 40, 49], ["50+", 50, 999]];
+    function ageGroupOf(age) {
+        const g = age == null ? null : AGE_GROUPS.find(([, lo, hi]) => age >= lo && age <= hi);
+        return g ? g[0] : "none";
+    }
+
+    async function loadAtlas() {
+        if (atlas) return atlas;
+        if (!window.topojson) throw new Error("the map decoder did not load");
+        const res = await fetch(ATLAS_URL);
+        if (!res.ok) throw new Error("the country outlines did not load (" + res.status + ")");
+        const topo = await res.json();
+        atlas = topojson.feature(topo, topo.objects.countries).features
+            .filter((f) => f.geometry)
+            .map((f) => ({
+                name: f.properties.name,
+                polys: (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)
+                    .map((rings) => {
+                        let minX = 180, minY = 90, maxX = -180, maxY = -90;
+                        rings[0].forEach(([x, y]) => {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        });
+                        return { box: [minX, minY, maxX, maxY], rings };
+                    }),
+            }));
+        return atlas;
+    }
+
+    // Even-odd ray casting. x is the longitude, y the latitude.
+    function inRing(x, y, ring) {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+            if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+    }
+    function inPoly(x, y, p) {
+        return x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3] &&
+            inRing(x, y, p.rings[0]) && !p.rings.slice(1).some((hole) => inRing(x, y, hole));
+    }
+    // Distance in degrees of latitude from a point to a polygon's outline.
+    // k (the cosine of the latitude) evens out the narrowing of longitudes.
+    function distToPoly(x, y, p, k) {
+        const ring = p.rings[0];
+        let best = Infinity;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const ax = (ring[j][0] - x) * k, ay = ring[j][1] - y;
+            const dx = (ring[i][0] - x) * k - ax, dy = ring[i][1] - y - ay;
+            const len = dx * dx + dy * dy;
+            const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+            const px = ax + t * dx, py = ay + t * dy;
+            best = Math.min(best, px * px + py * py);
+        }
+        return Math.sqrt(best);
+    }
+    // The country a position is in, or null when it is out at sea.
+    function countryAt(lat, lng) {
+        for (const c of atlas) {
+            for (const p of c.polys) if (inPoly(lng, lat, p)) return c.name;
+        }
+        const k = Math.max(0.01, Math.cos((lat * Math.PI) / 180));
+        const reachX = CTY_NEAR_DEG / k;
+        let best = null, bestD = CTY_NEAR_DEG;
+        for (const c of atlas) {
+            for (const p of c.polys) {
+                if (lng < p.box[0] - reachX || lng > p.box[2] + reachX ||
+                    lat < p.box[1] - CTY_NEAR_DEG || lat > p.box[3] + CTY_NEAR_DEG) continue;
+                const d = distToPoly(lng, lat, p, k);
+                if (d < bestD) { bestD = d; best = c.name; }
+            }
+        }
+        return best;
+    }
+
+    // The same buckets the daily stats use, with "not specified" under Other.
+    function genderBucket(u) {
+        const g = String(u.gender || "").toLowerCase();
+        if (g === "male" || g === "man") return "male";
+        if (g === "female" || g === "woman") return "female";
+        return "other";
+    }
+
+    async function loadCountries(force) {
+        if (ctyBusy) return;
+        ctyBusy = true;
+        if (!ctyData) $("countryStatus").textContent = "Reading every profile's location…";
+        try {
+            // One read of the whole collection. From the local cache while it
+            // is fresh; a server read refreshes every profile in one go.
+            const [, snap] = await Promise.all([
+                loadAtlas(),
+                cachedGet(db.collection("users"), "countries", force),
+            ]);
+            const blank = () => ({ total: 0, male: 0, female: 0, other: 0, users: [] });
+            const by = new Map();
+            const none = blank(), offMap = blank();
+            const memo = new Map();   // the grid puts many profiles on one position
+            let profiles = 0;
+            snap.forEach((doc) => {
+                const u = doc.data() || {};
+                const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
+                if (!imgs.length && !u.gender && !u.publicId) return;   // what a deleted account leaves behind
+                profiles++;
+                const l = u.location;
+                let row = none;
+                if (l && typeof l.latitude === "number" && typeof l.longitude === "number" &&
+                    (l.latitude !== 0 || l.longitude !== 0)) {
+                    const key = l.latitude + "," + l.longitude;
+                    if (!memo.has(key)) memo.set(key, countryAt(l.latitude, l.longitude));
+                    const name = memo.get(key);
+                    if (!name) row = offMap;
+                    else {
+                        if (!by.has(name)) by.set(name, { name, ...blank() });
+                        row = by.get(name);
+                    }
+                }
+                const g = genderBucket(u);
+                const age = apvAge(u);
+                row.total++;
+                row[g]++;
+                row.users.push({
+                    uid: doc.id, u, g, age, ag: ageGroupOf(age),
+                    at: u.createdAt && u.createdAt.toMillis ? u.createdAt.toMillis() : 0,
+                });
+            });
+            const rows = [...by.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+            none.name = "No location shared";
+            offMap.name = "Out at sea, no country";
+            ctyData = {
+                rows, none, offMap, profiles,
+                located: profiles - none.total,
+                byKey: new Map([...rows.map((r) => [r.name, r]), ["__none", none], ["__sea", offMap]]),
+            };
+            if (ctyOpen && !(ctyData.byKey.get(ctyOpen) || {}).total) ctyOpen = null;
+            renderCountries();
+            renderCountryUsers();
+            $("countryStatus").textContent = "";
+        } catch (e) {
+            $("countryStatus").innerHTML =
+                "<span class='t-bad'>Could not load the country breakdown: " + esc(fmtErr(e)) + "</span>";
+        } finally {
+            ctyBusy = false;
+        }
+    }
+
+    function renderCountries() {
+        const d = ctyData;
+        if (!d) return;
+        const pct = (n, total) => Math.round((n / total) * 100) + "%";
+        const bar = (r) => {
+            if (!r.total) return "<span></span>";
+            const parts = [["male", "is-men", "men"], ["female", "is-women", "women"], ["other", "is-other", "other"]]
+                .filter(([k]) => r[k] > 0);
+            const label = parts.map(([k, , word]) => `${pct(r[k], r.total)} ${word}`).join(", ");
+            return `<div class="cbar" role="img" aria-label="${label}" title="${label}">` +
+                parts.map(([k, cls]) => `<i class="${cls}" style="flex-grow: ${r[k]}"></i>`).join("") + "</div>";
+        };
+        const line = (name, r, rest, key = name) => `
+            <div class="crow${rest ? " is-rest" : ""}${key === ctyOpen ? " is-open" : ""}" data-key="${esc(key)}"
+                 role="button" tabindex="0" aria-expanded="${key === ctyOpen}" title="Show these ${fmtNum(r.total)} users">
+                <span class="cname" title="${esc(name)}">${esc(name)}</span>
+                <span class="n is-total">${fmtNum(r.total)}</span>
+                <span class="n">${fmtNum(r.male)}</span>
+                <span class="n">${fmtNum(r.female)}</span>
+                <span class="n c-other">${fmtNum(r.other)}</span>
+                <span class="n c-ratio">${r.female > 0 ? (r.male / r.female).toFixed(2) : "—"}</span>
+                ${bar(r)}
+            </div>`;
+        const shown = ctyShowAll ? d.rows : d.rows.slice(0, CTY_TOP);
+        $("countryList").innerHTML = `
+            <div class="crow is-head">
+                <span>Country</span>
+                <span class="n">Users</span>
+                <span class="n">Men</span>
+                <span class="n">Women</span>
+                <span class="n c-other">Other</span>
+                <span class="n c-ratio">Men per woman</span>
+                <span class="ckey"><span><i class="is-men"></i>Men</span><span><i class="is-women"></i>Women</span><span><i class="is-other"></i>Other</span></span>
+            </div>` +
+            shown.map((r) => line(r.name, r)).join("") +
+            (d.offMap.total ? line(d.offMap.name, d.offMap, true, "__sea") : "") +
+            (d.none.total ? line(d.none.name, d.none, true, "__none") : "");
+        $("countryMeta").textContent =
+            `Men and women in each country, by the location each profile last shared: ` +
+            `${fmtNum(d.located)} of ${fmtNum(d.profiles)} profiles have shared one, ` +
+            `across ${fmtNum(d.rows.length)} ${d.rows.length === 1 ? "country" : "countries"}. ` +
+            `Counted from the profiles as they are now, not from the daily snapshot. ` +
+            `Click a country to see its users.`;
+        const more = $("countryMore");
+        more.classList.toggle("hidden", d.rows.length <= CTY_TOP);
+        more.textContent = ctyShowAll ? `Show the top ${CTY_TOP}` : `Show all ${fmtNum(d.rows.length)} countries`;
+    }
+    $("countryMore").onclick = () => { ctyShowAll = !ctyShowAll; renderCountries(); };
+
+    // A click on a country lists its users under the table; a second click
+    // on the same row puts the list away again.
+    function openCountry(key) {
+        ctyOpen = ctyOpen === key ? null : key;
+        cuGender = "all";
+        cuAge = "all";
+        cuShown = CU_PAGE;
+        renderCountries();
+        renderCountryUsers();
+        if (ctyOpen) {
+            $("countryUsers").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+        }
+    }
+    $("countryList").addEventListener("click", (e) => {
+        const row = e.target.closest(".crow[data-key]");
+        if (row) openCountry(row.dataset.key);
+    });
+    $("countryList").addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const row = e.target.closest(".crow[data-key]");
+        if (row) { e.preventDefault(); openCountry(row.dataset.key); }
+    });
+
+    const cuDay = (t) => (t && t.toDate ? t.toDate().toISOString().slice(0, 10) : null);
+
+    function renderCountryUsers() {
+        const row = ctyData && ctyOpen ? ctyData.byKey.get(ctyOpen) : null;
+        $("countryUsers").classList.toggle("hidden", !row);
+        if (!row) { $("cuList").innerHTML = ""; cuCurrent = []; return; }
+        const people = row.users;
+        const inGender = (p) => cuGender === "all" || p.g === cuGender;
+        const inAge = (p) => cuAge === "all" || p.ag === cuAge;
+        // Each filter's counts are taken within the other filter's choice, so
+        // a number on a button is what picking it would list.
+        const seg = (id, options, current, count) => {
+            $(id).innerHTML = options.map(([value, label]) =>
+                `<button data-v="${value}" class="${value === current ? "is-active" : ""}">${label}<span>${fmtNum(count(value))}</span></button>`
+            ).join("");
+        };
+        seg("cuGender", [["all", "All"], ["male", "Men"], ["female", "Women"], ["other", "Other"]], cuGender,
+            (v) => people.filter((p) => inAge(p) && (v === "all" || p.g === v)).length);
+        const ages = [["all", "All ages"], ...AGE_GROUPS.map(([label]) => [label, label.replace("-", "–")])];
+        if (people.some((p) => p.ag === "none")) ages.push(["none", "No age"]);
+        seg("cuAge", ages, cuAge,
+            (v) => people.filter((p) => inGender(p) && (v === "all" || p.ag === v)).length);
+
+        cuCurrent = people.filter((p) => inGender(p) && inAge(p)).sort((a, b) => b.at - a.at);
+        const shown = cuCurrent.slice(0, cuShown);
+        $("cuTitle").textContent = row.name;
+        $("cuSub").textContent = cuCurrent.length === people.length
+            ? `${fmtNum(people.length)} ${people.length === 1 ? "user" : "users"}, newest sign-ups first.`
+            : `${fmtNum(cuCurrent.length)} of ${fmtNum(people.length)} users match, newest sign-ups first.`;
+        $("cuList").innerHTML = shown.length ? shown.map((p, i) => {
+            const u = p.u;
+            const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
+            const joined = cuDay(u.createdAt), seen = cuDay(u.lastSeen);
+            const verified = [u.phoneVerified === true && "phone", u.worldIdVerified === true && "World ID",
+                u.photoVerified === true && "photo"].filter(Boolean);
+            return `
+            <div class="row">
+                <div class="row-main">
+                    <div class="row-title">${esc(u.publicId || p.uid)}${p.age != null ? ` <span class="t-muted" style="font-weight: 500;">${p.age}</span>` : ""}</div>
+                    <div class="row-meta"><span class="mono">${esc(p.uid)}</span></div>
+                    <div class="row-meta">
+                        ${u.gender ? `<span class="pill">${esc(u.gender)}</span>` : ""}
+                        ${joined ? `<span>Joined ${joined}</span>` : ""}
+                        ${seen ? `<span>Last seen ${seen}</span>` : ""}
+                        ${verified.length ? `<span>Verified: ${verified.join(", ")}</span>` : ""}
+                        ${u.isBlacklisted ? "<span class='pill pill-bad dot'>Blacklisted</span>" : ""}
+                    </div>
+                </div>
+                <div class="actions"><button class="cuApp btn btn-sm" data-i="${i}">App view</button></div>
+                <div class="thumbs">${imgs.length
+                    ? imgs.map((url) => `<div class="ph xs"><a href="${esc(url)}" target="_blank"><img src="${esc(url)}" alt="" loading="lazy"></a></div>`).join("")
+                    : "<span class='t-subtle small'>No photos</span>"}</div>
+            </div>`;
+        }).join("") : "<p class='empty'>No users match these filters.</p>";
+        const rest = cuCurrent.length - shown.length;
+        $("cuMore").classList.toggle("hidden", rest <= 0);
+        $("cuMore").textContent = `Show ${fmtNum(Math.min(CU_PAGE, rest))} more (${fmtNum(rest)} left)`;
+    }
+    const cuPick = (id, set) => $(id).addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-v]");
+        if (!b) return;
+        set(b.dataset.v);
+        cuShown = CU_PAGE;
+        renderCountryUsers();
+    });
+    cuPick("cuGender", (v) => { cuGender = v; });
+    cuPick("cuAge", (v) => { cuAge = v; });
+    $("cuMore").onclick = () => { cuShown += CU_PAGE; renderCountryUsers(); };
+    $("cuClose").onclick = () => { ctyOpen = null; renderCountries(); renderCountryUsers(); };
+    $("cuList").addEventListener("click", (e) => {
+        const b = e.target.closest(".cuApp");
+        const p = b && cuCurrent[Number(b.dataset.i)];
+        if (p) openAppView(p.uid, p.u);
+    });
 
     // ---- Image moderation ------------------------------------------------
     let modCursor = null;
@@ -714,24 +2310,27 @@
     let modLoaded = false; // moderation tab lazy-loaded on first open
     let modGender = "all"; // "all" | "Male" | "Female"
     let modHiddenGone = 0; // deleted (email-only) accounts filtered out of the queue
-    let modForce = false;  // this load cycle must bypass the local cache
     const MOD_PAGE = 50;
+    const MOD_PAGE_MAX = 400;
+    let modPageSize = MOD_PAGE; // grows while pages bring nothing new to review
+    let modFlagged = false;     // this cycle already fetched the "photos changed" profiles
+    let modScanned = 0;         // profiles looked at this cycle
+    const modSeen = new Set();  // uids already handled this cycle
+    const modRetried = new Set(); // profiles already re-read once this cycle
 
     // Users tab state.
     let usrCursor = null;
     let usrBusy = false;
     let usrHasMore = true;
     let usrLoaded = false; // users tab lazy-loaded on first open
-    let usrTotal = null;   // total user docs (from a count() query)
     let usrChecked = 0;    // rows loaded + image-checked so far
     let usrBroken = 0;     // rows with < 2 working images
-    let usrForce = false;  // this load cycle must bypass the local cache
     const USR_PAGE = 50;
 
     $("onlyUnreviewed").onchange = () => resetModeration();
-    $("refreshGrowth").onclick = () => loadGrowth(true);
-    $("refreshMod").onclick = () => resetModeration(true);
-    $("refreshUsers").onclick = () => resetUsers(true);
+    $("refreshGrowth").onclick = () => { loadGrowth(true); loadCountries(true); };
+    $("refreshMod").onclick = () => resetModeration();
+    $("refreshUsers").onclick = () => resetUsers();
 
     // Bulk delete accounts with fewer than 2 photos (broken/moderated-out), keeping
     // the email. Age-guarded server-side so in-progress signups aren't touched.
@@ -845,8 +2444,7 @@
             modGender = btn.dataset.gender;
             document.querySelectorAll(".gtab").forEach((b) => {
                 const active = b.dataset.gender === modGender;
-                b.className = "gtab px-3 py-1.5 rounded-lg text-sm font-semibold " +
-                    (active ? "bg-purple-600 text-white" : "bg-[#17102a] text-gray-300");
+                b.classList.toggle("is-active", active);
             });
             resetModeration();
         };
@@ -863,11 +2461,15 @@
 
     // `force` sticks for the whole load cycle (the auto-fill keeps calling
     // loadModeration), so a Refresh re-reads every page from the server.
-    function resetModeration(force) {
-        modForce = !!force;
+    function resetModeration() {
         modCursor = null;
         modHasMore = true;
         modHiddenGone = 0;
+        modPageSize = MOD_PAGE;
+        modFlagged = false;
+        modScanned = 0;
+        modSeen.clear();
+        modRetried.clear();
         $("modList").innerHTML = "";
         loadModeration();
     }
@@ -878,19 +2480,6 @@
     }
 
     // ---- Users tab -------------------------------------------------------
-    // Resolves whether an image URL actually loads (handles Firebase Storage
-    // tokened URLs without CORS issues, unlike fetch). Returns true/false.
-    function imageWorks(url) {
-        return new Promise((resolve) => {
-            if (!url) return resolve(false);
-            const img = new Image();
-            const done = (ok) => { img.onload = img.onerror = null; resolve(ok); };
-            img.onload = () => done(img.naturalWidth > 0);
-            img.onerror = () => done(false);
-            img.src = url;
-        });
-    }
-
     // Fills in the email for rows whose `users` doc has none, from Firebase Auth
     // (the source of truth) via the admin-only adminLookupEmails callable. Auth
     // records aren't readable from the web SDK, so without that function
@@ -912,17 +2501,17 @@
                 const noLogin = new Set((res.data && res.data.notFound) || []);
                 chunk.forEach(({ uid, el }) => {
                     if (emails[uid]) {
-                        show(el, `${esc(emails[uid])}<span class="text-gray-500 text-xs font-normal ml-2" title="From the Auth record — the profile doc has no email field">(auth)</span>`);
+                        show(el, `${esc(emails[uid])}<span class="t-subtle small" style="font-weight:500;margin-left:8px" title="From the Auth record — the profile doc has no email field">(auth)</span>`);
                     } else if (noLogin.has(uid)) {
-                        show(el, "<span class='text-amber-400'>(no login — orphaned profile)</span>");
+                        show(el, "<span class='t-warn'>(no login — orphaned profile)</span>");
                     } else {
-                        show(el, "<span class='text-gray-500'>(no email anywhere)</span>");
+                        show(el, "<span class='t-subtle'>(no email anywhere)</span>");
                     }
                 });
             } catch (e) {
                 console.warn("adminLookupEmails failed:", e && e.code, e && e.message);
                 chunk.forEach(({ el }) =>
-                    show(el, "<span class='text-gray-500'>(no email on profile)</span>"));
+                    show(el, "<span class='t-subtle'>(no email on profile)</span>"));
             }
         }
     }
@@ -938,36 +2527,22 @@
     $("brokenOnly").onchange = () => resetUsers();
 
     function renderUsersCount() {
-        const total = usrTotal == null ? "?" : usrTotal;
+        // The compat SDK has no count() query, so the total is the one in the
+        // latest daily stats snapshot: close, not exact.
+        const total = growthLatest && typeof growthLatest.totalUsers === "number"
+            ? "about " + fmtNum(growthLatest.totalUsers) : "?";
         $("usersCount").innerHTML =
-            `Checked <span class="text-white font-semibold">${usrChecked}</span> of ` +
-            `<span class="text-white font-semibold">${total}</span> users · ` +
-            `<span class="text-red-400">${usrBroken}</span> with broken / missing images`;
+            `Checked <span class="t-strong">${fmtNum(usrChecked)}</span> of ` +
+            `<span class="t-strong">${total}</span> users · ` +
+            `<span class="${usrBroken ? "t-bad" : "t-strong"}">${fmtNum(usrBroken)}</span> with broken or missing photos`;
     }
 
-    async function resetUsers(force) {
-        usrForce = !!force;
+    function resetUsers() {
         usrCursor = null;
         usrHasMore = true;
         usrChecked = 0;
         usrBroken = 0;
         $("usersList").innerHTML = "";
-        renderUsersCount();
-        // Total user count (best-effort). count() is an aggregate query — it
-        // always goes to the server, so keep the last value and reuse it while
-        // the tab's data is still fresh.
-        const cached = cacheState();
-        if (!force && isFresh("users") && typeof cached.usersCount === "number") {
-            usrTotal = cached.usersCount;
-        } else {
-            try {
-                const c = await db.collection("users").count().get();
-                usrTotal = c.data().count;
-                cacheWrite({ usersCount: usrTotal });
-            } catch (e) {
-                usrTotal = null;
-            }
-        }
         renderUsersCount();
         loadUsers();
     }
@@ -982,7 +2557,7 @@
                 .orderBy(firebase.firestore.FieldPath.documentId())
                 .limit(USR_PAGE);
             if (usrCursor) q = q.startAfter(usrCursor);
-            const snap = await cachedGet(q, "users", usrForce, USR_PAGE);
+            const snap = await q.get();   // always the server (see "Local cache")
             if (!snap.empty) usrCursor = snap.docs[snap.docs.length - 1];
 
             const list = $("usersList");
@@ -998,46 +2573,58 @@
                 // fillAuthEmails) instead of asserting there is no email.
                 const docEmail = typeof u.email === "string" ? u.email.trim() : "";
                 const el = document.createElement("div");
-                el.className = "card rounded-xl p-3";
+                el.className = "row";
                 el.innerHTML = `
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 justify-between">
-                        <div class="min-w-0">
-                            <div class="userEmail text-white font-semibold">${
-                                docEmail ? esc(docEmail)
-                                         : "<span class='text-gray-500'>checking email…</span>"}</div>
-                            <div class="text-gray-500 text-xs font-mono select-all">${esc(doc.id)}</div>
-                        </div>
-                        <div class="flex items-center gap-2 text-sm">
-                            <span class="text-gray-400">${esc(u.publicId || "")} ${esc(u.gender || "")}</span>
-                            <span class="imgSummary text-gray-400 whitespace-nowrap">${imgs.length} listed · checking…</span>
-                            <button class="usrDelBtn bg-gray-700 hover:bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg" title="Erase this account's data so they start over at onboarding (not a ban — use Blacklist for that)">Delete</button>
-                        </div>
+                    <div class="row-main">
+                        <div class="userEmail row-title">${
+                            docEmail ? esc(docEmail)
+                                     : "<span class='t-subtle'>checking email…</span>"}</div>
+                        <div class="mono">${esc(doc.id)}</div>
                     </div>
-                    <div class="imgRow flex gap-2 flex-wrap mt-2"></div>`;
+                    <div class="row-meta">
+                        <span>${esc([u.publicId, u.gender].filter(Boolean).join(" · "))}</span>
+                        <span class="imgSummary num">${imgs.length} listed · checking…</span>
+                        <button class="usrDelBtn btn btn-sm btn-danger" title="Erase this account's data so they start over at onboarding (not a ban — use Blacklist for that)">Delete</button>
+                    </div>
+                    <div class="imgRow thumbs"></div>`;
                 list.appendChild(el);
                 if (!docEmail) needEmail.push({ uid: doc.id, el });
                 el.querySelector(".usrDelBtn").onclick = () =>
                     deleteUser(doc.id, u.publicId || docEmail || doc.id, el);
 
-                // Check each listed URL; color the thumbnail by working/broken.
+                // Every photo goes on the page straight away and reports back
+                // as it loads or fails: one download per photo, where there used
+                // to be a hidden test download and then a second one to show it.
                 const row = el.querySelector(".imgRow");
                 if (imgs.length === 0) {
-                    row.innerHTML = "<span class='text-red-400 text-xs'>No image URLs in profile</span>";
+                    row.innerHTML = "<span class='t-bad small'>No photo URLs on this profile</span>";
                 }
                 let working = 0;
-                pageChecks.push(Promise.all(imgs.map(async (url) => {
-                    const ok = await imageWorks(url);
-                    if (ok) working++;
-                    const tile = document.createElement("a");
-                    tile.href = url; tile.target = "_blank";
-                    tile.innerHTML = `<img src="${esc(url)}" title="${ok ? "loads OK" : "BROKEN / 404"}"
-                        class="w-16 h-20 object-cover rounded border-2 ${ok ? "border-green-500" : "border-red-500 opacity-60"}">`;
+                pageChecks.push(Promise.all(imgs.map((url) => new Promise((resolve) => {
+                    const tile = document.createElement("div");
+                    tile.className = "ph sm";
+                    tile.innerHTML = `<a href="${esc(url)}" target="_blank"><img alt=""></a>`;
+                    const img = tile.querySelector("img");
+                    const done = (ok) => {
+                        img.onload = img.onerror = null;
+                        if (ok) working++;
+                        else {
+                            tile.classList.add("is-broken");
+                            tile.insertAdjacentHTML("beforeend", "<span class='ph-flag'>BROKEN</span>");
+                        }
+                        tile.title = ok ? "loads OK" : "BROKEN / 404";
+                        resolve();
+                    };
+                    img.onload = () => done(img.naturalWidth > 0);
+                    img.onerror = () => done(false);
                     row.appendChild(tile);
-                })).then(() => {
+                    if (url) img.src = url;
+                    else done(false);
+                }))).then(() => {
                     const broken = imgs.length - working;
                     el.querySelector(".imgSummary").innerHTML =
-                        `${imgs.length} listed · <span class="text-green-400">${working} ok</span>` +
-                        (broken ? ` · <span class="text-red-400">${broken} broken</span>` : "");
+                        `${imgs.length} listed · <span class="t-good">${working} ok</span>` +
+                        (broken ? ` · <span class="t-bad">${broken} broken</span>` : "");
                     if (working < 2) usrBroken++; // missing or too few working
                     // "Broken only" filter: hide rows that have >=2 working images.
                     if (brokenOnly && working >= 2) el.classList.add("hidden");
@@ -1059,7 +2646,7 @@
         } catch (e) {
             usrHasMore = false;
             $("usersStatus").innerHTML =
-                "<span class='text-red-400'>Failed to load users: " + esc(e.message) + "</span>";
+                "<span class='t-bad'>Failed to load users: " + esc(e.message) + "</span>";
         } finally {
             usrBusy = false;
             // Keep auto-filling until the page can scroll (or we run out).
@@ -1093,13 +2680,14 @@
 
     function audRow(uid, email, note, extraHtml) {
         const el = document.createElement("div");
-        el.className = "card rounded-xl p-3 flex flex-wrap items-center gap-x-4 gap-y-2 justify-between";
+        el.className = "row";
+        el.dataset.uid = uid;
         el.innerHTML = `
-            <div class="min-w-0">
-                <div class="text-white font-semibold break-all">${email ? esc(email) : "<span class='text-gray-500'>(no email)</span>"}</div>
-                <div class="text-gray-500 text-xs font-mono select-all break-all">${esc(uid)}</div>
+            <div class="row-main">
+                <div class="row-title">${email ? esc(email) : "<span class='t-subtle'>(no email)</span>"}</div>
+                <div class="mono">${esc(uid)}</div>
             </div>
-            <div class="flex items-center gap-3 text-sm flex-wrap">
+            <div class="row-meta">
                 ${note || ""}
                 ${extraHtml || ""}
             </div>`;
@@ -1117,6 +2705,12 @@
         $("auditSummary").innerHTML = "";
         $("releaseAllBtn").classList.add("hidden");
         try {
+            // Decided once for the whole scan. (Decided page by page, the first
+            // page's server read marked the scan fresh and every later page
+            // came from the local cache, whatever its age.)
+            force = !!force || !isFresh("audit");
+            const emailsFromCache = !force;
+
             // 1. Read every user doc, paging to the end.
             const all = [];
             let cursor = null;
@@ -1135,16 +2729,25 @@
             // 1b. Emails live in users/{uid}/private/profile since 2026-11-17
             //     (the app's private-data move); older docs may still carry one.
             const privateEmail = {};
-            for (let i = 0; i < all.length; i += 50) {
-                await Promise.all(all.slice(i, i + 50).map(async ({ uid }) => {
+            const readPrivate = async (uid) => {
+                const ref = db.collection("users").doc(uid).collection("private").doc("profile");
+                if (emailsFromCache) {
+                    try { return await ref.get({ source: "cache" }); }
+                    catch (e) { /* not in the local cache: ask the server */ }
+                }
+                return ref.get();
+            };
+            // One read per account, so the batch size is what sets the pace.
+            const EMAIL_BATCH = 250;
+            for (let i = 0; i < all.length; i += EMAIL_BATCH) {
+                await Promise.all(all.slice(i, i + EMAIL_BATCH).map(async ({ uid }) => {
                     try {
-                        const p = await db.collection("users").doc(uid)
-                            .collection("private").doc("profile").get();
+                        const p = await readPrivate(uid);
                         const e = p.exists ? p.get("email") : null;
                         if (typeof e === "string" && e.trim()) privateEmail[uid] = e.trim();
                     } catch (e) { /* not deployed yet / no access: public field only */ }
                 }));
-                $("auditStatus").textContent = `Reading emails… ${Math.min(i + 50, all.length)}/${all.length}`;
+                $("auditStatus").textContent = `Reading emails… ${Math.min(i + EMAIL_BATCH, all.length)}/${all.length}`;
             }
 
             // 2. Sort into buckets.
@@ -1193,30 +2796,30 @@
 
             // 4. Summary tiles.
             const tile = (label, value, cls) => `
-                <div class="card rounded-xl p-4">
-                    <div class="text-2xl font-bold ${cls || "text-white"}">${value}</div>
-                    <div class="text-gray-400 text-sm mt-1">${label}</div>
+                <div class="card stat">
+                    <div class="stat-label">${label}</div>
+                    <div class="stat-value sm ${cls || ""}">${fmtNum(value)}</div>
                 </div>`;
             $("auditSummary").innerHTML =
-                tile("user docs total", all.length) +
-                tile("locked out of sign-in", lockedBlocked.length, lockedBlocked.length ? "text-red-400" : "text-green-400") +
-                tile("blacklisted", blacklisted.length, "text-amber-400") +
-                tile("duplicated emails", dupes.length, dupes.length ? "text-amber-400" : "text-white");
+                tile("User docs", all.length) +
+                tile("Locked out of sign-in", lockedBlocked.length, lockedBlocked.length ? "t-bad" : "t-good") +
+                tile("Blacklisted", blacklisted.length, blacklisted.length ? "t-warn" : "") +
+                tile("Duplicated emails", dupes.length, dupes.length ? "t-warn" : "");
 
             // 5. Locked out — each with a "Let back in".
             if (!locked.length) {
                 $("auditLocked").innerHTML = lookupFailed
-                    ? "<p class='text-amber-400 text-sm'>Could not reach adminLookupEmails, so login status is unknown. Deploy the function and refresh.</p>"
-                    : "<p class='text-green-400 text-sm'>Nobody is locked out.</p>";
+                    ? "<p class='note t-warn'>Could not reach adminLookupEmails, so login status is unknown. Deploy the function and refresh.</p>"
+                    : "<p class='note t-good'>Nobody is locked out.</p>";
             } else {
                 $("releaseAllBtn").classList.remove("hidden");
                 locked.forEach((r) => {
                     const email = r.email || authEmail[r.uid] || "";
                     const el = audRow(r.uid, email,
                         email
-                            ? "<span class='text-red-400'>login gone &middot; email blocks sign-in</span>"
-                            : "<span class='text-gray-500'>login gone &middot; no email, so nothing was blocking them &mdash; dead record</span>",
-                        `<button class="audRelease bg-gray-700 hover:bg-green-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg" title="Delete the leftover record so this person can sign up and onboard again">Let back in</button>`);
+                            ? "<span class='pill pill-bad dot'>login gone &middot; email blocks sign-in</span>"
+                            : "<span class='t-subtle'>login gone &middot; no email, so nothing was blocking them &mdash; dead record</span>",
+                        `<button class="audRelease btn btn-sm" title="Delete the leftover record so this person can sign up and onboard again">Let back in</button>`);
                     el.querySelector(".audRelease").onclick = () => releaseUser(r.uid, email, el);
                     $("auditLocked").appendChild(el);
                 });
@@ -1224,13 +2827,13 @@
 
             // 6. Blacklisted — each with an un-ban.
             if (!blacklisted.length) {
-                $("auditBlacklist").innerHTML = "<p class='text-gray-500 text-sm'>Nobody is blacklisted.</p>";
+                $("auditBlacklist").innerHTML = "<p class='note t-subtle'>Nobody is blacklisted.</p>";
             } else {
                 blacklisted.forEach((r) => {
                     const who = [r.u.publicId, r.u.gender].filter(Boolean).map(esc).join(" &middot; ");
                     const el = audRow(r.uid, r.email,
-                        `<span class="text-gray-400">${who}</span>`,
-                        `<button class="audUnban bg-gray-700 hover:bg-purple-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg" title="Lift the ban — their profile becomes visible again">Un-blacklist</button>`);
+                        `<span>${who}</span>`,
+                        `<button class="audUnban btn btn-sm" title="Lift the ban — their profile becomes visible again">Un-blacklist</button>`);
                     el.querySelector(".audUnban").onclick = () => unblacklistUser(r.uid, r.email || r.uid, el);
                     $("auditBlacklist").appendChild(el);
                 });
@@ -1239,28 +2842,28 @@
             // 7. Wiped but fine.
             $("auditWiped").innerHTML = fine.length
                 ? ""
-                : "<p class='text-gray-500 text-sm'>None.</p>";
+                : "<p class='note t-subtle'>None.</p>";
             fine.forEach((r) => {
                 $("auditWiped").appendChild(audRow(r.uid, r.email || authEmail[r.uid] || "",
-                    "<span class='text-green-400'>login OK &middot; re-onboards on this uid</span>", ""));
+                    "<span class='pill pill-good dot'>login OK &middot; re-onboards on this uid</span>", ""));
             });
 
             // 8. Duplicate emails.
             $("auditDupes").innerHTML = dupes.length
                 ? ""
-                : "<p class='text-gray-500 text-sm'>No duplicated emails.</p>";
+                : "<p class='note t-subtle'>No duplicated emails.</p>";
             dupes.forEach(([email, rows]) => {
                 const wrap = document.createElement("div");
-                wrap.className = "card rounded-xl p-3";
-                wrap.innerHTML = `<div class="text-white font-semibold mb-2 break-all">${esc(email)} <span class="text-gray-500 text-sm font-normal">&times;${rows.length}</span></div>`;
+                wrap.className = "dupe";
+                wrap.innerHTML = `<div class="row-title">${esc(email)} <span class="t-subtle small" style="font-weight:500">&times;${rows.length}</span></div>`;
                 rows.forEach(({ uid, u }) => {
-                    const state = u.isBlacklisted === true ? "<span class='text-amber-400'>blacklisted</span>"
-                        : isWipedDoc(u) ? "<span class='text-red-400'>wiped / email-only</span>"
-                        : "<span class='text-green-400'>active profile</span>";
+                    const state = u.isBlacklisted === true ? "<span class='pill pill-warn dot'>blacklisted</span>"
+                        : isWipedDoc(u) ? "<span class='pill pill-bad dot'>wiped / email-only</span>"
+                        : "<span class='pill pill-good dot'>active profile</span>";
                     const line = document.createElement("div");
-                    line.className = "flex flex-wrap items-center justify-between gap-3 text-sm py-1 border-t border-[#2a2040]";
-                    line.innerHTML = `<span class="text-gray-500 font-mono text-xs select-all break-all">${esc(uid)}</span>
-                        <span class="flex items-center gap-3">${state}<span class="text-gray-400">${esc(u.publicId || "")}</span></span>`;
+                    line.className = "dupe-line";
+                    line.innerHTML = `<span class="mono">${esc(uid)}</span>
+                        <span class="row-meta">${state}<span>${esc(u.publicId || "")}</span></span>`;
                     wrap.appendChild(line);
                 });
                 $("auditDupes").appendChild(wrap);
@@ -1269,7 +2872,7 @@
             $("auditStatus").textContent = `Scanned ${all.length} user docs.`;
         } catch (e) {
             $("auditStatus").innerHTML =
-                "<span class='text-red-400'>Scan failed: " + esc(e.message) + "</span>";
+                "<span class='t-bad'>Scan failed: " + esc(e.message) + "</span>";
         } finally {
             audBusy = false;
         }
@@ -1293,7 +2896,7 @@
             await ref.collection("private").doc("profile").delete().catch(() => {});
             await ref.delete();
             if (el) {
-                el.classList.add("opacity-50");
+                el.classList.add("is-done");
                 if (btn) btn.textContent = "Released";
             }
             return true;
@@ -1306,7 +2909,7 @@
 
     $("releaseAllBtn").onclick = async () => {
         const rows = [...document.querySelectorAll("#auditLocked .audRelease")]
-            .map((b) => b.closest(".card")).filter((el) => !el.classList.contains("opacity-50"));
+            .map((b) => b.closest(".row")).filter((el) => !el.classList.contains("is-done"));
         if (!rows.length) return;
         if (!confirm(
             `Let all ${rows.length} locked-out account(s) back in?\n\n` +
@@ -1316,7 +2919,7 @@
         btn.disabled = true;
         let ok = 0, failed = 0;
         for (const el of rows) {
-            const uid = el.querySelector(".font-mono").textContent;
+            const uid = el.dataset.uid;
             (await releaseUser(uid, "", el, true)) ? ok++ : failed++;
             btn.textContent = `Releasing… ${ok + failed}/${rows.length}`;
         }
@@ -1333,7 +2936,7 @@
         btn.disabled = true;
         try {
             await db.collection("users").doc(uid).update({ isBlacklisted: false });
-            el.classList.add("opacity-50");
+            el.classList.add("is-done");
             btn.textContent = "Un-blacklisted";
         } catch (e) {
             btn.disabled = false;
@@ -1343,81 +2946,363 @@
 
     $("refreshAudit").onclick = () => loadAudit(true);
 
+    // Photo review state. "Mark reviewed" stores the exact photo set it approved
+    // in `imagesReviewedUrls`; a profile is reviewed only while every current
+    // photo is in that set. So adding or replacing a photo puts the profile back
+    // in the queue on its own — whatever app version made the change (the app
+    // also writes `imagesReviewed: false` on a photo save, since V1.3.18).
+    // Removing a photo keeps it reviewed: what's left was already approved.
+    // Reviews from before `imagesReviewedUrls` existed only have the flag, which
+    // is trusted until the next review records a set.
+    function reviewedSet(u) {
+        return Array.isArray(u.imagesReviewedUrls) ? new Set(u.imagesReviewedUrls) : null;
+    }
+    function needsReview(u) {
+        if (u.imagesReviewed !== true) return true;
+        const seen = reviewedSet(u);
+        if (!seen) return false;
+        const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
+        return imgs.some((url) => !seen.has(url));
+    }
+
+    // ---- App view ---------------------------------------------------------
+    // The home card of the app (UserProfileCard in geesly/lib/main.dart),
+    // rebuilt from its layout code: the photo fills the card between the
+    // header and the bottom bar with BoxFit.cover, a blurred strip of the
+    // same photo sits behind the header, scrims fade the top and the bottom,
+    // and the name block and rating bar lie over the bottom of the photo.
+    // What decides the crop is the size of the phone, so there are two:
+    //   iphone   393 x 852 pt, 59 pt status bar. The glass tab bar floats
+    //            over the photo (64 pt pill + 20 pt above and below), so the
+    //            card runs to the bottom of the screen.
+    //   android  412 x 915 dp, 28 dp status bar. The solid 56 dp tab bar (and
+    //            a 20 dp gesture strip) sit below the card.
+    // The toolbar is 56 on both (AppBar's default).
+    const APV_DEVICES = {
+        iphone: { w: 393, h: 852, status: 59, tabs: 104, below: 0 },
+        android: { w: 412, h: 915, status: 28, tabs: 0, below: 76 },
+    };
+    let apv = null;   // { uid, u, urls, i, device }
+
+    // How every photo tile on the page is drawn: cut as the app's home card
+    // cuts it on one of the two phones above, or whole. Kept between visits.
+    const PHOTO_VIEW_KEY = "geeslyAdminPhotoView";
+    let photoView = "iphone";
+    function setPhotoView(view) {
+        photoView = APV_DEVICES[view] || view === "whole" ? view : "iphone";
+        const d = APV_DEVICES[photoView];
+        document.body.classList.toggle("photos-app", !!d);
+        // Width over height of the photo area: the card between the header
+        // (status bar + 56) and whatever covers its bottom.
+        if (d) document.body.style.setProperty("--ph-ar", `${d.w} / ${d.h - d.below - d.status - 56 - d.tabs}`);
+        document.querySelectorAll("#photoView button").forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.view === photoView));
+        try { localStorage.setItem(PHOTO_VIEW_KEY, photoView); } catch (e) { /* private mode */ }
+    }
+    document.querySelectorAll("#photoView button").forEach((b) => {
+        b.onclick = () => setPhotoView(b.dataset.view);
+    });
+    {
+        let saved = null;
+        try { saved = localStorage.getItem(PHOTO_VIEW_KEY); } catch (e) { /* private mode */ }
+        setPhotoView(saved || "iphone");
+    }
+
+    function apvAge(u) {
+        const b = u.birthDate && u.birthDate.toDate ? u.birthDate.toDate() : null;
+        if (!b) return null;
+        const now = new Date();
+        let age = now.getFullYear() - b.getFullYear();
+        if (now.getMonth() < b.getMonth() ||
+            (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) age--;
+        return age;
+    }
+
+    function openAppView(uid, u) {
+        const urls = (Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [])
+            .filter((x) => typeof x === "string" && x);
+        apv = { uid, u, urls, i: 0, device: APV_DEVICES[photoView] ? photoView : (apv ? apv.device : "iphone") };
+        $("apvName").textContent = u.publicId || uid;
+        $("apvUid").textContent = uid;
+        $("appView").classList.remove("hidden");
+        renderAppView();
+        $("apvClose").focus();
+    }
+    function closeAppView() {
+        $("appView").classList.add("hidden");
+        $("phoneBox").innerHTML = "";
+        if (apv) apv = { device: apv.device };   // remember only the phone picked
+    }
+    function stepAppView(by) {
+        if (!apv || !apv.urls || apv.urls.length < 2) return;
+        // The app stops at the first and last photo; so does this.
+        apv.i = Math.max(0, Math.min(apv.urls.length - 1, apv.i + by));
+        renderAppView();
+    }
+
+    function renderAppView() {
+        if (!apv || !apv.urls) return;
+        const d = APV_DEVICES[apv.device];
+        const { u, urls } = apv;
+        const url = urls[apv.i] || "";
+        const many = urls.length > 1;
+        const headerBottom = d.status + 56;       // status bar + toolbar
+        const cardH = d.h - d.below;              // the card: all of the screen above a solid bar
+        const inset = d.tabs;                     // what a floating tab bar covers
+        const photoH = cardH - headerBottom - inset;
+        const css = (x) => String(x).replace(/["\\\n]/g, "");
+        const bg = url ? `background-image: url(&quot;${esc(css(url))}&quot;)` : "";
+        const age = apvAge(u);
+        const badge = (u.phoneVerified === true || u.worldIdVerified === true || u.photoVerified === true)
+            ? "<svg viewBox='0 0 24 24' aria-label='Verified'><path d='M12 1l2.6 2.2 3.4-.3 1 3.3 3 1.6-1.2 3.2 1.2 3.2-3 1.6-1 3.3-3.4-.3L12 23l-2.6-2.2-3.4.3-1-3.3-3-1.6L3.2 13 2 9.8l3-1.6 1-3.3 3.4.3L12 1zm-1.2 14.6l6-6-1.4-1.4-4.6 4.6-2-2-1.4 1.4 3.4 3.4z'/></svg>"
+            : "";
+        const hasCity = u.shareLocation !== false && u.location;
+        // The fade at the photo's edges: 28 pt at the top, and at the bottom
+        // too when a floating tab bar lies over it.
+        const mask = `linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), ${inset ? "transparent" : "#000"} 100%)`;
+        // Fit the window. On a phone the controls sit in a row above the
+        // preview, so their height comes off what is left for it.
+        const stacked = window.matchMedia("(max-width: 760px)").matches;
+        const above = stacked ? $("appView").querySelector(".appview-side").offsetHeight + 12 : 0;
+        const edge = stacked ? 46 : 60;   // the dialog's padding plus the phone's outline
+        const s = Math.min(1, (window.innerHeight - above - edge) / d.h, (window.innerWidth - edge) / d.w);
+        $("phoneBox").style.cssText = `width: ${d.w * s}px; height: ${d.h * s}px;`;
+        $("phoneBox").innerHTML = `
+            <div class="phone${apv.device === "android" ? " is-android" : ""}" style="width: ${d.w}px; height: ${d.h}px; transform: scale(${s});">
+                <div class="pc" style="height: ${cardH}px;">
+                    <div class="pc-blur" style="top: 0; height: ${headerBottom + 32}px;"><i style="${bg}; background-position: top center;"></i></div>
+                    ${inset ? `<div class="pc-blur" style="bottom: 0; height: ${inset + 32}px;"><i style="${bg}; background-position: bottom center;"></i></div>` : ""}
+                    <div class="pc-photo" style="top: ${headerBottom}px; height: ${photoH}px; -webkit-mask-image: ${mask}; mask-image: ${mask};">
+                        ${url ? `<img src="${esc(url)}" alt="">` : ""}
+                        <div class="pc-missing hidden">This photo did not load</div>
+                    </div>
+                    <div class="pc-scrim" style="top: 0; height: ${headerBottom + 70}px; background: linear-gradient(to bottom, #0E0B14 0, rgba(14,11,20,0.85) ${d.status}px, rgba(14,11,20,0.5) ${headerBottom}px, rgba(14,11,20,0) 100%);"></div>
+                    <div class="pc-scrim" style="bottom: 0; height: ${360 + inset}px; background: linear-gradient(to top, rgba(14,11,20,0.95) 0, rgba(14,11,20,0.78) 40%, rgba(14,11,20,0) 100%);"></div>
+                    ${many ? `<button class="pc-tap" style="left: 0;" aria-label="Previous photo"></button><button class="pc-tap" style="right: 0;" aria-label="Next photo"></button>` : ""}
+                    ${many ? `<div class="pc-segs" style="top: ${headerBottom + 4}px;">${urls.map((_, i) => `<i class="${i === apv.i ? "is-on" : ""}"></i>`).join("")}</div>` : ""}
+                    <div class="pc-id" style="bottom: ${16 + inset}px;">
+                        <div class="pc-idrow">
+                            <div class="pc-idtext">
+                                <div class="pc-name">${esc(u.publicId || "")}${age != null ? `<span> ${age}</span>` : ""}${badge}</div>
+                                ${hasCity ? "<div class='pc-city'>City · distance</div>" : ""}
+                            </div>
+                            <div class="pc-info">i</div>
+                        </div>
+                        <div class="pc-beaks"><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+                <div class="ph-status" style="height: ${d.status}px;"><span>9:41</span><span></span></div>
+                <div class="ph-head" style="top: ${d.status}px;"><b>geesly</b><span class="ph-pill">120</span><span class="ph-bell"></span></div>
+                <div class="ph-tabs ${inset ? "is-float" : "is-solid"}" style="${inset ? "bottom: 20px;" : `height: ${d.below}px;`}">
+                    <span>Home</span><span>Favorites</span><span>Chat</span><span>Profile</span>
+                </div>
+            </div>`;
+        const box = $("phoneBox");
+        const img = box.querySelector(".pc-photo img");
+        if (img) img.onerror = () => box.querySelector(".pc-missing").classList.remove("hidden");
+        else box.querySelector(".pc-missing").classList.remove("hidden");
+        const taps = box.querySelectorAll(".pc-tap");
+        if (taps.length) {
+            taps[0].onclick = () => stepAppView(-1);
+            taps[1].onclick = () => stepAppView(1);
+        }
+        $("apvCount").textContent = urls.length ? `Photo ${apv.i + 1} of ${urls.length}` : "No photos";
+        $("apvPrev").disabled = apv.i <= 0;
+        $("apvNext").disabled = apv.i >= urls.length - 1;
+        $("apvOpen").classList.toggle("hidden", !url);
+        if (url) $("apvOpen").href = url;
+        document.querySelectorAll(".dtab").forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.device === apv.device));
+    }
+
+    $("apvClose").onclick = closeAppView;
+    $("apvPrev").onclick = () => stepAppView(-1);
+    $("apvNext").onclick = () => stepAppView(1);
+    document.querySelectorAll(".dtab").forEach((b) => {
+        b.onclick = () => { if (apv) { apv.device = b.dataset.device; renderAppView(); } };
+    });
+    // A click on the dimmed backdrop closes it, like Escape.
+    $("appView").addEventListener("click", (e) => { if (e.target === $("appView")) closeAppView(); });
+    document.addEventListener("keydown", (e) => {
+        if ($("appView").classList.contains("hidden")) return;
+        if (e.key === "Escape") closeAppView();
+        else if (e.key === "ArrowLeft") stepAppView(-1);
+        else if (e.key === "ArrowRight") stepAppView(1);
+    });
+    window.addEventListener("resize", () => {
+        if (!$("appView").classList.contains("hidden")) renderAppView();
+    });
+
+    // One moderation card, or null for what a deleted account leaves behind:
+    // tombstoneAndDeleteAccount scrubs the doc down to (at most) an email.
+    // There is nothing to moderate on one and it never gets an
+    // `imagesReviewed` flag, so it would sit in the queue forever.
+    function buildModCard(uid, u) {
+        const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
+        if (!imgs.length && !u.gender && !u.publicId) return null;
+        const pending = needsReview(u);
+        // Reviewed before and back in the queue = the photos changed since.
+        const changed = pending && u.imagesReviewedAt != null;
+        const seen = reviewedSet(u);
+        const photos = imgs.length
+            ? imgs.map((url) => {
+                // Not in the last approved set = added since that review.
+                const isNew = changed && seen && !seen.has(url);
+                return `
+                <div class="ph imgTile${isNew ? " is-new" : ""}">
+                    <a href="${esc(url)}" target="_blank"><img src="${esc(url)}" alt="" loading="lazy"></a>
+                    ${isNew ? "<span class='ph-flag'>NEW</span>" : ""}
+                    <button class="ph-del imgDel" data-url="${esc(url)}" title="Delete this photo" aria-label="Delete this photo">&times;</button>
+                </div>`;
+            }).join("")
+            : "<span class='t-subtle small'>No photos</span>";
+        const badge = u.isBlacklisted
+            ? "<span class='pill pill-bad dot'>Blacklisted</span>"
+            : changed
+                ? "<span class='pill pill-warn dot'>Photos changed since review</span>"
+                : (!pending ? "<span class='pill pill-good dot'>Reviewed</span>" : "");
+        const name = u.publicId || uid;
+        const el = document.createElement("div");
+        el.className = "card mcard";
+        el.innerHTML = `
+            <div class="mcard-head">
+                <div class="who">
+                    <div class="who-line">
+                        <span class="who-name">${esc(name)}</span>
+                        ${u.gender ? `<span class="pill">${esc(u.gender)}</span>` : ""}
+                        ${badge}
+                    </div>
+                    <div class="mono" title="User UID (tap to select)">${esc(uid)}</div>
+                </div>
+                <div class="actions">
+                    <button class="reviewBtn btn btn-good">Mark reviewed</button>
+                    <button class="banBtn btn btn-danger">Blacklist</button>
+                    <button class="delBtn btn">Delete (re-onboard)</button>
+                    <button class="appBtn btn btn-ghost" title="See these photos the way the app's home card shows them">App view</button>
+                    <button class="refreshBtn btn btn-ghost" title="Read this profile again and show its current photos — changes nothing">Refresh</button>
+                    <button class="skipBtn btn btn-ghost" title="Hide this card and carry on — changes nothing">Skip</button>
+                </div>
+            </div>
+            <div class="photos">${photos}</div>`;
+        el.querySelector(".reviewBtn").onclick = () => markReviewed(uid, el);
+        el.querySelector(".banBtn").onclick = () => blacklist(uid, name, el);
+        el.querySelector(".delBtn").onclick = () => deleteUser(uid, name, el);
+        el.querySelector(".appBtn").onclick = () => openAppView(uid, u);
+        el.querySelector(".refreshBtn").onclick = () => refreshCard(uid, el, true);
+        el.querySelector(".skipBtn").onclick = () => skipCard(el);
+        el.querySelectorAll(".imgDel").forEach((b) => {
+            b.onclick = () => deleteImage(uid, b.dataset.url, name, el, b);
+        });
+        el.querySelectorAll(".imgTile img").forEach((img) => {
+            img.onerror = () => photoFailed(uid, el, img);
+        });
+        return el;
+    }
+
+    // A photo on a card did not load. Say so on the tile, and read the profile
+    // again, once: the usual reason is that it changed after the card was
+    // drawn (new photos, or the account was deleted).
+    function photoFailed(uid, el, img) {
+        const tile = img.closest(".imgTile");
+        if (tile && !tile.classList.contains("is-broken")) {
+            tile.classList.remove("is-new");
+            const flag = tile.querySelector(".ph-flag");
+            if (flag) flag.remove();
+            tile.classList.add("is-broken");
+            tile.insertAdjacentHTML("beforeend", "<span class='ph-flag'>NOT FOUND</span>");
+        }
+        if (!modRetried.has(uid) && el.isConnected) refreshCard(uid, el, false);
+    }
+
+    // Re-read one profile from the server and redraw only its card. `manual`
+    // is a click on the card's Refresh: that one reports a failure.
+    async function refreshCard(uid, el, manual) {
+        modRetried.add(uid);
+        const btn = el.querySelector(".refreshBtn");
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "Refreshing…";
+        try {
+            const snap = await db.collection("users").doc(uid).get({ source: "server" });
+            btn.textContent = "Refresh";
+            if (!el.isConnected) return;   // skipped, or the queue reloaded, meanwhile
+            const fresh = snap.exists ? buildModCard(uid, snap.data() || {}) : null;
+            if (fresh) el.replaceWith(fresh);
+            else markCardGone(el, "This profile no longer exists: the account was deleted. Nothing to review.");
+        } catch (e) {
+            btn.disabled = false;
+            btn.textContent = "Refresh";
+            if (manual) alert("Could not refresh this profile: " + fmtErr(e));
+            else console.warn("Refresh after a failed photo:", uid, fmtErr(e));
+        }
+    }
+
     async function loadModeration() {
         if (modBusy || !modHasMore) return;
         modBusy = true;
-        $("modStatus").textContent = "Loading…";
+        $("modStatus").textContent = modScanned
+            ? `Checking older profiles… ${fmtNum(modScanned)} checked`
+            : "Loading…";
+        let added = 0;
+        const pageSize = modPageSize;
         try {
-            let q = db.collection("users");
-            if (modGender !== "all") q = q.where("gender", "==", modGender);
-            q = q.orderBy(firebase.firestore.FieldPath.documentId()).limit(MOD_PAGE);
+            // Newest sign-ups first. Nearly everything waiting for a first review
+            // signed up in the last few days, so it is on the first page. (Sorted
+            // by document id, i.e. at random, the queue had to read through the
+            // whole user base 50 at a time to find those same profiles.)
+            // The gender filter is applied below, not in the query: with this
+            // ordering it would need a composite index.
+            let q = db.collection("users").orderBy("createdAt", "desc").limit(pageSize);
             if (modCursor) q = q.startAfter(modCursor);
-            const snap = await cachedGet(q, "moderation", modForce, MOD_PAGE);
+            // Once per cycle, also fetch the profiles whose photos changed after
+            // a review (the app sets imagesReviewed to false on a photo save).
+            // They can be accounts of any age, so they go to the front instead
+            // of waiting for the scroll to reach them.
+            const firstPage = !modFlagged;
+            modFlagged = true;
+            // Always from the server (see "Local cache"): a card drawn from a
+            // stale copy shows photos that are no longer there.
+            const [flagged, snap] = await Promise.all([
+                firstPage ? db.collection("users").where("imagesReviewed", "==", false).get() : null,
+                q.get(),
+            ]);
             if (!snap.empty) modCursor = snap.docs[snap.docs.length - 1];
+            modScanned += snap.size;
+            const docs = (flagged ? flagged.docs : []).concat(snap.docs);
 
             const onlyUnreviewed = $("onlyUnreviewed").checked;
             const list = $("modList");
-            snap.docs.forEach((doc) => {
+            docs.forEach((doc) => {
+                if (modSeen.has(doc.id)) return;
+                modSeen.add(doc.id);
                 const u = doc.data();
-                if (onlyUnreviewed && u.imagesReviewed === true) return;
-                const imgs = Array.isArray(u.profileImageUrls) ? u.profileImageUrls : [];
-                // A deleted account is scrubbed down to an email-only doc
-                // (tombstoneAndDeleteAccount). There is nothing to moderate on one
-                // and it never gets an `imagesReviewed` flag, so it would sit in the
-                // "unreviewed only" queue forever, in the way of real users.
-                if (!imgs.length && !u.gender && !u.publicId) { modHiddenGone++; return; }
-                const photos = imgs.length
-                    ? imgs.map((url) => `
-                        <div class="imgTile relative">
-                            <a href="${esc(url)}" target="_blank"><img src="${esc(url)}" class="w-40 h-52 object-cover rounded-lg border border-[#2a2040]"></a>
-                            <button class="imgDel absolute top-1.5 right-1.5 bg-black/75 hover:bg-red-600 text-white rounded-full w-9 h-9 leading-none text-2xl flex items-center justify-center" data-url="${esc(url)}" title="Delete this photo">&times;</button>
-                        </div>`).join("")
-                    : "<span class='text-gray-500 text-sm'>No photos</span>";
-                const badge = u.isBlacklisted
-                    ? "<span class='text-red-400 text-xs ml-2'>BLACKLISTED</span>"
-                    : (u.imagesReviewed ? "<span class='text-green-400 text-xs ml-2'>reviewed</span>" : "");
-                const el = document.createElement("div");
-                el.className = "card rounded-2xl p-4";
-                el.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                        <div>
-                            <span class="text-white font-semibold text-lg">${esc(u.publicId || doc.id)}</span>
-                            <span class="text-gray-500 text-sm ml-2">${esc(u.gender || "")}</span>
-                            ${badge}
-                            <div class="text-gray-500 text-xs font-mono mt-0.5 select-all" title="User UID (tap to select)">${esc(doc.id)}</div>
-                        </div>
-                        <div class="flex gap-2 flex-wrap">
-                            <button class="reviewBtn bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Mark reviewed</button>
-                            <button class="banBtn bg-red-700 hover:bg-red-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Blacklist</button>
-                            <button class="delBtn bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Delete (re-onboard)</button>
-                            <button class="skipBtn bg-[#241a3d] hover:bg-[#2f2450] text-gray-300 text-sm font-semibold px-5 py-2.5 rounded-lg" title="Hide this card and carry on — changes nothing">Skip</button>
-                        </div>
-                    </div>
-                    <div class="flex gap-2 flex-wrap">${photos}</div>`;
-                el.querySelector(".reviewBtn").onclick = () => markReviewed(doc.id, el);
-                el.querySelector(".banBtn").onclick = () => blacklist(doc.id, u.publicId || doc.id, el);
-                el.querySelector(".delBtn").onclick = () => deleteUser(doc.id, u.publicId || doc.id, el);
-                el.querySelector(".skipBtn").onclick = () => skipCard(el);
-                el.querySelectorAll(".imgDel").forEach((b) => {
-                    b.onclick = () => deleteImage(doc.id, b.dataset.url, u.publicId || doc.id, el, b);
-                });
+                if (modGender !== "all" && u.gender !== modGender) return;
+                const pending = needsReview(u);
+                if (onlyUnreviewed && !pending) return;
+                const el = buildModCard(doc.id, u);
+                if (!el) { modHiddenGone++; return; }
                 list.appendChild(el);
+                added++;
             });
 
-            if (snap.size < MOD_PAGE) modHasMore = false;
+            if (snap.size < pageSize) modHasMore = false;
+            // A page with nothing to show means we are past the recent sign-ups
+            // and into profiles reviewed long ago: read those in bigger bites.
+            modPageSize = added ? MOD_PAGE : Math.min(pageSize * 2, MOD_PAGE_MAX);
             const shown = $("modList").children.length;
-            // While more pages remain, keep showing "Loading…" (the auto-fill is
+            // While more pages remain, say what is happening (the auto-fill is
             // still paging past reviewed users) — don't flicker "No users".
             const hiddenNote = modHiddenGone
                 ? ` (${modHiddenGone} deleted account${modHiddenGone === 1 ? "" : "s"} hidden)`
                 : "";
             $("modStatus").textContent = shown === 0
-                ? (modHasMore ? "Loading…" : "No users to show." + hiddenNote)
+                ? (modHasMore ? `Checking older profiles… ${fmtNum(modScanned)} checked`
+                              : "No users to show." + hiddenNote)
                 : (modHasMore ? "" : "End of list." + hiddenNote);
         } catch (e) {
             modHasMore = false;
             $("modStatus").innerHTML =
-                "<span class='text-red-400'>Failed to load users: " + esc(e.message) + "</span>";
+                "<span class='t-bad'>Failed to load users: " + esc(e.message) + "</span>";
         } finally {
             modBusy = false;
             // Keep loading until the page is tall enough to scroll (or we run out),
@@ -1425,7 +3310,7 @@
             if (modHasMore &&
                 !$("tab-moderation").classList.contains("hidden") &&
                 document.body.offsetHeight <= window.innerHeight + 200) {
-                setTimeout(loadModeration, 150);
+                setTimeout(loadModeration, 0);
             }
         }
     }
@@ -1463,12 +3348,12 @@
     // The profile behind this card is gone: say so, retire its actions, and
     // leave Skip live so the card can be cleared out of the way.
     function markCardGone(el, msg) {
-        el.classList.add("opacity-50");
+        el.classList.add("is-done");
         el.querySelectorAll("button").forEach((b) => (b.disabled = true));
         let note = el.querySelector(".goneNote");
         if (!note) {
             note = document.createElement("div");
-            note.className = "goneNote text-amber-400 text-sm mt-3";
+            note.className = "goneNote note t-warn";
             el.appendChild(note);
         }
         note.textContent = msg;
@@ -1490,13 +3375,18 @@
     async function markReviewed(uid, el) {
         const btn = el.querySelector(".reviewBtn");
         btn.disabled = true;
+        // Approve exactly the photos on this card (photos deleted here are
+        // already gone from it). If the user changed their photos after the
+        // card loaded, those aren't in this set, so the profile comes back.
+        const approved = [...el.querySelectorAll(".imgDel")].map((b) => b.dataset.url);
         try {
             await db.collection("users").doc(uid).update({
                 imagesReviewed: true,
+                imagesReviewedUrls: approved,
                 imagesReviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
                 imagesReviewedBy: auth.currentUser.uid
             });
-            el.classList.add("opacity-50");
+            el.classList.add("is-done");
             btn.textContent = "Reviewed";
         } catch (e) {
             if (await profileIsGone(uid)) {
@@ -1514,7 +3404,7 @@
         btn.disabled = true;
         try {
             await db.collection("users").doc(uid).update({ isBlacklisted: true });
-            el.classList.add("opacity-50");
+            el.classList.add("is-done");
             btn.textContent = "Blacklisted";
         } catch (e) {
             if (await profileIsGone(uid)) {
@@ -1544,7 +3434,7 @@
     }
 
     function markCardDeleted(el) {
-        el.classList.add("opacity-50");
+        el.classList.add("is-done");
         const delBtn = el.querySelector(".delBtn, .usrDelBtn");
         if (delBtn) delBtn.textContent = "Deleted";
         el.querySelectorAll("button").forEach((b) => (b.disabled = true));
