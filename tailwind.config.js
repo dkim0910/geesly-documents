@@ -12,10 +12,10 @@
  *
  *     npm run build:css
  *
- * admin.html deliberately still uses the CDN: it builds class names
- * dynamically in JS (`class="... ${ok ? 'border-green-500' : ...}"`), which a
- * content-scanning build cannot see, and it is noindex/single-user so its
- * performance does not matter.
+ * admin.html is not part of this build: it builds its markup in JS, which a
+ * content-scanning build cannot see. It carries its own plain-CSS stylesheet
+ * and a copy of the colour tokens from tailwind.input.css, so a change to a
+ * token there needs the same change in admin.html.
  *
  * Design: the site follows the app's flat 2026-11 look — one purple accent,
  * flat surfaces, pill buttons, no gradients, Plus Jakarta Sans. The colours
