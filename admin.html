@@ -1301,7 +1301,8 @@
             return el;
         });
         $("feedbackList").replaceChildren(...rows);
-        $("feedbackStatus").textContent = shown.length ? "" : "No answers yet.";
+        $("feedbackStatus").textContent = shown.length ? ""
+            : fbAnswers.length ? "Every answer here is a Yes." : "No answers yet.";
     }
 
     $("refreshReview").onclick = () => { loadReview(); spinUntil($("refreshReview"), () => !revBusy); };
