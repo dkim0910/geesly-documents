@@ -692,6 +692,7 @@
         <nav class="nav" aria-label="Sections">
             <div class="nav-group">Overview</div>
             <button data-tab="growth" class="tab is-active">Growth</button>
+            <button data-tab="feedback" class="tab">Feedback</button>
             <div class="nav-group">Moderation</div>
             <button data-tab="moderation" class="tab"><span class="tab-long">Image moderation</span><span class="tab-short">Photos</span></button>
             <button data-tab="review" class="tab">Review</button>
@@ -875,6 +876,30 @@
                 <p class="panel-sub">Approve only if the selfie shows the same person as the profile photos, doing the requested pose.</p>
                 <div id="photoList" class="panel-body"></div>
                 <div id="photoStatus" class="note t-subtle"></div>
+            </div>
+        </section>
+
+        <!-- Feedback tab: the app's "Enjoying Geesly?" answers (Geesly app,
+             lib/logic/review_prompt.dart; collection appFeedback, admin read
+             only). A Yes is sent on to the store's review page; a No is asked
+             what could be better. -->
+        <section id="tab-feedback" class="hidden">
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">Feedback</h1>
+                    <p class="page-sub">Answers to "Enjoying Geesly?" in the app. Yes goes on to the store's review page; Not really is asked what could be better.</p>
+                </div>
+                <div class="toolbar">
+                    <label class="switch">
+                        <input type="checkbox" id="feedbackNoOnly"> Not really only
+                    </label>
+                    <button id="refreshFeedback" class="btn">Refresh</button>
+                </div>
+            </div>
+            <div id="feedbackSummary" class="stat-grid"></div>
+            <div class="card panel">
+                <div id="feedbackList" class="panel-body"></div>
+                <div id="feedbackStatus" class="note t-subtle"></div>
             </div>
         </section>
 
@@ -1131,6 +1156,7 @@
         $("app").classList.remove("hidden");
         modLoaded = false;       // (re)load moderation lazily when its tab opens
         revLoadedAt = 0;         // and the review queues
+        fbLoadedAt = 0;          // and the feedback answers
         usrLoaded = false;       // (re)load users list lazily when its tab opens
         ctyLoaded = false;       // and the country breakdown
         loadGrowth();
@@ -1138,7 +1164,7 @@
     });
 
     // ---- Tabs ------------------------------------------------------------
-    const TABS = ["growth", "moderation", "review", "users", "audit"];
+    const TABS = ["growth", "feedback", "moderation", "review", "users", "audit"];
 
     // Shows one section and keeps it in the URL hash, so a reload or a
     // bookmark comes back to the same place.
@@ -1159,6 +1185,7 @@
         // The review queues reload on a visit only once they are a couple of
         // minutes old; flipping between sections shows what is already there.
         if (tab === "review" && Date.now() - revLoadedAt > REV_STALE_MS) loadReview();
+        if (tab === "feedback" && Date.now() - fbLoadedAt > REV_STALE_MS) loadFeedback();
         // Lazy-load moderation the first time its (now-visible) tab opens, so
         // the scroll auto-fill works and a filtered first page can't strand
         // it on "No users to show".
@@ -1191,6 +1218,91 @@
             if (!m.contains(e.target)) m.open = false;
         });
     });
+
+    // ---- Feedback: "Enjoying Geesly?" answers ----------------------------
+    // The newest FB_LIMIT answers; the tiles count those.
+    const FB_LIMIT = 500;
+    let fbLoadedAt = 0;
+    let fbBusy = false;
+    let fbAnswers = [];
+
+    $("refreshFeedback").onclick = () => { loadFeedback(); spinUntil($("refreshFeedback"), () => !fbBusy); };
+    $("feedbackNoOnly").onchange = () => renderFeedback();
+
+    async function loadFeedback() {
+        if (fbBusy) return;
+        fbBusy = true;
+        fbLoadedAt = Date.now();
+        if (!$("feedbackList").children.length) $("feedbackStatus").textContent = "Loading…";
+        try {
+            const snap = await db.collection("appFeedback")
+                .orderBy("createdAt", "desc").limit(FB_LIMIT).get();
+            fbAnswers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderFeedback();
+        } catch (e) {
+            $("feedbackStatus").innerHTML = "<span class='t-bad'>Failed: " + esc(fmtErr(e)) + "</span>";
+        } finally {
+            fbBusy = false;
+        }
+    }
+
+    function renderFeedback() {
+        const yes = fbAnswers.filter((f) => f.enjoying === true).length;
+        const no = fbAnswers.length - yes;
+        const withText = fbAnswers.filter((f) => f.message).length;
+        const tile = (label, value, cls) => `
+            <div class="card stat">
+                <div class="stat-label">${label}</div>
+                <div class="stat-value sm ${cls || ""}">${typeof value === "number" ? fmtNum(value) : esc(value)}</div>
+            </div>`;
+        $("feedbackSummary").innerHTML =
+            tile(fbAnswers.length >= FB_LIMIT ? `Answers (newest ${FB_LIMIT})` : "Answers", fbAnswers.length) +
+            tile("Enjoying it", fbAnswers.length ? `${yes} (${Math.round((yes * 100) / fbAnswers.length)}%)` : "—", "t-good") +
+            tile("Not really", no, no ? "t-bad" : "") +
+            tile("Said why", withText);
+
+        const shown = $("feedbackNoOnly").checked ? fbAnswers.filter((f) => f.enjoying !== true) : fbAnswers;
+        const rows = shown.map((f) => {
+            const el = document.createElement("div");
+            el.className = "item";
+            const when = f.createdAt && f.createdAt.toDate
+                ? f.createdAt.toDate().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })
+                : "just now";
+            const where = { chat: "after a chat", settings: "from Settings" }[f.source] || f.source;
+            const meta = [when, where, f.platform, f.appVersion, f.language].filter(Boolean).map(esc).join(" · ");
+            el.innerHTML = `
+                <div class="item-head">
+                    <div class="who">
+                        <div class="who-line">
+                            <span class="who-name">${esc(f.publicId || f.uid)}</span>
+                            <span class="pill ${f.enjoying ? "pill-good" : "pill-bad"} dot">${f.enjoying ? "Enjoying it" : "Not really"}</span>
+                        </div>
+                        <div class="mono">${esc(f.uid)}</div>
+                        <div class="small t-muted">${meta}</div>
+                    </div>
+                    <div class="actions">
+                        <button class="delBtn btn">Delete</button>
+                    </div>
+                </div>
+                ${f.message ? `<p style="margin-top:10px;white-space:pre-wrap;word-break:break-word">${esc(f.message)}</p>` : ""}`;
+            el.querySelector(".delBtn").onclick = async () => {
+                if (!confirm("Delete this answer?")) return;
+                const btn = el.querySelector(".delBtn");
+                setBusy(btn, "Deleting…");
+                try {
+                    await db.collection("appFeedback").doc(f.id).delete();
+                    fbAnswers = fbAnswers.filter((x) => x.id !== f.id);
+                    renderFeedback();
+                } catch (e) {
+                    clearBusy(btn);
+                    alert("Delete failed: " + fmtErr(e));
+                }
+            };
+            return el;
+        });
+        $("feedbackList").replaceChildren(...rows);
+        $("feedbackStatus").textContent = shown.length ? "" : "No answers yet.";
+    }
 
     $("refreshReview").onclick = () => { loadReview(); spinUntil($("refreshReview"), () => !revBusy); };
 
