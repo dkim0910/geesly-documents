@@ -67,7 +67,7 @@
       "inLanguage": "en-US",
       "isPartOf": { "@type": "WebSite", "name": "Geesly", "url": "https://geesly.net" },
       "publisher": { "@type": "Organization", "name": "Geesly", "url": "https://geesly.net" },
-      "dateModified": "2026-11-22"
+      "dateModified": "2026-12-18"
     }
     </script>
     <!-- Load Tailwind CSS -->
@@ -145,7 +145,7 @@
                             Account Deletion
                         </h1>
                         <p class="mt-1 text-base text-fg-muted">
-                            Last updated: November 2026
+                            Last updated: December 2026
                         </p>
                     </div>
                 </div>
@@ -177,17 +177,17 @@
                     <!-- Contact Card -->
                     <div class="not-prose my-8 p-6 bg-primary-soft rounded-card border-[1.5px] border-primary">
                         <p class="text-sm font-medium text-fg-muted mb-2">Email support at:</p>
-                        <a href="mailto:hello+geeslyhelp@nelera.net" class="inline-flex items-center gap-2 text-lg font-semibold text-primary-text hover:underline underline-offset-2">
+                        <a href="mailto:geesly@nelera.net" class="inline-flex items-center gap-2 text-lg font-semibold text-primary-text hover:underline underline-offset-2">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                             </svg>
-                            hello+geeslyhelp@nelera.net
+                            geesly@nelera.net
                         </a>
                     </div>
 
                     <section>
                         <h2>What happens next</h2>
-                        <p>If you deleted the account in the app, it is already done. If you emailed us, our team will verify that the request came from the account owner and then run the same deletion. Either way the action is <strong>permanent and cannot be reversed</strong> &mdash; there is no grace period and no way to recover the account afterwards.</p>
+                        <p>If you deleted the account in the app, it is already done. If you emailed us, our team will verify that the request came from the account owner and then delete your data for you (what we keep is listed below). Either way the action is <strong>permanent and cannot be reversed</strong> &mdash; there is no grace period and no way to recover the account afterwards.</p>
                     </section>
 
                     <section>
@@ -198,11 +198,12 @@
                             <li>Every profile photo</li>
                             <li>Chat messages, conversations and chat unlock records</li>
                             <li>Chat invitations you sent and received</li>
+                            <li>Skeins you sent and received, with their messages</li>
                             <li>Your matches, likes and ratings</li>
                             <li>References to you in other users&rsquo; blocked lists, including blocks by phone number</li>
                             <li>Your private details: email address, phone number, date of birth and block lists</li>
-                            <li>Your Corns, Corn history and Skeins</li>
-                            <li>Your invite code (it stops working)</li>
+                            <li>Your Corns, Corn history and Skein balance</li>
+                            <li>Your invite code (it stops working) and the record of a code you entered</li>
                             <li>A photo-verification selfie not yet reviewed, and the review record</li>
                             <li>Your answers to the in-app &ldquo;Enjoying Geesly?&rdquo; question</li>
                             <li>Your sign-in with Apple: if you used it, the app tells Apple to end Geesly&rsquo;s access to your Apple ID</li>
@@ -218,8 +219,9 @@
                             <li><strong>Safety reports</strong> &mdash; user reports and the conversation included with them, for as long as needed for safety investigations and legal purposes.</li>
                             <li><strong>Notifications</strong> &mdash; push notifications already queued for other people (for example, that you liked them), until our 7-day cleanup.</li>
                             <li><strong>Purchase and reward records</strong> &mdash; records of purchases and rewarded-ad Corn credits, for accounting and fraud prevention. Apple, Google and RevenueCat keep their own records of your purchases too.</li>
-                            <li><strong>Bans</strong> &mdash; for accounts suspended or removed by our team, the email address, so deleting the account does not undo a ban. Accounts suspended after 50 or more spam or fake-profile reports stay suspended.</li>
+                            <li><strong>Suspensions and reviews</strong> &mdash; if your account is suspended, or your profile is hidden for review: one-way codes (SHA-256 hashes) of your Google or Apple account ID, of your internal account ID, and of your verified phone number if you have one, with the reason and the date. They stay after the account is deleted, so signing up again does not undo the suspension or the review. They hold no name, email address or phone number, and we delete them when we lift the suspension or release the profile. The code of a phone number is also deleted 12 months after it was last recorded, because phone numbers pass to other people. For accounts suspended or removed by our team we also keep the email address, to prevent abuse. Accounts suspended after 50 or more spam or fake-profile reports stay suspended.</li>
                             <li><strong>Invite codes</strong> &mdash; if you entered a friend&rsquo;s invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can&rsquo;t collect an invite reward twice. It isn&rsquo;t linked to your profile, and your address can only be matched to it by someone who already knows the address.</li>
+                            <li><strong>Analytics</strong> &mdash; analytics data, which isn&rsquo;t linked to your account.</li>
                         </ul>
                         <p>Full detail is in our <a href="privacy.html">Privacy Policy</a>.</p>
                     </section>
@@ -235,7 +237,7 @@
                                 </svg>
                                 <div>
                                     <p class="text-sm font-semibold text-fg">Important Notice</p>
-                                    <p class="text-sm text-fg-muted mt-1">Your profile, matches, messages, and all other personal data will be permanently erased from our systems in accordance with our Privacy Policy.</p>
+                                    <p class="text-sm text-fg-muted mt-1">Your profile, matches, messages and other personal data will be permanently erased from our systems, except the records listed above, in accordance with our Privacy Policy.</p>
                                 </div>
                             </div>
                         </div>
@@ -261,7 +263,7 @@
                     <a href="privacy.html" class="hover:text-fg transition-colors">Privacy Policy</a>
                     <a href="terms.html" class="hover:text-fg transition-colors">Terms of Service</a>
                     <a href="deletion.html" class="text-fg font-semibold transition-colors" aria-current="page">Account Deletion</a>
-                    <a href="mailto:hello+geeslyhelp@nelera.net" class="hover:text-fg transition-colors">Contact</a>
+                    <a href="mailto:geesly@nelera.net" class="hover:text-fg transition-colors">Contact</a>
                 </nav>
                 <p class="text-sm text-fg-subtle">© 2026 Geesly. All rights reserved.</p>
             </div>

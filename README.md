@@ -17,14 +17,14 @@ official website and help center.
 
 ## Need help?
 
-Reach us anytime at **hello+geeslyhelp@nelera.net** and we'll get back to you.
+Reach us anytime at **geesly@nelera.net** and we'll get back to you.
 
 ## For developers
 
 Plain HTML pages styled with Tailwind — no framework, no bundler. The public
 pages link a prebuilt stylesheet (`lib/tailwind.css`), so regenerate it after
 changing any class in the HTML or anything in `tailwind.config.js`.
-`admin.html` is the exception: it loads Tailwind from the CDN.
+`admin.html` is the exception: its CSS is written by hand inside the file.
 
 ```bash
 npm install             # once: the Tailwind CLI and typography plugin

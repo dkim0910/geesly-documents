@@ -67,7 +67,7 @@
       "inLanguage": "en-US",
       "isPartOf": { "@type": "WebSite", "name": "Geesly", "url": "https://geesly.net" },
       "publisher": { "@type": "Organization", "name": "Geesly", "url": "https://geesly.net" },
-      "dateModified": "2026-12-12"
+      "dateModified": "2026-12-18"
     }
     </script>
     <link rel="stylesheet" href="/lib/tailwind.css">
@@ -214,7 +214,7 @@
                             <li>Review user reports for harassment, inappropriate content, spam, and fake profiles, including the reported conversation</li>
                             <li>Hide a profile from discovery until our team reviews it when 5 or more different users report it for spam or as a fake profile</li>
                             <li>Automatically suspend accounts reported for spam, or as a fake profile, by 50 or more different users</li>
-                            <li>Send report details to our team at hello+geeslyhelp@nelera.net (a report made from a chat includes the last 20 messages)</li>
+                            <li>Send report details to our team at geesly@nelera.net (a report made from a chat includes the last 20 messages)</li>
                             <li>Enforce community standards and Terms of Service</li>
                         </ul>
                     </li>
@@ -325,19 +325,22 @@
                 <p>We retain your personal information as follows:</p>
                 <ul>
                     <li><strong>Active Accounts:</strong> Data is kept while your account is active</li>
-                    <li><strong>Deleted Accounts:</strong> Upon account deletion (via in-app delete function), your data is immediately and permanently deleted by our server-side deletion process, including:
+                    <li><strong>Deleted Accounts:</strong> Upon account deletion (via in-app delete function), your data is immediately and permanently deleted by our server-side deletion process (typically within seconds), except the records under "Kept after deletion" below. This includes:
                         <ul>
                             <li>User profile and authentication data</li>
                             <li>All profile photos from Firebase Storage</li>
+                            <li>Your private details: email address, phone number, date of birth and block lists</li>
                             <li>Chat invitations (sent and received)</li>
                             <li>Chat messages and conversations</li>
                             <li>Chat unlock records</li>
                             <li>Skein records, sent and received (including their messages)</li>
+                            <li>Your matches, likes and ratings</li>
+                            <li>Your Corns, Corn history and Skein balance</li>
                             <li>Your invite code and the record of a code you entered</li>
                             <li>A photo-verification selfie not yet reviewed, and the review record</li>
                             <li>Your answers to the in-app feedback question</li>
                             <li>References in other users' matches, likes and blocked lists, including blocks by phone number</li>
-                            <li>The app's saved settings (SharedPreferences/UserDefaults) and cached photos on your device</li>
+                            <li>The app's saved settings (SharedPreferences/<wbr>UserDefaults) and cached photos on your device</li>
                         </ul>
                     </li>
                     <li><strong>Automatic Cleanup:</strong>
@@ -354,7 +357,9 @@
                             <li>Push notifications already queued for other people (for example, that you liked them), until the 7-day cleanup</li>
                             <li>Records of purchases and rewarded-ad credits, for accounting and fraud prevention (Apple, Google and RevenueCat keep their own records too)</li>
                             <li>For accounts suspended or removed by our team, the email address, to prevent abuse</li>
+                            <li>If your account is suspended, or your profile is hidden for review: one-way codes (SHA-256 hashes) of your Google or Apple account ID, of your internal account ID, and of your verified phone number if you have one, with the reason and the date. They stay after the account is deleted, so signing up again doesn't undo the suspension or the review. They hold no name, email address or phone number, and we delete them when we lift the suspension or release the profile. The code of a phone number is also deleted 12 months after it was last recorded, because phone numbers pass to other people</li>
                             <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again. It isn't linked to your profile, and your address can only be matched to it by someone who already knows the address</li>
+                            <li>Analytics data, which isn't linked to your account (see Section 12)</li>
                         </ul>
                     </li>
                     <li><strong>Suspended Accounts:</strong> Accounts suspended for spam or fake profiles stay suspended. Contact us if you believe this is a mistake</li>
@@ -443,7 +448,7 @@
                     <li><strong>Right to Opt-Out:</strong> Opt out of the sale of personal information (we do not sell personal data)</li>
                     <li><strong>Non-Discrimination:</strong> We will not discriminate against you for exercising your privacy rights</li>
                 </ul>
-                <p>To exercise these rights, use the in-app delete account feature or contact us at hello+geeslyhelp@nelera.net.</p>
+                <p>To exercise these rights, use the in-app delete account feature or contact us at geesly@nelera.net.</p>
             </section>
 
             <section>
@@ -549,7 +554,7 @@
             <section>
                 <h2>22. Contact Us</h2>
                 <p>For privacy-related questions or to exercise your rights, please contact us at:</p>
-                <p><strong>Email:</strong> <a href="mailto:hello+geeslyhelp@nelera.net">hello+geeslyhelp@nelera.net</a></p>
+                <p><strong>Email:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
                 <p><strong>Operator:</strong> Individual Developer</p>
                 <p><strong>Service Provider:</strong> Google Firebase (Cloud Infrastructure)</p>
             </section>
@@ -573,7 +578,7 @@
                     <a href="privacy.html" class="text-fg font-semibold transition-colors" aria-current="page">Privacy Policy</a>
                     <a href="terms.html" class="hover:text-fg transition-colors">Terms of Service</a>
                     <a href="deletion.html" class="hover:text-fg transition-colors">Account Deletion</a>
-                    <a href="mailto:hello+geeslyhelp@nelera.net" class="hover:text-fg transition-colors">Contact</a>
+                    <a href="mailto:geesly@nelera.net" class="hover:text-fg transition-colors">Contact</a>
                 </nav>
                 <p class="text-sm text-fg-subtle">© 2026 Geesly. All rights reserved.</p>
             </div>

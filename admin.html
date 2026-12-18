@@ -1301,7 +1301,8 @@
             return el;
         });
         $("feedbackList").replaceChildren(...rows);
-        $("feedbackStatus").textContent = shown.length ? "" : "No answers yet.";
+        $("feedbackStatus").textContent = shown.length ? ""
+            : fbAnswers.length ? "Every answer here is a Yes." : "No answers yet.";
     }
 
     $("refreshReview").onclick = () => { loadReview(); spinUntil($("refreshReview"), () => !revBusy); };
@@ -3125,6 +3126,18 @@
         }
     }
 
+    // A ban or review hold outlives the account as hashed records of its
+    // sign-in identities (functions/ban_records.js), and the server puts it
+    // back at the next sign-up. Un-blacklist and Release need nothing extra:
+    // the server clears the records when the flag is lifted on a profile.
+    // "Let back in" deletes the leftover doc instead, which no flag change
+    // announces, so it clears them here first. Throws when it fails, and the
+    // caller then changes nothing: letting someone back in with a record left
+    // would ban them again when they sign up.
+    async function clearBanRecords(uid) {
+        await functions.httpsCallable("adminBanRecords")({ action: "clear", uid });
+    }
+
     // Free someone the old delete locked out: drop the leftover doc and its
     // kept email (users/{uid}/private/profile since 2026-11-17). Rules allow an
     // admin `delete` on both. With the doc gone the duplicate-email check
@@ -3139,6 +3152,7 @@
         const btn = el && el.querySelector(".audRelease");
         setBusy(btn, "Releasing…");
         try {
+            await clearBanRecords(uid);
             const ref = db.collection("users").doc(uid);
             await ref.collection("private").doc("profile").delete().catch(() => {});
             await ref.delete();
