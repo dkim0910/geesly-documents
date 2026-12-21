@@ -18,7 +18,7 @@
  * token there needs the same change in admin.html.
  *
  * Design: the site follows the app's flat 2026-11 look — one purple accent,
- * flat surfaces, pill buttons, no gradients, Plus Jakarta Sans. The colours
+ * flat surfaces, 18px corners (nothing pill-shaped), no gradients, Plus Jakarta Sans. The colours
  * are CSS variables defined in tailwind.input.css (dark by default, light
  * under prefers-color-scheme: light); the names below map onto the app's
  * tokens (geesly/lib/design/colors.dart):
@@ -82,10 +82,10 @@ module.exports = {
         success: channels('--c-success'),
         danger: channels('--c-danger'),
         warning: channels('--c-warning'),
-        // Tile behind the logo (icon-192.png is a white swan on transparent,
-        // invisible on the light page). The app's launcher icon colour; a
-        // logo doesn't change with the theme, so this one is fixed.
-        logo: '#9D7EDA',
+        // The logo's own purple (icon-192.png is the app icon: a white goose
+        // on this colour, edge to edge). A logo doesn't change with the
+        // theme, so this one is fixed. Built by geesly/assets/logo/make.py.
+        logo: '#6B3AEE',
       },
       // The app's type scale (lib/design/typography.dart): weight 800 with
       // tight negative tracking. display-lg / display-xl are web-only
@@ -100,10 +100,14 @@ module.exports = {
         'headline-sm': ['24px', { lineHeight: '1.25', letterSpacing: '-0.5px', fontWeight: '800' }],
         title: ['20px', { lineHeight: '1.3', letterSpacing: '-0.3px', fontWeight: '800' }],
       },
-      // Cards are 18px (large 22px), as AppSurfaces.cardRadius.
+      // The app's corners (lib/design/spacing.dart): 18px for boxes and for
+      // buttons 44px or taller, 12px for smaller buttons and labels, 8px for
+      // badges. Only dots and number circles are rounded-full.
       borderRadius: {
         card: '18px',
-        'card-lg': '22px',
+        button: '18px',
+        chip: '12px',
+        badge: '8px',
       },
       // `prose-geesly`: the long-form legal pages in the palette. Use it
       // instead of prose-invert — the variables already follow the theme.
