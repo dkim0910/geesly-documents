@@ -397,6 +397,32 @@
             <p class="text-lg text-fg-muted max-w-xl mx-auto">Three simple steps to find your perfect match</p>
         </div>
 
+        <!-- Explainer film (2026-12-22): 45 s, narrated, captions burned in. preload="none" + poster: nothing downloads until play. -->
+        <div class="max-w-4xl mx-auto mb-16 relative">
+            <video id="how-video" class="block w-full h-auto aspect-video rounded-card bg-black shadow-2xl" controls preload="none" playsinline
+                   width="1920" height="1080" poster="media/geesly-how-it-works-poster.jpg"
+                   aria-label="Video: how Geesly works, with narration and captions">
+                <source src="media/geesly-how-it-works.mp4" type="video/mp4">
+            </video>
+            <!-- A click anywhere on the cover starts the film (the script below shows this button and hides the controls until then; without JS the plain controls stay). -->
+            <button type="button" id="how-video-play" hidden class="group absolute inset-0 w-full h-full rounded-card cursor-pointer" aria-label="Play the video: how Geesly works">
+                <span class="absolute left-2 bottom-2 sm:left-8 sm:bottom-8 inline-flex items-center gap-2 sm:gap-3 px-3 py-2 sm:px-6 sm:py-3.5 rounded-button bg-primary group-hover:bg-primary-dark text-on-primary font-bold text-sm sm:text-base shadow-xl">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                    <span>Watch<span class="hidden sm:inline"> how it works</span> · 0:45</span>
+                </span>
+            </button>
+            <script>
+                (function () {
+                    var v = document.getElementById('how-video'), b = document.getElementById('how-video-play');
+                    if (!v || !b) return;
+                    v.controls = false; b.hidden = false;
+                    function started() { b.hidden = true; v.controls = true; }
+                    b.addEventListener('click', function () { started(); var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+                    v.addEventListener('play', started);
+                })();
+            </script>
+        </div>
+
         <div class="grid md:grid-cols-3 gap-8 relative">
             <!-- Step 1 -->
             <div class="text-center">
