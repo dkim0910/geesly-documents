@@ -23,9 +23,9 @@ const ORIGIN = 'https://geesly.net';
 // noindex/nofollow and must stay out of the sitemap.
 const ROUTES = [
   { loc: '/',              source: 'index.html',
-    images: ['deck', 'profile', 'match', 'chat', 'likes', 'light-mode']
-      .map((n) => `${ORIGIN}/lib/images/app-${n}.webp`) },
-  { loc: '/about.html',    source: 'about.html' },
+    images: ['goose', 'app-match', 'app-chat'].map((n) => `${ORIGIN}/lib/images/${n}.webp`) },
+  { loc: '/about.html',    source: 'about.html',
+    images: ['app-deck', 'app-profile'].map((n) => `${ORIGIN}/lib/images/${n}.webp`) },
   { loc: '/safety.html',   source: 'safety.html' },
   { loc: '/guides.html',   source: 'guides.html' },
   { loc: '/privacy.html',  source: 'privacy.html' },

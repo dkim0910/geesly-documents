@@ -21,22 +21,19 @@ Reach us anytime at **geesly@nelera.net** and we'll get back to you.
 
 ## For developers
 
-Plain HTML pages styled with Tailwind — no framework, no bundler. The public
-pages link a prebuilt stylesheet (`lib/tailwind.css`), so regenerate it after
-changing any class in the HTML or anything in `tailwind.config.js`.
+Plain HTML pages, no framework, no build step for the pages. Every public page
+uses one stylesheet, `lib/site.css`, and the drawings in `lib/images/art.svg`.
 `admin.html` is the exception: its CSS is written by hand inside the file.
 
 ```bash
-npm install             # once: the Tailwind CLI and typography plugin
 npm run dev             # serve the site locally at http://localhost:8080
-npm run build:css       # regenerate lib/tailwind.css
 npm run build:sitemap   # regenerate sitemap.xml (lastmod from git — run after committing)
-npm run build           # both of the above
 ```
 
 Pushing to `main` publishes to [geesly.net](https://geesly.net/) via GitHub
 Pages; there is no CI step. Each page is standalone, so shared markup (nav,
-footer, analytics, meta) has to be changed in every file.
+footer, analytics, meta) has to be changed in every file. The questions on the
+home page also stand in its `FAQPage` data in the head: change both together.
 
 ---
 

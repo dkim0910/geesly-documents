@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
@@ -19,8 +19,7 @@
     <title>Terms of Service — Geesly Dating App</title>
     <meta name="description" content="Read Geesly's Terms of Service. Understand the rules, community guidelines, and your rights when using our free dating app on Android and iOS.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#0E0B14" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#F4F2F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#4B22C4">
     <meta name="apple-itunes-app" content="app-id=6756942405">
     <link rel="canonical" href="https://geesly.net/terms.html">
 
@@ -33,7 +32,7 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Geesly: Find Your Perfect Match. Free dating app for iOS and Android.">
+    <meta property="og:image:alt" content="The Geesly goose at sunset. Dating, rated in beaks. Free dating app for iOS and Android.">
     <meta property="og:site_name" content="Geesly">
     <meta property="og:locale" content="en_US">
 
@@ -42,7 +41,7 @@
     <meta name="twitter:title" content="Terms of Service — Geesly Dating App">
     <meta name="twitter:description" content="Read Geesly's Terms of Service. Understand the rules and your rights when using our free dating app.">
     <meta name="twitter:image" content="https://geesly.net/lib/images/og-card.png">
-    <meta name="twitter:image:alt" content="Geesly: Find Your Perfect Match. Free dating app for iOS and Android.">
+    <meta name="twitter:image:alt" content="The Geesly goose at sunset. Dating, rated in beaks. Free dating app for iOS and Android.">
 
     <!-- JSON-LD: BreadcrumbList -->
     <script type="application/ld+json">
@@ -70,836 +69,756 @@
       "dateModified": "2026-12-18"
     }
     </script>
-    <link rel="stylesheet" href="/lib/tailwind.css">
+    <link rel="stylesheet" href="/lib/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/lib/images/icon-192.png">
     <link rel="apple-touch-icon" href="/lib/images/icon-192.png">
     <link rel="manifest" href="/manifest.json">
-
-    <style>
-        * { box-sizing: border-box; }
-
-        /* ---- Layered document styling (readability) ----
-           Colours are the palette tokens from tailwind.input.css, so these
-           follow the dark/light theme like the rest of the page. */
-        .prose h2 {
-            color: rgb(var(--c-primary-text));
-            font-weight: 800;
-            border-bottom: 1px solid var(--c-line-soft);
-            padding-bottom: 0.5rem;
-        }
-        .prose h3 {
-            color: rgb(var(--c-fg));
-            font-weight: 800;
-            padding-left: 0.9rem;
-            border-left: 3px solid rgb(var(--c-primary) / 0.6);
-        }
-        .prose strong { color: rgb(var(--c-fg)); }
-        .prose li::marker { color: rgb(var(--c-primary-text)); }
-        /* Nested lists get an indented rail so sub-points read as layers */
-        .prose ul ul {
-            border-left: 2px solid rgb(var(--c-primary) / 0.25);
-            padding-left: 1.25rem;
-            margin-left: 0.25rem;
-            list-style-type: circle;
-        }
-        .prose .lead { color: rgb(var(--c-fg)); font-size: 1.15em; }
-    </style>
 </head>
-<body class="font-sans antialiased bg-page text-fg">
-
-    <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-page/90 backdrop-blur-md border-b border-line-soft">
-        <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2.5">
-                <img src="/lib/images/icon-192.png" alt="Geesly" class="h-9 w-9 rounded-xl bg-logo object-contain" width="36" height="36" onerror="this.style.display='none'">
-                <span class="text-xl font-extrabold tracking-tight text-fg">Geesly</span>
-            </a>
-            <div class="flex items-center gap-4 sm:gap-6">
-                <a href="privacy.html" class="hidden sm:block text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Privacy</a>
-                <a href="terms.html" class="hidden sm:block text-sm font-semibold text-fg transition-colors">Terms</a>
-                <div class="flex items-center gap-2">
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dterms" target="_blank" rel="noopener noreferrer"
-                       aria-label="Get it on Google Play"
-                       class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-3 sm:px-4 py-2 rounded-chip transition-colors">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
-                            <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Google Play</span>
-                    </a>
-                    <a href="https://apps.apple.com/app/apple-store/id6756942405?pt=128393034&amp;ct=web-terms&amp;mt=8" target="_blank" rel="noopener noreferrer"
-                       aria-label="Download on the App Store"
-                       class="inline-flex items-center gap-1.5 bg-surface hover:bg-surface-variant text-fg text-sm font-semibold px-3 sm:px-4 py-2 rounded-chip transition-colors">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
-                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-                        </svg>
-                        <span class="hidden sm:inline">App Store</span>
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main class="pt-16">
-      <div class="max-w-4xl mx-auto px-6 py-12">
-        <!-- Page Header -->
-        <div class="mb-10 text-center">
-            <h1 class="text-display-sm sm:text-display text-fg mb-4">
-                <span>Terms of Service</span>
-            </h1>
-            <p class="text-lg text-fg-muted">Last Updated: December 2026</p>
-        </div>
-
-        <!-- Terms Content -->
-        <div class="prose prose-geesly prose-lg max-w-none bg-surface rounded-card p-8 sm:p-12">
-
-            <!-- Back Button -->
-            <a href="/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text hover:underline underline-offset-2 mb-6 group no-underline">
-                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m15 18-6-6 6-6"/>
-                </svg>
-                Back to Home
-            </a>
-
-            <p class="lead">Welcome to Geesly! These Terms of Service ("Terms") govern your access to and use of our dating application. By creating an account or using Geesly, you agree to be bound by these Terms and our Privacy Policy.</p>
-
-            
-
-            <section>
-                <h2>1. Acceptance of Terms</h2>
-                <p>By creating an account, accessing, or using Geesly, you acknowledge that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, you must not use our services.</p>
-            </section>
-
-            <section>
-                <h2>2. Eligibility</h2>
-                <p>To use Geesly, you must meet the following requirements:</p>
-                <ul>
-                    <li>You are at least 18 years old</li>
-                    <li>You have the legal authority to enter into this agreement under the laws of your jurisdiction</li>
-                    <li>You have not previously been suspended, banned, or removed from Geesly</li>
-                    <li>You represent that you have not been convicted of, nor are you subject to any court order relating to, assault, violence, sexual misconduct, or harassment</li>
-                    <li>You are not prohibited by law from using our services</li>
-                    <li>You are not required to register as a sex offender with any government entity</li>
-                </ul>
-                <p>Note: Age is self-reported through your date of birth and is NOT independently verified. By creating an account, you certify under penalty of perjury that you are at least 18 years old.</p>
-            </section>
-
-            <section>
-                <h2>3. User Accounts</h2>
-                <p>To use Geesly, you must create an account using:</p>
-                <ul>
-                    <li>Google Sign-In, OR</li>
-                    <li>Apple Sign-In</li>
-                </ul>
-                <p>You may also verify your phone number and your photos (Settings → Verify Profile). A verified number gives your profile a verified badge and lets other users block you by phone number. Photo verification means sending a selfie that copies a pose the app shows you; our team compares it with your profile photos, and an approval adds a "photo verified" badge. Don't send a selfie of anyone but yourself. The badge is removed when none of the photos it was checked against is left on your profile, and we may remove it if we find it was obtained by deception.</p>
-                <p>You agree to provide accurate, current, and complete information. You are solely responsible for:</p>
-                <ul>
-                    <li>Maintaining the confidentiality of your login credentials</li>
-                    <li>All activities that occur under your account</li>
-                    <li>Notifying us immediately of any unauthorized use</li>
-                </ul>
-                <p>You may not authorize others to use your account, and you may not assign or transfer your account to any other person or entity.</p>
-            </section>
-
-            <section>
-                <h2>4. Community Rules & Prohibited Conduct</h2>
-                <p><strong>ZERO TOLERANCE POLICY</strong></p>
-                <p>Geesly has a ZERO TOLERANCE POLICY for child exploitation, objectionable content, and abusive behavior. We are committed to protecting children and maintaining a safe community.</p>
-
-                <h3>A. Child Safety Standards - Absolute Prohibitions</h3>
-                <p>GEESLY STRICTLY PROHIBITS:</p>
-                <ul>
-                    <li><strong>Child Sexual Abuse and Exploitation (CSAE):</strong> Any content, conduct, or behavior involving child sexual abuse material (CSAM), child exploitation, grooming, or sexualization of minors is absolutely prohibited and will result in:
-                        <ul>
-                            <li>Immediate permanent account termination</li>
-                            <li>No refunds of any purchases</li>
-                            <li>Reporting to the National Center for Missing & Exploited Children (NCMEC)</li>
-                            <li>Reporting to appropriate law enforcement authorities</li>
-                            <li>Full cooperation with all law enforcement investigations</li>
-                        </ul>
-                    </li>
-                    <li><strong>Minor Access:</strong> Geesly is exclusively for users 18 years of age and older. Any attempt to create an account by minors or on behalf of minors is strictly prohibited</li>
-                    <li><strong>Grooming or Solicitation:</strong> Any attempt to contact, groom, solicit, or engage with minors in any way is absolutely prohibited</li>
-                    <li><strong>Child Endangerment:</strong> Any content that endangers or exploits children, including inappropriate interactions with minors, sharing of child abuse material, or advocacy for child exploitation</li>
-                </ul>
-
-                <h3>B. Additional Prohibited Conduct</h3>
-                <p>You also agree NOT to:</p>
-                <ul>
-                    <li><strong>Harass or Bully:</strong> Intimidate, stalk, threaten, or harass any person on or off the Service</li>
-                    <li><strong>Hate Speech:</strong> Post content that promotes racism, bigotry, hatred, or physical harm against any group or individual</li>
-                    <li><strong>Sexual Content:</strong> Post pornography, nudity, or sexually explicit content</li>
-                    <li><strong>Prohibited Profile Content:</strong> Upload profile images or content containing:
-                        <ul>
-                            <li>Full nudity or exposed genitalia</li>
-                            <li>Weapons including guns, firearms, knives, or other dangerous weapons</li>
-                            <li>Advertisements, promotional content, or commercial solicitation</li>
-                            <li>QR codes, barcodes, or any scannable codes</li>
-                            <li>Watermarks or text overlays promoting external services or social media</li>
-                            <li>Images that are not of yourself or misrepresent your identity</li>
-                            <li>Images of minors (anyone under 18 years of age) - no images containing or depicting minors are allowed in any form</li>
-                        </ul>
-                    </li>
-                    <li><strong>Spam & Fraud:</strong>
-                        <ul>
-                            <li>Send URLs or links in messages (automatically blocked)</li>
-                            <li>Send phone numbers in messages (automatically blocked)</li>
-                            <li>Send the same message 5+ times (automatically blocked)</li>
-                            <li>Solicit money or financial information from other users</li>
-                            <li>Use the Service for commercial purposes or advertising</li>
-                            <li>Create fake accounts or impersonate others</li>
-                        </ul>
-                    </li>
-                    <li><strong>Impersonation:</strong> Impersonate any person or entity, or post images of another person without their permission</li>
-                    <li><strong>Illegal Activity:</strong> Use the Service for any illegal purpose or to violate any laws</li>
-                    <li><strong>Bots/Automation:</strong> Use bots, scripts, or automated methods to access the Service</li>
-                    <li><strong>Scraping:</strong> Extract data from the Service using automated means</li>
-                    <li><strong>Reverse Engineering:</strong> Decompile, disassemble, or reverse engineer any part of the Service</li>
-                    <li><strong>Circumvention:</strong> Attempt to bypass spam filters, rate limits, or other security measures</li>
-                    <li><strong>Multiple Accounts:</strong> Create multiple accounts to abuse features or avoid bans</li>
-                </ul>
-
-                <h3>C. Consequences</h3>
-                <p>We reserve the right to:</p>
-                <ul>
-                    <li>Remove content that violates these Terms without notice</li>
-                    <li>Suspend or permanently terminate accounts that violate these Terms</li>
-                    <li>Hide a profile from discovery until we review it when 5 or more different users report it for spam or as a fake profile</li>
-                    <li>Automatically suspend accounts reported for spam, or as a fake profile, by 50 or more different users</li>
-                    <li>Report illegal activity to law enforcement</li>
-                    <li>Preserve content and records for legal proceedings</li>
-                    <li>No refunds will be issued for violations of these Terms</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>5. Content Rights</h2>
-                <p><strong>Your Content:</strong></p>
-                <ul>
-                    <li>You retain ownership of all content you post on Geesly (photos, messages, profile information)</li>
-                    <li>By posting content, you grant Geesly a worldwide, non-exclusive, royalty-free license to use, display, reproduce, and distribute your content in connection with operating the service</li>
-                    <li>Upon account deletion via in-app delete function, your content will be permanently deleted promptly by our server-side deletion process. Content may be retained temporarily in cached or backup systems for technical reasons, but will be permanently removed as soon as technically feasible</li>
-                    <li>You represent that you own or have the necessary rights to all content you post</li>
-                    <li>You must have consent from anyone appearing in photos you upload</li>
-                </ul>
-                <p><strong>Geesly's Content:</strong></p>
-                <ul>
-                    <li>Geesly owns all rights to the service, including design, features, graphics, code, and trademarks</li>
-                    <li>You may not copy, modify, or create derivative works of our service</li>
-                    <li>Our trademarks and logos may not be used without explicit written permission</li>
-                    <li>The Geesly name, logo, and brand are protected intellectual property</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>6. Content Moderation and Safety</h2>
-                <p>Geesly implements multiple layers of safety protection:</p>
-
-                <h3>A. Automatic Image Scanning</h3>
-                <p>All profile images are automatically scanned using Google Cloud Vision API before being accepted. Images are rejected if they contain:</p>
-                <ul>
-                    <li><strong>Explicit Adult Content:</strong> Full nudity or sexually explicit material (bikini and swimwear are permitted)</li>
-                    <li><strong>Violent Content:</strong> Images depicting violence or weapons</li>
-                    <li><strong>Children:</strong> Images that appear to show children, based on the labels the analysis returns</li>
-                    <li><strong>Spam/Promotional Content:</strong> QR codes, barcodes, screenshots, posters, advertisements and other promotional material</li>
-                    <li><strong>Stock Photos:</strong> Images recognised as stock photography</li>
-                </ul>
-                <p>You will receive immediate feedback if your image is rejected, along with the reason. This scanning is performed in real-time during upload to protect our community and ensure compliance with our policies. Automated analysis can miss things: if it can't run because of a technical problem, a photo may be accepted without it, and every new or changed photo also enters our moderation queue. The rules in Section 4 apply to every photo, whether or not the scan catches it. By uploading images, you consent to this automated analysis.</p>
-
-                <h3>B. Automatic Spam Detection</h3>
-                <p>Chat messages and Skein messages are automatically blocked if they contain:</p>
-                <ul>
-                    <li><strong>URLs/Links:</strong> Web addresses and links</li>
-                    <li><strong>Phone Numbers:</strong> Phone numbers in common formats</li>
-                    <li><strong>Repeated Spam:</strong> Same message sent 5+ times in your last 10</li>
-                </ul>
-                <p>You will receive an error notification explaining why your message was blocked.</p>
-
-                <h3>C. User Reporting System</h3>
-                <p>Users can report others for:</p>
-                <ul>
-                    <li>Harassment</li>
-                    <li>Inappropriate content</li>
-                    <li>Spam</li>
-                    <li>Fake profile</li>
-                    <li>Other violations</li>
-                </ul>
-                <p>Reports made from a chat include the last 20 messages as context. All reports are sent to our team at geesly@nelera.net for review.</p>
-
-                <h3>D. Auto-Moderation</h3>
-                <ul>
-                    <li>A profile reported for spam, or as a fake profile, by 5 or more different users is hidden from discovery (and can't send Skeins) until our team reviews it; if we release it, it is held again only after 5 more different users report it</li>
-                    <li>Accounts reported for spam, or as a fake profile, by 50 or more different users are suspended automatically</li>
-                    <li>Other reports are reviewed by our team</li>
-                    <li>If you believe your account was suspended by mistake, email geesly@nelera.net. No refunds are given for accounts suspended for violating these Terms</li>
-                </ul>
-
-                <h3>E. Manual Review</h3>
-                <p>We reserve the right to:</p>
-                <ul>
-                    <li>Review reported content and user accounts</li>
-                    <li>Manually review new and changed profile photos, which enter a moderation queue after automated scanning</li>
-                    <li>Review photo-verification selfies and approve or decline them</li>
-                    <li>Remove content that violates these Terms</li>
-                    <li>Suspend or terminate accounts at our discretion</li>
-                    <li>Contact law enforcement when appropriate</li>
-                </ul>
-                <p>Apart from automated image scanning, spam filters, and the profile-photo moderation queue, we do not manually pre-screen messages or other content; we rely on automated moderation and user reports to maintain safety.</p>
-            </section>
-
-            <section>
-                <h2>7. Rating and Matching System</h2>
-                <p>Geesly uses a 5-star rating system for matchmaking:</p>
-
-                <h3>How It Works:</h3>
-                <ul>
-                    <li><strong>4 or 5 Stars = Like:</strong> The other user can see that someone liked them and you appear in their Favorites; when you both like each other, it's an automatic match</li>
-                    <li><strong>3 Stars = Maybe:</strong> Neither a like nor a pass; the profile is marked as seen and can come back after the monthly reset</li>
-                    <li><strong>1–2 Stars = Pass:</strong> The profile won't be shown to you again, unless that person sends you a Skein</li>
-                    <li><strong>Skein (Super-Like):</strong> Skeins come with Premium (Section 8), and a balance left after Premium ends can still be used. A Skein is a super-like with a short message that puts the sender at the very top of the recipient's feed, at any distance or age, until acted on. If the two of them match, the message becomes the first message of their chat; if the recipient already liked the sender, that happens straight away. You can send one Skein per person, not to someone you've matched with or who is blocked, and not while Incognito is on</li>
-                    <li><strong>Rewind:</strong> Premium users can undo their previous rating and re-rate that profile (not available once a match has formed)</li>
-                    <li><strong>User Score:</strong> Each like you receive adds a point and each pass (1–2 stars) removes one; people with a score similar to yours rank higher in your feed</li>
-                    <li><strong>Incognito:</strong> In Settings → Privacy you can hide from discovery; while Incognito is on, your likes don't notify anyone or create matches, and you can't send Skeins</li>
-                    <li><strong>Distance Ranking:</strong> Profiles are shown within the maximum distance you set in Settings → Discovery (up to 320km, or 200 miles if you use miles; the most until you change it) plus 50km (about 31 miles), nearest distance range first (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km, then beyond 300 km); people farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used and people anywhere may be shown</li>
-                    <li><strong>Location Ranking:</strong> Users without location data are shown last</li>
-                    <li><strong>Age Range:</strong> People more than 5 years outside your age range are not shown, except someone who sent you a Skein; people inside it come before the rest. Until you set a range in Settings → Discovery, it runs from 5 years younger to 10 years older than you</li>
-                    <li><strong>Likes First:</strong> People who already liked you come right after anyone who sent you a Skein, so liking them back makes a match straight away</li>
-                </ul>
-
-                <h3>Matching Algorithm:</h3>
-                <p>Profiles you see are determined by:</p>
-                <ul>
-                    <li>The gender you're looking for (other genders aren't shown)</li>
-                    <li>People who already liked you first (after Skeins), then distance range, nearest first; within the same range, Premium members come first</li>
-                    <li>Your age range (until you set one: 5 years younger to 10 years older than you), plus 5 years either side</li>
-                    <li>A combined score for how well a profile fits your preferences (age range, closest to it first, height, body type), what you have in common (interests, personality traits, smoking and drinking, religion, political views, education level), recent activity, and a rating score similar to yours — this changes the order, not who can appear</li>
-                    <li>Location proximity (within your maximum distance plus 50km, when you've shared a location)</li>
-                    <li>Users you haven't rated yet (profiles you rated 3 or more stars can come back after the monthly reset)</li>
-                </ul>
-
-                <h3>Limitations:</h3>
-                <ul>
-                    <li><strong>Hourly Limit:</strong> 6 profile ratings per hour on a free account; Premium members have no hourly limit</li>
-                    <li><strong>Unlock Limit:</strong> Spend 20 Corns to rate 6 more profiles immediately</li>
-                    <li><strong>Monthly Reset:</strong> On the 1st of each month (00:00 UTC), your likes, the list of people who liked you, your seen users, and matches without any messages are reset, and chats without messages and answered chat invitations are deleted. Matches with an active chat, pending chat invitations, pending Skeins, blocked users, and profiles you passed on (1–2 stars) stay as they are. Corns and Skeins are not affected</li>
-                    <li><strong>No Guarantees:</strong> Geesly does not guarantee matches, connections, or relationship outcomes</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>8. Virtual Currency and Items (Corns &amp; Skeins)</h2>
-                <p>Geesly uses a virtual currency called "Corns" and virtual items called "Skeins" for in-app actions:</p>
-
-                <h3>Earning Corns:</h3>
-                <ul>
-                    <li>30 Corns when you create your account (once per account)</li>
-                    <li>50 Corns when you sign up with a friend's invite code, and 10 Corns for the friend who invited you (see Invite Codes below)</li>
-                    <li>1 Corn per 12 profile ratings</li>
-                    <li>1 Corn per rewarded video ad watched (optional; ads are served by Google AdMob, and the Corn is credited once the ad network confirms the view)</li>
-                    <li>7 Corns for answering the in-app &ldquo;Enjoying Geesly?&rdquo; question (one time; paid for the answer, whatever it is, never for a store rating)</li>
-                    <li>Bonus Corns with the first paid period of a premium subscription</li>
-                    <li>Purchase Corns via in-app purchases</li>
-                </ul>
-
-                <h3>Using Corns:</h3>
-                <ul>
-                    <li>35 Corns to unlock chat with a match</li>
-                    <li>10 Corns to send a chat invitation</li>
-                    <li>20 Corns to bypass hourly rating limit (unlock 6 more ratings)</li>
-                    <li>5 Corns to see the full profile of someone who liked you</li>
-                </ul>
-
-                <h3>Skeins (Super-Likes):</h3>
-                <ul>
-                    <li>A Skein lets you send a short message (up to 140 characters) together with a super-like, even before matching</li>
-                    <li>Skeins are granted with premium subscriptions per billing period: 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year) — credited with each paid period (not during a free trial)</li>
-                    <li>One Skein is spent per send, and you can send one Skein per person; unused Skeins remain on your account, including after Premium ends</li>
-                </ul>
-
-                <h3>Invite Codes:</h3>
-                <ul>
-                    <li>Every member has a personal invite code and link (geesly.net/invite/…) in Settings → Invite friends</li>
-                    <li>A new member can enter one friend's code within 30 days of creating their account &mdash; once per account and once per email address. You can't use your own code</li>
-                    <li>The new member gets 50 Corns. The member whose code was used gets 10 Corns per friend, for up to 10 friends per calendar month; friends beyond that still get their 50 Corns</li>
-                    <li>Corns from invites are Corns like any others: the Important Terms below apply to them</li>
-                    <li>Creating accounts to collect invite rewards, selling or buying codes, and sending codes as spam are prohibited. We may withhold or remove invite rewards, and suspend the accounts involved, when we find abuse</li>
-                    <li>We may change the reward amounts or end the invite program at any time; rewards already credited (other than through abuse) stay on your account</li>
-                </ul>
-
-                <h3>Important Terms:</h3>
-                <ul>
-                    <li>Corns and Skeins are a limited, personal, non-transferable, non-sublicensable, revocable license</li>
-                    <li>Corns and Skeins have no monetary value and cannot be exchanged for cash</li>
-                    <li>Corns and Skeins cannot be transferred between users</li>
-                    <li>Corn and Skein balances do not expire while your account is active</li>
-                    <li>Upon account deletion, all Corns and Skeins are forfeited with no refund</li>
-                    <li>We may adjust Corn prices, Skein grant amounts, or the actions they enable at any time, and may run time-limited promotions (for example, bonus Corns on purchases)</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>9. Subscriptions and Purchases</h2>
-                <p>Geesly may offer products and services for purchase ("In-App Purchases") through the App Store, Google Play, or other payment platforms authorized by Geesly.</p>
-
-                <h3>A. Premium Subscriptions</h3>
-                <p>Geesly offers premium subscriptions with benefits including:</p>
-                <ul>
-                    <li>Unlimited ratings (no hourly limit)</li>
-                    <li>See who likes you: the people who liked you are shown unblurred in Favorites and named in Alerts and in like notifications</li>
-                    <li>Unlimited chat unlocks</li>
-                    <li>Unlimited profile views</li>
-                    <li>Send unlimited chat invitations</li>
-                    <li>Bonus Corns with your first paid period (not during a free trial)</li>
-                    <li>Skeins (super-likes with a message) each billing period: 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year)</li>
-                    <li>Rewind: undo your previous rating and re-rate that profile</li>
-                    <li>Priority placement: shown first among people in the same distance range</li>
-                </ul>
-
-                <h3>B. Auto-Renewal</h3>
-                <p>If you purchase an auto-recurring periodic subscription:</p>
-                <ul>
-                    <li>Your Payment Method will continue to be billed for the subscription until you cancel</li>
-                    <li>After your initial subscription commitment period, your subscription will automatically continue for an additional equivalent period, at the price you agreed to when subscribing</li>
-                    <li>Your payment method will be charged automatically at the start of each billing period</li>
-                    <li>You can cancel anytime through your app store account settings (Apple or Google)</li>
-                    <li>Cancellation takes effect at the end of the current billing period</li>
-                    <li>No refunds for partial periods</li>
-                    <li>Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period</li>
-                    <li>If a plan includes a free trial, you are charged when the trial ends unless you cancel before then</li>
-                    <li>Prices may change. If a subscription price goes up, the app store will tell you in advance and, where required, ask for your consent before the new price applies</li>
-                </ul>
-
-                <h3>C. Purchases and Refunds</h3>
-                <p>Generally, all charges for purchases are nonrefundable, and there are no refunds or credits for partially used periods. All purchases are final and non-refundable, except as required by:</p>
-                <ul>
-                    <li>Applicable consumer protection laws in your jurisdiction (e.g., EU 14-day withdrawal right, Australian Consumer Law, or similar regulations)</li>
-                    <li>App store refund policies (Apple App Store or Google Play)</li>
-                </ul>
-                <p>If a purchase is refunded or reversed, we may remove the Corns, Skeins or Premium access it granted. Refunds are handled exclusively by the platform (Apple or Google) through which you made the purchase, not by Geesly. Refund requests must be made directly through the app store where you made the purchase. We do not process refunds directly. Contact the app store directly to request refunds where applicable.</p>
-
-                <h3>D. Restore Purchases</h3>
-                <p>You can restore previous purchases with the Restore Purchases button in the Corn shop. This will sync your purchases across devices using the same account.</p>
-
-                <h3>E. Sales and Promotions</h3>
-                <p>From time to time we run sales and events (for example, a Christmas sale). The purchase page then shows the event, what is included, and when it starts and ends.</p>
-                <ul>
-                    <li>Sale prices, bonus Corns and other promotional terms apply only to purchases completed during the period shown, in your app store's local currency</li>
-                    <li>A crossed-out price is the regular price of the same item outside the sale</li>
-                    <li>If a sale price on a subscription applies only to its first period, your app store shows this before you buy, and later periods renew at the regular price</li>
-                    <li>Otherwise, a subscription bought at a sale price renews at that same price until you cancel it, even after the sale ends</li>
-                    <li>Purchases made before or after a sale are not repriced, and the difference is not refunded</li>
-                    <li>We may extend a sale. We end one early only if the law or a technical problem requires it</li>
-                </ul>
-
-                <h3>F. User Responsibility</h3>
-                <p>You are solely responsible for:</p>
-                <ul>
-                    <li>Any charges incurred through your account</li>
-                    <li>Maintaining the security of your account to prevent unauthorized purchases</li>
-                    <li>All purchases made through your account, whether authorized by you or not</li>
-                    <li>Reviewing and understanding the pricing and terms before making any purchase</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>10. Chat and Messaging</h2>
-                <h3>Chat Features:</h3>
-                <ul>
-                    <li><strong>Chat Invitations:</strong> Send chat invitations to users who have liked you, from your Favorites (premium = free; free users pay 10 Corns per invitation)</li>
-                    <li><strong>Chat Unlock:</strong> Costs 35 Corns per unlock; free if either of you has Premium or the other person already unlocked it. A match without any messages is removed in the monthly reset, so unlock and say hello before the 1st</li>
-                    <li><strong>Message Limit:</strong> 200 characters per message</li>
-                    <li><strong>Spam Detection:</strong> Automatic blocking of URLs, phone numbers, and repeated messages</li>
-                </ul>
-
-                <h3>Chat Management:</h3>
-                <p>You can:</p>
-                <ul>
-                    <li><strong>End Chat:</strong> Remove match and delete all messages</li>
-                    <li><strong>Block User:</strong> Prevents all future contact and deletes messages</li>
-                    <li><strong>Block by Phone Number:</strong> Hide people you know by entering their number (after verifying your own). Only enter numbers you are lawfully entitled to use. Blocking works only against users who have verified that number, and they are not notified</li>
-                    <li><strong>Report User:</strong> Flag inappropriate behavior (a report made from the chat includes the last 20 messages)</li>
-                </ul>
-
-                <h3>Message Retention:</h3>
-                <ul>
-                    <li>Messages are stored until either user deletes their account, blocks the other user, or ends the chat</li>
-                    <li>Upon deletion, messages are permanently removed and cannot be recovered, except copies included in a report, which we keep for safety and legal purposes</li>
-                    <li>Messages may be reviewed if reported for safety violations</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>11. Account Deletion</h2>
-                <p>You can delete your account at any time in the app: open Settings and tap Delete Account at the bottom. If your account is suspended and you can't sign in, email geesly@nelera.net to have it deleted. Deleting your account does not cancel a subscription; cancel it in the App Store or Google Play.</p>
-
-                <h3>What Gets Deleted Immediately:</h3>
-                <ul>
-                    <li>Your user profile and authentication data</li>
-                    <li>All profile photos (from Firebase Storage)</li>
-                    <li>Your private details: email address, phone number, date of birth and block lists</li>
-                    <li>Chat invitations (sent and received)</li>
-                    <li>Chat messages and conversations</li>
-                    <li>Chat unlock records</li>
-                    <li>Skein records, sent and received (including their messages)</li>
-                    <li>Match and like data</li>
-                    <li>Rating history</li>
-                    <li>Your presence in other users' matches, likes and blocked lists, including blocks by phone number</li>
-                    <li>Corn balance, Corn history and Skein balance (forfeited, no refund)</li>
-                    <li>Your invite code (it stops working) and the record of a code you entered</li>
-                    <li>A photo-verification selfie not yet reviewed, and the review record</li>
-                    <li>Your answers to the in-app "Enjoying Geesly?" question</li>
-                    <li>Saved settings and cached photos on your device</li>
-                </ul>
-                <p>The records listed under "Data Retention" below are kept.</p>
-
-                <h3>Deletion Process:</h3>
-                <ul>
-                    <li>Two confirmation dialogs required (to prevent accidental deletion)</li>
-                    <li>Deletion is processed server-side and completes promptly (typically within seconds)</li>
-                    <li>You are automatically logged out</li>
-                    <li>No recovery possible after deletion</li>
-                    <li>No refunds for unused subscriptions or Corns</li>
-                </ul>
-
-                <h3>Data Retention:</h3>
-                <p>Some records are kept after deletion, for legal, safety and fraud-prevention purposes:</p>
-                <ul>
-                    <li>User reports, including any conversation included with them, for as long as needed for safety and legal purposes</li>
-                    <li>Push notifications already queued for other people, until the 7-day cleanup</li>
-                    <li>Records of purchases and rewarded-ad Corn credits, for accounting and fraud prevention</li>
-                    <li>For accounts suspended or removed by our team, the email address, to prevent abuse</li>
-                    <li>For a suspended account, or a profile hidden for review: one-way codes (SHA-256 hashes) of the Google or Apple account ID, the internal account ID and the verified phone number, with the reason and the date, so that deleting the account and signing up again doesn't undo the suspension or the review. We delete them when we lift the suspension or release the profile, and the code of a phone number 12 months after it was last recorded</li>
-                    <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again</li>
-                    <li>Analytics data, which isn't linked to your account</li>
-                </ul>
-                <p>Section 7 of our <a href="privacy.html">Privacy Policy</a> has the details.</p>
-            </section>
-
-            <section>
-                <h2>12. Termination</h2>
-                <p>We may suspend or terminate your account if you:</p>
-                <ul>
-                    <li>Violate these Terms of Service or Community Rules</li>
-                    <li>Engage in fraudulent, illegal, or harmful behavior</li>
-                    <li>Are reported for spam, or as a fake profile, by 50 or more different users (automatic suspension)</li>
-                    <li>Create fake profiles or use the service for spam</li>
-                    <li>Attempt to circumvent safety features</li>
-                    <li>Violate child safety policies</li>
-                </ul>
-
-                <h3>Termination Consequences:</h3>
-                <ul>
-                    <li>Immediate loss of access to the service</li>
-                    <li>All data may be deleted</li>
-                    <li>No refunds for subscriptions or Corns</li>
-                    <li>Permanent ban: you may not create a new account</li>
-                    <li>Suspension does not cancel a store subscription; cancel it in your App Store or Google Play settings</li>
-                    <li>May be reported to law enforcement if illegal activity is suspected</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>13. Disclaimers</h2>
-                <p>GEESLY IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND.</p>
-                <p>TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING:</p>
-                <ul>
-                    <li>Warranties of merchantability or fitness for a particular purpose</li>
-                    <li>Accuracy, completeness, or reliability of user content or profiles</li>
-                    <li>Uninterrupted or error-free service</li>
-                    <li>Security of your data or communications</li>
-                    <li>Outcomes from using the service (matches, relationships, safety, etc.)</li>
-                    <li>Identity or background of other users</li>
-                    <li>Effectiveness of spam detection or safety features</li>
-                </ul>
-
-                <h3>Background Checks:</h3>
-                <p>WE DO NOT CONDUCT BACKGROUND CHECKS ON USERS. You are responsible for:</p>
-                <ul>
-                    <li>Verifying the identity of people you meet</li>
-                    <li>Your own safety when interacting with other users</li>
-                    <li>Conducting your own due diligence</li>
-                    <li>Following safety best practices</li>
-                </ul>
-
-                <h3>No Guarantees:</h3>
-                <p>We make no guarantees about:</p>
-                <ul>
-                    <li>Match quality or compatibility</li>
-                    <li>Success rates or relationship outcomes</li>
-                    <li>Number of matches you will receive</li>
-                    <li>Accuracy of user profiles or information</li>
-                    <li>Safety of interactions with other users</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>14. Limitation of Liability</h2>
-                <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, GEESLY SHALL NOT BE LIABLE FOR:</p>
-                <ul>
-                    <li>Indirect, incidental, consequential, or punitive damages</li>
-                    <li>Loss of profits, data, or goodwill</li>
-                    <li>Service interruptions, errors, or bugs</li>
-                    <li>User content or conduct</li>
-                    <li>Third-party actions, content, or services</li>
-                    <li>Harm resulting from interactions with other users</li>
-                    <li>Unauthorized access to your account</li>
-                    <li>Spam that bypasses our filters</li>
-                    <li>Any damages arising from your use of the service</li>
-                </ul>
-                <p>OUR TOTAL LIABILITY TO YOU SHALL NOT EXCEED THE AMOUNT YOU PAID TO GEESLY IN THE PAST 12 MONTHS, OR $100 USD, WHICHEVER IS GREATER.</p>
-                <p>Some jurisdictions do not allow limitations on implied warranties or limitation of liability for incidental or consequential damages. In such jurisdictions, our liability will be limited to the maximum extent permitted by law.</p>
-            </section>
-
-            <section>
-                <h2>15. Indemnification</h2>
-                <p>You agree to indemnify, defend, and hold harmless Geesly, its officers, directors, employees, contractors, and agents from any and all claims, damages, losses, liabilities, and expenses (including reasonable attorneys' fees) arising from:</p>
-                <ul>
-                    <li>Your use of the Service</li>
-                    <li>Your violation of these Terms</li>
-                    <li>Your violation of any rights of another person</li>
-                    <li>Your content posted on the Service</li>
-                    <li>Your interactions with other users</li>
-                    <li>Any false or misleading information you provide</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>16. User Responsibility and Safety</h2>
-                <p>YOU ARE SOLELY RESPONSIBLE FOR:</p>
-                <ul>
-                    <li>Verifying the identity and background of other users</li>
-                    <li>Your interactions with other users, both online and offline</li>
-                    <li>Your physical safety when meeting users in person</li>
-                    <li>Protecting your personal information</li>
-                    <li>Following safety guidelines and best practices</li>
-                </ul>
-
-                <h3>Safety Recommendations:</h3>
-                <ul>
-                    <li>Never send money to other users</li>
-                    <li>Meet in public places for first meetings</li>
-                    <li>Tell friends/family when meeting someone new</li>
-                    <li>Trust your instincts - if something feels wrong, it probably is</li>
-                    <li>Report suspicious behavior immediately</li>
-                    <li>Do not share financial information</li>
-                    <li>Video chat first before meeting in person</li>
-                    <li>Drive yourself to and from meetings</li>
-                    <li>Avoid alcohol/drugs on first meetings</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>17. Intellectual Property</h2>
-                <p>All intellectual property rights in the Service, including but not limited to:</p>
-                <ul>
-                    <li>Software, code, and algorithms</li>
-                    <li>Design, layout, and user interface</li>
-                    <li>Trademarks, logos, and brand elements (Geesly name and logo)</li>
-                    <li>Original content created by Geesly</li>
-                    <li>Matching algorithms and scoring systems</li>
-                </ul>
-                <p>are owned by Geesly or its licensors. You may not use, copy, modify, distribute, or create derivative works without explicit written permission.</p>
-            </section>
-
-            <section>
-                <h2>18. Governing Law and Jurisdiction</h2>
-                <p>These Terms shall be governed by and construed in accordance with the laws of the United States and the jurisdiction where Geesly is operated, without regard to conflict of law principles.</p>
-                <p>Any disputes will be resolved through binding arbitration as described below, or in a court of competent jurisdiction.</p>
-            </section>
-
-            <section>
-                <h2>19. Dispute Resolution and Arbitration</h2>
-                <h3>Binding Arbitration:</h3>
-                <p>Most disputes will be resolved through binding arbitration rather than in court. You and Geesly agree to resolve disputes on an individual basis.</p>
-
-                <h3>Class Action Waiver:</h3>
-                <p>YOU AND GEESLY AGREE TO WAIVE ANY RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.</p>
-
-                <h3>Exceptions:</h3>
-                <ul>
-                    <li><strong>Small Claims Court:</strong> You may bring claims in small claims court if they qualify</li>
-                    <li><strong>30-Day Opt Out:</strong> You have 30 days from account creation to opt out of arbitration by emailing geesly@nelera.net</li>
-                </ul>
-
-                <h3>Jurisdiction-Specific Exceptions:</h3>
-                <p>If you reside in certain jurisdictions with mandatory consumer protection laws (EU, EEA, UK, Switzerland, South Korea, Brazil, Japan, India, Singapore, Mexico, New Zealand, South Africa, China, Australia, Canada), mandatory laws may limit or prohibit binding arbitration and class action waivers. In such cases, you retain all rights granted by applicable law.</p>
-            </section>
-
-            <section>
-                <h2>20. Digital Millennium Copyright Act (DMCA)</h2>
-                <p>If you believe that your work has been copied in a way that constitutes copyright infringement, please provide our Copyright Agent with:</p>
-                <ul>
-                    <li>A physical or electronic signature of the copyright owner</li>
-                    <li>A description of the copyrighted work</li>
-                    <li>A description of where the material is located on the Service</li>
-                    <li>Your contact information (address, phone, email)</li>
-                    <li>A statement of good faith belief that use is not authorized</li>
-                    <li>A statement under penalty of perjury that the information is accurate</li>
-                </ul>
-                <p>Send DMCA notices to: <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
-            </section>
-
-            <section>
-                <h2>21. Apple App Store Additional Terms</h2>
-                <p>If you use Geesly on an iOS device via the Apple App Store, you acknowledge that:</p>
-                <ul>
-                    <li>These Terms are between you and Geesly only, not with Apple</li>
-                    <li>Apple is not responsible for the Service or its content</li>
-                    <li>Apple has no obligation to furnish maintenance and support services</li>
-                    <li>Apple is not responsible for addressing claims relating to the Service</li>
-                    <li>In the event of any third-party claim that the Service infringes intellectual property rights, Geesly, not Apple, will be responsible</li>
-                    <li>Apple and its subsidiaries are third-party beneficiaries of these Terms</li>
-                    <li>You must comply with applicable third-party terms when using the Service</li>
-                    <li>Your license to use the app is limited to Apple-branded products that you own or control, as permitted by the Usage Rules in the Apple Media Services Terms and Conditions</li>
-                    <li>Geesly, not Apple, is responsible for any product warranties not effectively disclaimed. If the app fails to conform to an applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any) for the app; Apple has no other warranty obligation</li>
-                    <li>Geesly, not Apple, is responsible for addressing any claims by you or a third party relating to the app, including product liability claims, claims that the app fails to conform to legal or regulatory requirements, and claims under consumer protection, privacy or similar laws</li>
-                    <li>You represent that you are not located in a country subject to a U.S. Government embargo or designated as a "terrorist supporting" country, and that you are not on any U.S. Government list of prohibited or restricted parties</li>
-                    <li>Questions, complaints or claims about the app should be sent to geesly@nelera.net</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>22. Google Play Store Additional Terms</h2>
-                <p>If you download the app from Google Play, you acknowledge that:</p>
-                <ul>
-                    <li>You agree to the Google Play Terms of Service</li>
-                    <li>Google is not liable for any claims related to the app</li>
-                    <li>These Terms are between you and Geesly only, not with Google</li>
-                    <li>Google has no obligation or liability with respect to the Service</li>
-                    <li>You must comply with the Google Play Terms of Service when using the Service</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>23. Force Majeure</h2>
-                <p>Geesly shall not be liable for any failure or delay in performance due to circumstances beyond our reasonable control, including but not limited to:</p>
-                <ul>
-                    <li>Acts of God (earthquakes, floods, storms, etc.)</li>
-                    <li>War, terrorism, riots, civil unrest, or acts of government</li>
-                    <li>Embargoes or acts of civil or military authorities</li>
-                    <li>Fire, floods, accidents, or explosions</li>
-                    <li>Pandemics, epidemics, or quarantine restrictions</li>
-                    <li>Strikes, lockouts, or labor disputes</li>
-                    <li>Shortages of transportation, facilities, fuel, energy, labor, or materials</li>
-                    <li>Failure of telecommunications or internet infrastructure</li>
-                    <li>Cyberattacks or network security breaches</li>
-                </ul>
-                <p>During any such event, our obligations under these Terms will be suspended for the duration of the force majeure event.</p>
-            </section>
-
-            <section>
-                <h2>24. Severability</h2>
-                <p>If any provision of these Terms is found to be unenforceable, invalid, or illegal by a court of competent jurisdiction, that provision will be limited or eliminated to the minimum extent necessary so that these Terms will otherwise remain in full force and effect and enforceable.</p>
-                <p>The invalidity or unenforceability of any provision shall not affect the validity or enforceability of any other provision, and any such invalid or unenforceable provision shall be deemed severed from these Terms.</p>
-            </section>
-
-            <section>
-                <h2>25. Assignment</h2>
-                <p>You may not assign, transfer, delegate, or sublicense these Terms or your rights and obligations hereunder without our prior written consent. Any purported assignment in violation of this section shall be void.</p>
-                <p>We may freely assign, transfer, or delegate these Terms and our rights and obligations hereunder without restriction and without notice to you, including in connection with a merger, acquisition, reorganization, sale of assets, or by operation of law.</p>
-                <p>These Terms will be binding upon and inure to the benefit of the parties and their respective successors and permitted assigns.</p>
-            </section>
-
-            <section>
-                <h2>26. No Waiver</h2>
-                <p>Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights or provisions. Any waiver of any provision of these Terms will be effective only if in writing and signed by an authorized representative of Geesly.</p>
-                <p>No waiver by Geesly of any term or condition set forth in these Terms shall be deemed a further or continuing waiver of such term or condition or a waiver of any other term or condition.</p>
-            </section>
-
-            <section>
-                <h2>27. Entire Agreement</h2>
-                <p>These Terms, together with:</p>
-                <ul>
-                    <li>Our Privacy Policy (<a href="https://geesly.net/privacy.html">https://geesly.net/<wbr>privacy.html</a>)</li>
-                    <li>Any additional terms you agree to when using specific features</li>
-                    <li>Any supplemental terms and conditions or documents that may be posted on the Service from time to time</li>
-                </ul>
-                <p>constitute the entire agreement between you and Geesly concerning the Service and supersede all prior or contemporaneous agreements, understandings, and communications, whether written or oral, between you and Geesly regarding the subject matter herein.</p>
-            </section>
-
-            <section>
-                <h2>28. Survival</h2>
-                <p>Upon termination of these Terms, any provision that by its nature or express terms should survive such termination or expiration shall survive, including but not limited to:</p>
-                <ul>
-                    <li>Sections related to Content Rights (ownership and licenses)</li>
-                    <li>Disclaimers (Section 13)</li>
-                    <li>Limitation of Liability (Section 14)</li>
-                    <li>Indemnification (Section 15)</li>
-                    <li>Intellectual Property (Section 17)</li>
-                    <li>Governing Law and Jurisdiction (Section 18)</li>
-                    <li>Dispute Resolution and Arbitration (Section 19)</li>
-                    <li>Severability, Assignment, No Waiver, and Entire Agreement provisions</li>
-                </ul>
-                <p>The termination of these Terms shall not relieve either party of any obligation or liability accrued prior to termination.</p>
-            </section>
-
-            <section>
-                <h2>29. Feedback and Suggestions</h2>
-                <p>If you provide feedback, suggestions, or ideas about the Service ("Feedback"), you grant us the right to use them without compensation or obligation to you. We may use Feedback for any purpose, including product improvements, marketing, or other business purposes.</p>
-                <p>You agree that:</p>
-                <ul>
-                    <li>Geesly shall own all rights to any Feedback and may use it without restriction</li>
-                    <li>You waive any moral rights or attribution rights you may have in the Feedback</li>
-                    <li>You will not assert any ownership or compensation claims regarding the Feedback</li>
-                    <li>Your Feedback does not contain confidential or proprietary information of third parties</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>30. Changes to Terms</h2>
-                <p>We may modify, update, or change these Terms at any time at our sole discretion. We may notify you of changes through:</p>
-                <ul>
-                    <li>In-app notification or alert</li>
-                    <li>Email to your registered email address</li>
-                    <li>Notice on our website or within the Service</li>
-                    <li>Push notification to your device</li>
-                </ul>
-                <p>Changes take effect when they are posted. For significant changes, we will try to give you at least 30 days' notice in the app or by email.</p>
-                <p>Your continued use of Geesly after changes are posted or notified constitutes your acceptance of the updated Terms. If you do not agree to the changes, you must stop using the Service and may delete your account.</p>
-                <p>The "Last Updated" date at the top of these Terms indicates the most recent version. We encourage you to review these Terms periodically.</p>
-            </section>
-
-            <section>
-                <h2>31. Contact Us</h2>
-                <p>If you have any questions, concerns, or requests regarding these Terms of Service, please contact us at:</p>
-                <p><strong>Email:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
-                <p><strong>Operator:</strong> Individual Developer</p>
-                <p><strong>Support:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
-                <p><strong>Website:</strong> <a href="https://geesly.net">https://geesly.net</a></p>
-                <p><strong>Mailing Address:</strong> Available upon request via email</p>
-                <p>We aim to respond to all inquiries within 7-10 business days. For urgent matters related to safety, security, or legal compliance, please clearly mark your email as "URGENT" in the subject line.</p>
-                <p><strong>By using Geesly, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service and our Privacy Policy.</strong></p>
-                <p><strong>If you do not agree to these Terms, you must not access or use the Service.</strong></p>
-            </section>
-
-        </div>
-      </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-line-soft py-12">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-                <a href="/" class="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
-                    <img src="/lib/images/icon-192.png" alt="Geesly" class="h-8 w-8 rounded-lg bg-logo object-contain" width="32" height="32" onerror="this.style.display='none'">
-                    <span class="text-fg font-extrabold tracking-tight text-lg">Geesly</span>
-                </a>
-                <nav class="flex flex-wrap justify-center gap-6 text-sm text-fg-muted">
-                    <a href="about.html" class="hover:text-fg transition-colors">About</a>
-                    <a href="safety.html" class="hover:text-fg transition-colors">Safety</a>
-                    <a href="guides.html" class="hover:text-fg transition-colors">Guides</a>
-                    <a href="privacy.html" class="hover:text-fg transition-colors">Privacy Policy</a>
-                    <a href="terms.html" class="text-fg font-semibold transition-colors" aria-current="page">Terms of Service</a>
-                    <a href="deletion.html" class="hover:text-fg transition-colors">Account Deletion</a>
-                    <a href="mailto:geesly@nelera.net" class="hover:text-fg transition-colors">Contact</a>
-                </nav>
-                <p class="text-sm text-fg-subtle">© 2026 Geesly. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+<body>
+<div class="hero plain">
+  <header class="top wrap">
+    <a class="logo" href="/" aria-label="Geesly, home">geesly</a>
+    <a href="/about.html">About</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/guides.html">Guides</a>
+  </header>
+  <div class="copy wrap">
+    <h1>Terms of Service</h1>
+    <p>Last Updated: December 2026</p>
+  </div>
+  <svg class="front" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q180 -4 360 18T720 18 1080 18 1440 14V60H0Z"/></svg>
+</div>
+<main class="white wrap pad">
+<details class="contents">
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#1-acceptance-of-terms">1. Acceptance of Terms</a></li>
+    <li><a href="#2-eligibility">2. Eligibility</a></li>
+    <li><a href="#3-user-accounts">3. User Accounts</a></li>
+    <li><a href="#4-community-rules-prohibited-conduct">4. Community Rules & Prohibited Conduct</a></li>
+    <li><a href="#5-content-rights">5. Content Rights</a></li>
+    <li><a href="#6-content-moderation-and-safety">6. Content Moderation and Safety</a></li>
+    <li><a href="#7-rating-and-matching-system">7. Rating and Matching System</a></li>
+    <li><a href="#8-virtual-currency-and-items-corns-skeins">8. Virtual Currency and Items (Corns &amp; Skeins)</a></li>
+    <li><a href="#9-subscriptions-and-purchases">9. Subscriptions and Purchases</a></li>
+    <li><a href="#10-chat-and-messaging">10. Chat and Messaging</a></li>
+    <li><a href="#11-account-deletion">11. Account Deletion</a></li>
+    <li><a href="#12-termination">12. Termination</a></li>
+    <li><a href="#13-disclaimers">13. Disclaimers</a></li>
+    <li><a href="#14-limitation-of-liability">14. Limitation of Liability</a></li>
+    <li><a href="#15-indemnification">15. Indemnification</a></li>
+    <li><a href="#16-user-responsibility-and-safety">16. User Responsibility and Safety</a></li>
+    <li><a href="#17-intellectual-property">17. Intellectual Property</a></li>
+    <li><a href="#18-governing-law-and-jurisdiction">18. Governing Law and Jurisdiction</a></li>
+    <li><a href="#19-dispute-resolution-and-arbitration">19. Dispute Resolution and Arbitration</a></li>
+    <li><a href="#20-digital-millennium-copyright-act-dmca">20. Digital Millennium Copyright Act (DMCA)</a></li>
+    <li><a href="#21-apple-app-store-additional-terms">21. Apple App Store Additional Terms</a></li>
+    <li><a href="#22-google-play-store-additional-terms">22. Google Play Store Additional Terms</a></li>
+    <li><a href="#23-force-majeure">23. Force Majeure</a></li>
+    <li><a href="#24-severability">24. Severability</a></li>
+    <li><a href="#25-assignment">25. Assignment</a></li>
+    <li><a href="#26-no-waiver">26. No Waiver</a></li>
+    <li><a href="#27-entire-agreement">27. Entire Agreement</a></li>
+    <li><a href="#28-survival">28. Survival</a></li>
+    <li><a href="#29-feedback-and-suggestions">29. Feedback and Suggestions</a></li>
+    <li><a href="#30-changes-to-terms">30. Changes to Terms</a></li>
+    <li><a href="#31-contact-us">31. Contact Us</a></li>
+  </ol>
+</details>
+<div class="text">
+  <p class="lead">Welcome to Geesly! These Terms of Service ("Terms") govern your access to and use of our dating application. By creating an account or using Geesly, you agree to be bound by these Terms and our Privacy Policy.</p>
+
+  <section id="1-acceptance-of-terms">
+    <h2>1. Acceptance of Terms</h2>
+    <p>By creating an account, accessing, or using Geesly, you acknowledge that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, you must not use our services.</p>
+  </section>
+
+  <section id="2-eligibility">
+    <h2>2. Eligibility</h2>
+    <p>To use Geesly, you must meet the following requirements:</p>
+    <ul>
+      <li>You are at least 18 years old</li>
+      <li>You have the legal authority to enter into this agreement under the laws of your jurisdiction</li>
+      <li>You have not previously been suspended, banned, or removed from Geesly</li>
+      <li>You represent that you have not been convicted of, nor are you subject to any court order relating to, assault, violence, sexual misconduct, or harassment</li>
+      <li>You are not prohibited by law from using our services</li>
+      <li>You are not required to register as a sex offender with any government entity</li>
+    </ul>
+    <p>Note: Age is self-reported through your date of birth and is NOT independently verified. By creating an account, you certify under penalty of perjury that you are at least 18 years old.</p>
+  </section>
+
+  <section id="3-user-accounts">
+    <h2>3. User Accounts</h2>
+    <p>To use Geesly, you must create an account using:</p>
+    <ul>
+      <li>Google Sign-In, OR</li>
+      <li>Apple Sign-In</li>
+    </ul>
+    <p>You may also verify your phone number and your photos (Settings → Verify Profile). A verified number gives your profile a verified badge and lets other users block you by phone number. Photo verification means sending a selfie that copies a pose the app shows you; our team compares it with your profile photos, and an approval adds a "photo verified" badge. Don't send a selfie of anyone but yourself. The badge is removed when none of the photos it was checked against is left on your profile, and we may remove it if we find it was obtained by deception.</p>
+    <p>You agree to provide accurate, current, and complete information. You are solely responsible for:</p>
+    <ul>
+      <li>Maintaining the confidentiality of your login credentials</li>
+      <li>All activities that occur under your account</li>
+      <li>Notifying us immediately of any unauthorized use</li>
+    </ul>
+    <p>You may not authorize others to use your account, and you may not assign or transfer your account to any other person or entity.</p>
+  </section>
+
+  <section id="4-community-rules-prohibited-conduct">
+    <h2>4. Community Rules & Prohibited Conduct</h2>
+    <p><strong>ZERO TOLERANCE POLICY</strong></p>
+    <p>Geesly has a ZERO TOLERANCE POLICY for child exploitation, objectionable content, and abusive behavior. We are committed to protecting children and maintaining a safe community.</p>
+    <h3>A. Child Safety Standards - Absolute Prohibitions</h3>
+    <p>GEESLY STRICTLY PROHIBITS:</p>
+    <ul>
+      <li><strong>Child Sexual Abuse and Exploitation (CSAE):</strong> Any content, conduct, or behavior involving child sexual abuse material (CSAM), child exploitation, grooming, or sexualization of minors is absolutely prohibited and will result in:
+        <ul>
+          <li>Immediate permanent account termination</li>
+          <li>No refunds of any purchases</li>
+          <li>Reporting to the National Center for Missing & Exploited Children (NCMEC)</li>
+          <li>Reporting to appropriate law enforcement authorities</li>
+          <li>Full cooperation with all law enforcement investigations</li>
+        </ul>
+      </li>
+      <li><strong>Minor Access:</strong> Geesly is exclusively for users 18 years of age and older. Any attempt to create an account by minors or on behalf of minors is strictly prohibited</li>
+      <li><strong>Grooming or Solicitation:</strong> Any attempt to contact, groom, solicit, or engage with minors in any way is absolutely prohibited</li>
+      <li><strong>Child Endangerment:</strong> Any content that endangers or exploits children, including inappropriate interactions with minors, sharing of child abuse material, or advocacy for child exploitation</li>
+    </ul>
+    <h3>B. Additional Prohibited Conduct</h3>
+    <p>You also agree NOT to:</p>
+    <ul>
+      <li><strong>Harass or Bully:</strong> Intimidate, stalk, threaten, or harass any person on or off the Service</li>
+      <li><strong>Hate Speech:</strong> Post content that promotes racism, bigotry, hatred, or physical harm against any group or individual</li>
+      <li><strong>Sexual Content:</strong> Post pornography, nudity, or sexually explicit content</li>
+      <li><strong>Prohibited Profile Content:</strong> Upload profile images or content containing:
+        <ul>
+          <li>Full nudity or exposed genitalia</li>
+          <li>Weapons including guns, firearms, knives, or other dangerous weapons</li>
+          <li>Advertisements, promotional content, or commercial solicitation</li>
+          <li>QR codes, barcodes, or any scannable codes</li>
+          <li>Watermarks or text overlays promoting external services or social media</li>
+          <li>Images that are not of yourself or misrepresent your identity</li>
+          <li>Images of minors (anyone under 18 years of age) - no images containing or depicting minors are allowed in any form</li>
+        </ul>
+      </li>
+      <li><strong>Spam & Fraud:</strong>
+        <ul>
+          <li>Send URLs or links in messages (automatically blocked)</li>
+          <li>Send phone numbers in messages (automatically blocked)</li>
+          <li>Send the same message 5+ times (automatically blocked)</li>
+          <li>Solicit money or financial information from other users</li>
+          <li>Use the Service for commercial purposes or advertising</li>
+          <li>Create fake accounts or impersonate others</li>
+        </ul>
+      </li>
+      <li><strong>Impersonation:</strong> Impersonate any person or entity, or post images of another person without their permission</li>
+      <li><strong>Illegal Activity:</strong> Use the Service for any illegal purpose or to violate any laws</li>
+      <li><strong>Bots/Automation:</strong> Use bots, scripts, or automated methods to access the Service</li>
+      <li><strong>Scraping:</strong> Extract data from the Service using automated means</li>
+      <li><strong>Reverse Engineering:</strong> Decompile, disassemble, or reverse engineer any part of the Service</li>
+      <li><strong>Circumvention:</strong> Attempt to bypass spam filters, rate limits, or other security measures</li>
+      <li><strong>Multiple Accounts:</strong> Create multiple accounts to abuse features or avoid bans</li>
+    </ul>
+    <h3>C. Consequences</h3>
+    <p>We reserve the right to:</p>
+    <ul>
+      <li>Remove content that violates these Terms without notice</li>
+      <li>Suspend or permanently terminate accounts that violate these Terms</li>
+      <li>Hide a profile from discovery until we review it when 5 or more different users report it for spam or as a fake profile</li>
+      <li>Automatically suspend accounts reported for spam, or as a fake profile, by 50 or more different users</li>
+      <li>Report illegal activity to law enforcement</li>
+      <li>Preserve content and records for legal proceedings</li>
+      <li>No refunds will be issued for violations of these Terms</li>
+    </ul>
+  </section>
+
+  <section id="5-content-rights">
+    <h2>5. Content Rights</h2>
+    <p><strong>Your Content:</strong></p>
+    <ul>
+      <li>You retain ownership of all content you post on Geesly (photos, messages, profile information)</li>
+      <li>By posting content, you grant Geesly a worldwide, non-exclusive, royalty-free license to use, display, reproduce, and distribute your content in connection with operating the service</li>
+      <li>Upon account deletion via in-app delete function, your content will be permanently deleted promptly by our server-side deletion process. Content may be retained temporarily in cached or backup systems for technical reasons, but will be permanently removed as soon as technically feasible</li>
+      <li>You represent that you own or have the necessary rights to all content you post</li>
+      <li>You must have consent from anyone appearing in photos you upload</li>
+    </ul>
+    <p><strong>Geesly's Content:</strong></p>
+    <ul>
+      <li>Geesly owns all rights to the service, including design, features, graphics, code, and trademarks</li>
+      <li>You may not copy, modify, or create derivative works of our service</li>
+      <li>Our trademarks and logos may not be used without explicit written permission</li>
+      <li>The Geesly name, logo, and brand are protected intellectual property</li>
+    </ul>
+  </section>
+
+  <section id="6-content-moderation-and-safety">
+    <h2>6. Content Moderation and Safety</h2>
+    <p>Geesly implements multiple layers of safety protection:</p>
+    <h3>A. Automatic Image Scanning</h3>
+    <p>All profile images are automatically scanned using Google Cloud Vision API before being accepted. Images are rejected if they contain:</p>
+    <ul>
+      <li><strong>Explicit Adult Content:</strong> Full nudity or sexually explicit material (bikini and swimwear are permitted)</li>
+      <li><strong>Violent Content:</strong> Images depicting violence or weapons</li>
+      <li><strong>Children:</strong> Images that appear to show children, based on the labels the analysis returns</li>
+      <li><strong>Spam/Promotional Content:</strong> QR codes, barcodes, screenshots, posters, advertisements and other promotional material</li>
+      <li><strong>Stock Photos:</strong> Images recognised as stock photography</li>
+    </ul>
+    <p>You will receive immediate feedback if your image is rejected, along with the reason. This scanning is performed in real-time during upload to protect our community and ensure compliance with our policies. Automated analysis can miss things: if it can't run because of a technical problem, a photo may be accepted without it, and every new or changed photo also enters our moderation queue. The rules in Section 4 apply to every photo, whether or not the scan catches it. By uploading images, you consent to this automated analysis.</p>
+    <h3>B. Automatic Spam Detection</h3>
+    <p>Chat messages and Skein messages are automatically blocked if they contain:</p>
+    <ul>
+      <li><strong>URLs/Links:</strong> Web addresses and links</li>
+      <li><strong>Phone Numbers:</strong> Phone numbers in common formats</li>
+      <li><strong>Repeated Spam:</strong> Same message sent 5+ times in your last 10</li>
+    </ul>
+    <p>You will receive an error notification explaining why your message was blocked.</p>
+    <h3>C. User Reporting System</h3>
+    <p>Users can report others for:</p>
+    <ul>
+      <li>Harassment</li>
+      <li>Inappropriate content</li>
+      <li>Spam</li>
+      <li>Fake profile</li>
+      <li>Other violations</li>
+    </ul>
+    <p>Reports made from a chat include the last 20 messages as context. All reports are sent to our team at geesly@nelera.net for review.</p>
+    <h3>D. Auto-Moderation</h3>
+    <ul>
+      <li>A profile reported for spam, or as a fake profile, by 5 or more different users is hidden from discovery (and can't send Skeins) until our team reviews it; if we release it, it is held again only after 5 more different users report it</li>
+      <li>Accounts reported for spam, or as a fake profile, by 50 or more different users are suspended automatically</li>
+      <li>Other reports are reviewed by our team</li>
+      <li>If you believe your account was suspended by mistake, email geesly@nelera.net. No refunds are given for accounts suspended for violating these Terms</li>
+    </ul>
+    <h3>E. Manual Review</h3>
+    <p>We reserve the right to:</p>
+    <ul>
+      <li>Review reported content and user accounts</li>
+      <li>Manually review new and changed profile photos, which enter a moderation queue after automated scanning</li>
+      <li>Review photo-verification selfies and approve or decline them</li>
+      <li>Remove content that violates these Terms</li>
+      <li>Suspend or terminate accounts at our discretion</li>
+      <li>Contact law enforcement when appropriate</li>
+    </ul>
+    <p>Apart from automated image scanning, spam filters, and the profile-photo moderation queue, we do not manually pre-screen messages or other content; we rely on automated moderation and user reports to maintain safety.</p>
+  </section>
+
+  <section id="7-rating-and-matching-system">
+    <h2>7. Rating and Matching System</h2>
+    <p>Geesly uses a 5-star rating system for matchmaking:</p>
+    <h3>How It Works:</h3>
+    <ul>
+      <li><strong>4 or 5 Stars = Like:</strong> The other user can see that someone liked them and you appear in their Favorites; when you both like each other, it's an automatic match</li>
+      <li><strong>3 Stars = Maybe:</strong> Neither a like nor a pass; the profile is marked as seen and can come back after the monthly reset</li>
+      <li><strong>1–2 Stars = Pass:</strong> The profile won't be shown to you again, unless that person sends you a Skein</li>
+      <li><strong>Skein (Super-Like):</strong> Skeins come with Premium (Section 8), and a balance left after Premium ends can still be used. A Skein is a super-like with a short message that puts the sender at the very top of the recipient's feed, at any distance or age, until acted on. If the two of them match, the message becomes the first message of their chat; if the recipient already liked the sender, that happens straight away. You can send one Skein per person, not to someone you've matched with or who is blocked, and not while Incognito is on</li>
+      <li><strong>Rewind:</strong> Premium users can undo their previous rating and re-rate that profile (not available once a match has formed)</li>
+      <li><strong>User Score:</strong> Each like you receive adds a point and each pass (1–2 stars) removes one; people with a score similar to yours rank higher in your feed</li>
+      <li><strong>Incognito:</strong> In Settings → Privacy you can hide from discovery; while Incognito is on, your likes don't notify anyone or create matches, and you can't send Skeins</li>
+      <li><strong>Distance Ranking:</strong> Profiles are shown within the maximum distance you set in Settings → Discovery (up to 320km, or 200 miles if you use miles; the most until you change it) plus 50km (about 31 miles), nearest distance range first (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km, then beyond 300 km); people farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used and people anywhere may be shown</li>
+      <li><strong>Location Ranking:</strong> Users without location data are shown last</li>
+      <li><strong>Age Range:</strong> People more than 5 years outside your age range are not shown, except someone who sent you a Skein; people inside it come before the rest. Until you set a range in Settings → Discovery, it runs from 5 years younger to 10 years older than you</li>
+      <li><strong>Likes First:</strong> People who already liked you come right after anyone who sent you a Skein, so liking them back makes a match straight away</li>
+    </ul>
+    <h3>Matching Algorithm:</h3>
+    <p>Profiles you see are determined by:</p>
+    <ul>
+      <li>The gender you're looking for (other genders aren't shown)</li>
+      <li>People who already liked you first (after Skeins), then distance range, nearest first; within the same range, Premium members come first</li>
+      <li>Your age range (until you set one: 5 years younger to 10 years older than you), plus 5 years either side</li>
+      <li>A combined score for how well a profile fits your preferences (age range, closest to it first, height, body type), what you have in common (interests, personality traits, smoking and drinking, religion, political views, education level), recent activity, and a rating score similar to yours — this changes the order, not who can appear</li>
+      <li>Location proximity (within your maximum distance plus 50km, when you've shared a location)</li>
+      <li>Users you haven't rated yet (profiles you rated 3 or more stars can come back after the monthly reset)</li>
+    </ul>
+    <h3>Limitations:</h3>
+    <ul>
+      <li><strong>Hourly Limit:</strong> 6 profile ratings per hour on a free account; Premium members have no hourly limit</li>
+      <li><strong>Unlock Limit:</strong> Spend 20 Corns to rate 6 more profiles immediately</li>
+      <li><strong>Monthly Reset:</strong> On the 1st of each month (00:00 UTC), your likes, the list of people who liked you, your seen users, and matches without any messages are reset, and chats without messages and answered chat invitations are deleted. Matches with an active chat, pending chat invitations, pending Skeins, blocked users, and profiles you passed on (1–2 stars) stay as they are. Corns and Skeins are not affected</li>
+      <li><strong>No Guarantees:</strong> Geesly does not guarantee matches, connections, or relationship outcomes</li>
+    </ul>
+  </section>
+
+  <section id="8-virtual-currency-and-items-corns-skeins">
+    <h2>8. Virtual Currency and Items (Corns &amp; Skeins)</h2>
+    <p>Geesly uses a virtual currency called "Corns" and virtual items called "Skeins" for in-app actions:</p>
+    <h3>Earning Corns:</h3>
+    <ul>
+      <li>30 Corns when you create your account (once per account)</li>
+      <li>50 Corns when you sign up with a friend's invite code, and 10 Corns for the friend who invited you (see Invite Codes below)</li>
+      <li>1 Corn per 12 profile ratings</li>
+      <li>1 Corn per rewarded video ad watched (optional; ads are served by Google AdMob, and the Corn is credited once the ad network confirms the view)</li>
+      <li>7 Corns for answering the in-app &ldquo;Enjoying Geesly?&rdquo; question (one time; paid for the answer, whatever it is, never for a store rating)</li>
+      <li>Bonus Corns with the first paid period of a premium subscription</li>
+      <li>Purchase Corns via in-app purchases</li>
+    </ul>
+    <h3>Using Corns:</h3>
+    <ul>
+      <li>35 Corns to unlock chat with a match</li>
+      <li>10 Corns to send a chat invitation</li>
+      <li>20 Corns to bypass hourly rating limit (unlock 6 more ratings)</li>
+      <li>5 Corns to see the full profile of someone who liked you</li>
+    </ul>
+    <h3>Skeins (Super-Likes):</h3>
+    <ul>
+      <li>A Skein lets you send a short message (up to 140 characters) together with a super-like, even before matching</li>
+      <li>Skeins are granted with premium subscriptions per billing period: 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year) — credited with each paid period (not during a free trial)</li>
+      <li>One Skein is spent per send, and you can send one Skein per person; unused Skeins remain on your account, including after Premium ends</li>
+    </ul>
+    <h3>Invite Codes:</h3>
+    <ul>
+      <li>Every member has a personal invite code and link (geesly.net/invite/…) in Settings → Invite friends</li>
+      <li>A new member can enter one friend's code within 30 days of creating their account &mdash; once per account and once per email address. You can't use your own code</li>
+      <li>The new member gets 50 Corns. The member whose code was used gets 10 Corns per friend, for up to 10 friends per calendar month; friends beyond that still get their 50 Corns</li>
+      <li>Corns from invites are Corns like any others: the Important Terms below apply to them</li>
+      <li>Creating accounts to collect invite rewards, selling or buying codes, and sending codes as spam are prohibited. We may withhold or remove invite rewards, and suspend the accounts involved, when we find abuse</li>
+      <li>We may change the reward amounts or end the invite program at any time; rewards already credited (other than through abuse) stay on your account</li>
+    </ul>
+    <h3>Important Terms:</h3>
+    <ul>
+      <li>Corns and Skeins are a limited, personal, non-transferable, non-sublicensable, revocable license</li>
+      <li>Corns and Skeins have no monetary value and cannot be exchanged for cash</li>
+      <li>Corns and Skeins cannot be transferred between users</li>
+      <li>Corn and Skein balances do not expire while your account is active</li>
+      <li>Upon account deletion, all Corns and Skeins are forfeited with no refund</li>
+      <li>We may adjust Corn prices, Skein grant amounts, or the actions they enable at any time, and may run time-limited promotions (for example, bonus Corns on purchases)</li>
+    </ul>
+  </section>
+
+  <section id="9-subscriptions-and-purchases">
+    <h2>9. Subscriptions and Purchases</h2>
+    <p>Geesly may offer products and services for purchase ("In-App Purchases") through the App Store, Google Play, or other payment platforms authorized by Geesly.</p>
+    <h3>A. Premium Subscriptions</h3>
+    <p>Geesly offers premium subscriptions with benefits including:</p>
+    <ul>
+      <li>Unlimited ratings (no hourly limit)</li>
+      <li>See who likes you: the people who liked you are shown unblurred in Favorites and named in Alerts and in like notifications</li>
+      <li>Unlimited chat unlocks</li>
+      <li>Unlimited profile views</li>
+      <li>Send unlimited chat invitations</li>
+      <li>Bonus Corns with your first paid period (not during a free trial)</li>
+      <li>Skeins (super-likes with a message) each billing period: 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year)</li>
+      <li>Rewind: undo your previous rating and re-rate that profile</li>
+      <li>Priority placement: shown first among people in the same distance range</li>
+    </ul>
+    <h3>B. Auto-Renewal</h3>
+    <p>If you purchase an auto-recurring periodic subscription:</p>
+    <ul>
+      <li>Your Payment Method will continue to be billed for the subscription until you cancel</li>
+      <li>After your initial subscription commitment period, your subscription will automatically continue for an additional equivalent period, at the price you agreed to when subscribing</li>
+      <li>Your payment method will be charged automatically at the start of each billing period</li>
+      <li>You can cancel anytime through your app store account settings (Apple or Google)</li>
+      <li>Cancellation takes effect at the end of the current billing period</li>
+      <li>No refunds for partial periods</li>
+      <li>Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period</li>
+      <li>If a plan includes a free trial, you are charged when the trial ends unless you cancel before then</li>
+      <li>Prices may change. If a subscription price goes up, the app store will tell you in advance and, where required, ask for your consent before the new price applies</li>
+    </ul>
+    <h3>C. Purchases and Refunds</h3>
+    <p>Generally, all charges for purchases are nonrefundable, and there are no refunds or credits for partially used periods. All purchases are final and non-refundable, except as required by:</p>
+    <ul>
+      <li>Applicable consumer protection laws in your jurisdiction (e.g., EU 14-day withdrawal right, Australian Consumer Law, or similar regulations)</li>
+      <li>App store refund policies (Apple App Store or Google Play)</li>
+    </ul>
+    <p>If a purchase is refunded or reversed, we may remove the Corns, Skeins or Premium access it granted. Refunds are handled exclusively by the platform (Apple or Google) through which you made the purchase, not by Geesly. Refund requests must be made directly through the app store where you made the purchase. We do not process refunds directly. Contact the app store directly to request refunds where applicable.</p>
+    <h3>D. Restore Purchases</h3>
+    <p>You can restore previous purchases with the Restore Purchases button in the Corn shop. This will sync your purchases across devices using the same account.</p>
+    <h3>E. Sales and Promotions</h3>
+    <p>From time to time we run sales and events (for example, a Christmas sale). The purchase page then shows the event, what is included, and when it starts and ends.</p>
+    <ul>
+      <li>Sale prices, bonus Corns and other promotional terms apply only to purchases completed during the period shown, in your app store's local currency</li>
+      <li>A crossed-out price is the regular price of the same item outside the sale</li>
+      <li>If a sale price on a subscription applies only to its first period, your app store shows this before you buy, and later periods renew at the regular price</li>
+      <li>Otherwise, a subscription bought at a sale price renews at that same price until you cancel it, even after the sale ends</li>
+      <li>Purchases made before or after a sale are not repriced, and the difference is not refunded</li>
+      <li>We may extend a sale. We end one early only if the law or a technical problem requires it</li>
+    </ul>
+    <h3>F. User Responsibility</h3>
+    <p>You are solely responsible for:</p>
+    <ul>
+      <li>Any charges incurred through your account</li>
+      <li>Maintaining the security of your account to prevent unauthorized purchases</li>
+      <li>All purchases made through your account, whether authorized by you or not</li>
+      <li>Reviewing and understanding the pricing and terms before making any purchase</li>
+    </ul>
+  </section>
+
+  <section id="10-chat-and-messaging">
+    <h2>10. Chat and Messaging</h2>
+    <h3>Chat Features:</h3>
+    <ul>
+      <li><strong>Chat Invitations:</strong> Send chat invitations to users who have liked you, from your Favorites (premium = free; free users pay 10 Corns per invitation)</li>
+      <li><strong>Chat Unlock:</strong> Costs 35 Corns per unlock; free if either of you has Premium or the other person already unlocked it. A match without any messages is removed in the monthly reset, so unlock and say hello before the 1st</li>
+      <li><strong>Message Limit:</strong> 200 characters per message</li>
+      <li><strong>Spam Detection:</strong> Automatic blocking of URLs, phone numbers, and repeated messages</li>
+    </ul>
+    <h3>Chat Management:</h3>
+    <p>You can:</p>
+    <ul>
+      <li><strong>End Chat:</strong> Remove match and delete all messages</li>
+      <li><strong>Block User:</strong> Prevents all future contact and deletes messages</li>
+      <li><strong>Block by Phone Number:</strong> Hide people you know by entering their number (after verifying your own). Only enter numbers you are lawfully entitled to use. Blocking works only against users who have verified that number, and they are not notified</li>
+      <li><strong>Report User:</strong> Flag inappropriate behavior (a report made from the chat includes the last 20 messages)</li>
+    </ul>
+    <h3>Message Retention:</h3>
+    <ul>
+      <li>Messages are stored until either user deletes their account, blocks the other user, or ends the chat</li>
+      <li>Upon deletion, messages are permanently removed and cannot be recovered, except copies included in a report, which we keep for safety and legal purposes</li>
+      <li>Messages may be reviewed if reported for safety violations</li>
+    </ul>
+  </section>
+
+  <section id="11-account-deletion">
+    <h2>11. Account Deletion</h2>
+    <p>You can delete your account at any time in the app: open Settings and tap Delete Account at the bottom. If your account is suspended and you can't sign in, email geesly@nelera.net to have it deleted. Deleting your account does not cancel a subscription; cancel it in the App Store or Google Play.</p>
+    <h3>What Gets Deleted Immediately:</h3>
+    <ul>
+      <li>Your user profile and authentication data</li>
+      <li>All profile photos (from Firebase Storage)</li>
+      <li>Your private details: email address, phone number, date of birth and block lists</li>
+      <li>Chat invitations (sent and received)</li>
+      <li>Chat messages and conversations</li>
+      <li>Chat unlock records</li>
+      <li>Skein records, sent and received (including their messages)</li>
+      <li>Match and like data</li>
+      <li>Rating history</li>
+      <li>Your presence in other users' matches, likes and blocked lists, including blocks by phone number</li>
+      <li>Corn balance, Corn history and Skein balance (forfeited, no refund)</li>
+      <li>Your invite code (it stops working) and the record of a code you entered</li>
+      <li>A photo-verification selfie not yet reviewed, and the review record</li>
+      <li>Your answers to the in-app "Enjoying Geesly?" question</li>
+      <li>Saved settings and cached photos on your device</li>
+    </ul>
+    <p>The records listed under "Data Retention" below are kept.</p>
+    <h3>Deletion Process:</h3>
+    <ul>
+      <li>Two confirmation dialogs required (to prevent accidental deletion)</li>
+      <li>Deletion is processed server-side and completes promptly (typically within seconds)</li>
+      <li>You are automatically logged out</li>
+      <li>No recovery possible after deletion</li>
+      <li>No refunds for unused subscriptions or Corns</li>
+    </ul>
+    <h3>Data Retention:</h3>
+    <p>Some records are kept after deletion, for legal, safety and fraud-prevention purposes:</p>
+    <ul>
+      <li>User reports, including any conversation included with them, for as long as needed for safety and legal purposes</li>
+      <li>Push notifications already queued for other people, until the 7-day cleanup</li>
+      <li>Records of purchases and rewarded-ad Corn credits, for accounting and fraud prevention</li>
+      <li>For accounts suspended or removed by our team, the email address, to prevent abuse</li>
+      <li>For a suspended account, or a profile hidden for review: one-way codes (SHA-256 hashes) of the Google or Apple account ID, the internal account ID and the verified phone number, with the reason and the date, so that deleting the account and signing up again doesn't undo the suspension or the review. We delete them when we lift the suspension or release the profile, and the code of a phone number 12 months after it was last recorded</li>
+      <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again</li>
+      <li>Analytics data, which isn't linked to your account</li>
+    </ul>
+    <p>Section 7 of our <a href="privacy.html">Privacy Policy</a> has the details.</p>
+  </section>
+
+  <section id="12-termination">
+    <h2>12. Termination</h2>
+    <p>We may suspend or terminate your account if you:</p>
+    <ul>
+      <li>Violate these Terms of Service or Community Rules</li>
+      <li>Engage in fraudulent, illegal, or harmful behavior</li>
+      <li>Are reported for spam, or as a fake profile, by 50 or more different users (automatic suspension)</li>
+      <li>Create fake profiles or use the service for spam</li>
+      <li>Attempt to circumvent safety features</li>
+      <li>Violate child safety policies</li>
+    </ul>
+    <h3>Termination Consequences:</h3>
+    <ul>
+      <li>Immediate loss of access to the service</li>
+      <li>All data may be deleted</li>
+      <li>No refunds for subscriptions or Corns</li>
+      <li>Permanent ban: you may not create a new account</li>
+      <li>Suspension does not cancel a store subscription; cancel it in your App Store or Google Play settings</li>
+      <li>May be reported to law enforcement if illegal activity is suspected</li>
+    </ul>
+  </section>
+
+  <section id="13-disclaimers">
+    <h2>13. Disclaimers</h2>
+    <p>GEESLY IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND.</p>
+    <p>TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING:</p>
+    <ul>
+      <li>Warranties of merchantability or fitness for a particular purpose</li>
+      <li>Accuracy, completeness, or reliability of user content or profiles</li>
+      <li>Uninterrupted or error-free service</li>
+      <li>Security of your data or communications</li>
+      <li>Outcomes from using the service (matches, relationships, safety, etc.)</li>
+      <li>Identity or background of other users</li>
+      <li>Effectiveness of spam detection or safety features</li>
+    </ul>
+    <h3>Background Checks:</h3>
+    <p>WE DO NOT CONDUCT BACKGROUND CHECKS ON USERS. You are responsible for:</p>
+    <ul>
+      <li>Verifying the identity of people you meet</li>
+      <li>Your own safety when interacting with other users</li>
+      <li>Conducting your own due diligence</li>
+      <li>Following safety best practices</li>
+    </ul>
+    <h3>No Guarantees:</h3>
+    <p>We make no guarantees about:</p>
+    <ul>
+      <li>Match quality or compatibility</li>
+      <li>Success rates or relationship outcomes</li>
+      <li>Number of matches you will receive</li>
+      <li>Accuracy of user profiles or information</li>
+      <li>Safety of interactions with other users</li>
+    </ul>
+  </section>
+
+  <section id="14-limitation-of-liability">
+    <h2>14. Limitation of Liability</h2>
+    <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, GEESLY SHALL NOT BE LIABLE FOR:</p>
+    <ul>
+      <li>Indirect, incidental, consequential, or punitive damages</li>
+      <li>Loss of profits, data, or goodwill</li>
+      <li>Service interruptions, errors, or bugs</li>
+      <li>User content or conduct</li>
+      <li>Third-party actions, content, or services</li>
+      <li>Harm resulting from interactions with other users</li>
+      <li>Unauthorized access to your account</li>
+      <li>Spam that bypasses our filters</li>
+      <li>Any damages arising from your use of the service</li>
+    </ul>
+    <p>OUR TOTAL LIABILITY TO YOU SHALL NOT EXCEED THE AMOUNT YOU PAID TO GEESLY IN THE PAST 12 MONTHS, OR $100 USD, WHICHEVER IS GREATER.</p>
+    <p>Some jurisdictions do not allow limitations on implied warranties or limitation of liability for incidental or consequential damages. In such jurisdictions, our liability will be limited to the maximum extent permitted by law.</p>
+  </section>
+
+  <section id="15-indemnification">
+    <h2>15. Indemnification</h2>
+    <p>You agree to indemnify, defend, and hold harmless Geesly, its officers, directors, employees, contractors, and agents from any and all claims, damages, losses, liabilities, and expenses (including reasonable attorneys' fees) arising from:</p>
+    <ul>
+      <li>Your use of the Service</li>
+      <li>Your violation of these Terms</li>
+      <li>Your violation of any rights of another person</li>
+      <li>Your content posted on the Service</li>
+      <li>Your interactions with other users</li>
+      <li>Any false or misleading information you provide</li>
+    </ul>
+  </section>
+
+  <section id="16-user-responsibility-and-safety">
+    <h2>16. User Responsibility and Safety</h2>
+    <p>YOU ARE SOLELY RESPONSIBLE FOR:</p>
+    <ul>
+      <li>Verifying the identity and background of other users</li>
+      <li>Your interactions with other users, both online and offline</li>
+      <li>Your physical safety when meeting users in person</li>
+      <li>Protecting your personal information</li>
+      <li>Following safety guidelines and best practices</li>
+    </ul>
+    <h3>Safety Recommendations:</h3>
+    <ul>
+      <li>Never send money to other users</li>
+      <li>Meet in public places for first meetings</li>
+      <li>Tell friends/family when meeting someone new</li>
+      <li>Trust your instincts - if something feels wrong, it probably is</li>
+      <li>Report suspicious behavior immediately</li>
+      <li>Do not share financial information</li>
+      <li>Video chat first before meeting in person</li>
+      <li>Drive yourself to and from meetings</li>
+      <li>Avoid alcohol/drugs on first meetings</li>
+    </ul>
+  </section>
+
+  <section id="17-intellectual-property">
+    <h2>17. Intellectual Property</h2>
+    <p>All intellectual property rights in the Service, including but not limited to:</p>
+    <ul>
+      <li>Software, code, and algorithms</li>
+      <li>Design, layout, and user interface</li>
+      <li>Trademarks, logos, and brand elements (Geesly name and logo)</li>
+      <li>Original content created by Geesly</li>
+      <li>Matching algorithms and scoring systems</li>
+    </ul>
+    <p>are owned by Geesly or its licensors. You may not use, copy, modify, distribute, or create derivative works without explicit written permission.</p>
+  </section>
+
+  <section id="18-governing-law-and-jurisdiction">
+    <h2>18. Governing Law and Jurisdiction</h2>
+    <p>These Terms shall be governed by and construed in accordance with the laws of the United States and the jurisdiction where Geesly is operated, without regard to conflict of law principles.</p>
+    <p>Any disputes will be resolved through binding arbitration as described below, or in a court of competent jurisdiction.</p>
+  </section>
+
+  <section id="19-dispute-resolution-and-arbitration">
+    <h2>19. Dispute Resolution and Arbitration</h2>
+    <h3>Binding Arbitration:</h3>
+    <p>Most disputes will be resolved through binding arbitration rather than in court. You and Geesly agree to resolve disputes on an individual basis.</p>
+    <h3>Class Action Waiver:</h3>
+    <p>YOU AND GEESLY AGREE TO WAIVE ANY RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.</p>
+    <h3>Exceptions:</h3>
+    <ul>
+      <li><strong>Small Claims Court:</strong> You may bring claims in small claims court if they qualify</li>
+      <li><strong>30-Day Opt Out:</strong> You have 30 days from account creation to opt out of arbitration by emailing geesly@nelera.net</li>
+    </ul>
+    <h3>Jurisdiction-Specific Exceptions:</h3>
+    <p>If you reside in certain jurisdictions with mandatory consumer protection laws (EU, EEA, UK, Switzerland, South Korea, Brazil, Japan, India, Singapore, Mexico, New Zealand, South Africa, China, Australia, Canada), mandatory laws may limit or prohibit binding arbitration and class action waivers. In such cases, you retain all rights granted by applicable law.</p>
+  </section>
+
+  <section id="20-digital-millennium-copyright-act-dmca">
+    <h2>20. Digital Millennium Copyright Act (DMCA)</h2>
+    <p>If you believe that your work has been copied in a way that constitutes copyright infringement, please provide our Copyright Agent with:</p>
+    <ul>
+      <li>A physical or electronic signature of the copyright owner</li>
+      <li>A description of the copyrighted work</li>
+      <li>A description of where the material is located on the Service</li>
+      <li>Your contact information (address, phone, email)</li>
+      <li>A statement of good faith belief that use is not authorized</li>
+      <li>A statement under penalty of perjury that the information is accurate</li>
+    </ul>
+    <p>Send DMCA notices to: <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
+  </section>
+
+  <section id="21-apple-app-store-additional-terms">
+    <h2>21. Apple App Store Additional Terms</h2>
+    <p>If you use Geesly on an iOS device via the Apple App Store, you acknowledge that:</p>
+    <ul>
+      <li>These Terms are between you and Geesly only, not with Apple</li>
+      <li>Apple is not responsible for the Service or its content</li>
+      <li>Apple has no obligation to furnish maintenance and support services</li>
+      <li>Apple is not responsible for addressing claims relating to the Service</li>
+      <li>In the event of any third-party claim that the Service infringes intellectual property rights, Geesly, not Apple, will be responsible</li>
+      <li>Apple and its subsidiaries are third-party beneficiaries of these Terms</li>
+      <li>You must comply with applicable third-party terms when using the Service</li>
+      <li>Your license to use the app is limited to Apple-branded products that you own or control, as permitted by the Usage Rules in the Apple Media Services Terms and Conditions</li>
+      <li>Geesly, not Apple, is responsible for any product warranties not effectively disclaimed. If the app fails to conform to an applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any) for the app; Apple has no other warranty obligation</li>
+      <li>Geesly, not Apple, is responsible for addressing any claims by you or a third party relating to the app, including product liability claims, claims that the app fails to conform to legal or regulatory requirements, and claims under consumer protection, privacy or similar laws</li>
+      <li>You represent that you are not located in a country subject to a U.S. Government embargo or designated as a "terrorist supporting" country, and that you are not on any U.S. Government list of prohibited or restricted parties</li>
+      <li>Questions, complaints or claims about the app should be sent to geesly@nelera.net</li>
+    </ul>
+  </section>
+
+  <section id="22-google-play-store-additional-terms">
+    <h2>22. Google Play Store Additional Terms</h2>
+    <p>If you download the app from Google Play, you acknowledge that:</p>
+    <ul>
+      <li>You agree to the Google Play Terms of Service</li>
+      <li>Google is not liable for any claims related to the app</li>
+      <li>These Terms are between you and Geesly only, not with Google</li>
+      <li>Google has no obligation or liability with respect to the Service</li>
+      <li>You must comply with the Google Play Terms of Service when using the Service</li>
+    </ul>
+  </section>
+
+  <section id="23-force-majeure">
+    <h2>23. Force Majeure</h2>
+    <p>Geesly shall not be liable for any failure or delay in performance due to circumstances beyond our reasonable control, including but not limited to:</p>
+    <ul>
+      <li>Acts of God (earthquakes, floods, storms, etc.)</li>
+      <li>War, terrorism, riots, civil unrest, or acts of government</li>
+      <li>Embargoes or acts of civil or military authorities</li>
+      <li>Fire, floods, accidents, or explosions</li>
+      <li>Pandemics, epidemics, or quarantine restrictions</li>
+      <li>Strikes, lockouts, or labor disputes</li>
+      <li>Shortages of transportation, facilities, fuel, energy, labor, or materials</li>
+      <li>Failure of telecommunications or internet infrastructure</li>
+      <li>Cyberattacks or network security breaches</li>
+    </ul>
+    <p>During any such event, our obligations under these Terms will be suspended for the duration of the force majeure event.</p>
+  </section>
+
+  <section id="24-severability">
+    <h2>24. Severability</h2>
+    <p>If any provision of these Terms is found to be unenforceable, invalid, or illegal by a court of competent jurisdiction, that provision will be limited or eliminated to the minimum extent necessary so that these Terms will otherwise remain in full force and effect and enforceable.</p>
+    <p>The invalidity or unenforceability of any provision shall not affect the validity or enforceability of any other provision, and any such invalid or unenforceable provision shall be deemed severed from these Terms.</p>
+  </section>
+
+  <section id="25-assignment">
+    <h2>25. Assignment</h2>
+    <p>You may not assign, transfer, delegate, or sublicense these Terms or your rights and obligations hereunder without our prior written consent. Any purported assignment in violation of this section shall be void.</p>
+    <p>We may freely assign, transfer, or delegate these Terms and our rights and obligations hereunder without restriction and without notice to you, including in connection with a merger, acquisition, reorganization, sale of assets, or by operation of law.</p>
+    <p>These Terms will be binding upon and inure to the benefit of the parties and their respective successors and permitted assigns.</p>
+  </section>
+
+  <section id="26-no-waiver">
+    <h2>26. No Waiver</h2>
+    <p>Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights or provisions. Any waiver of any provision of these Terms will be effective only if in writing and signed by an authorized representative of Geesly.</p>
+    <p>No waiver by Geesly of any term or condition set forth in these Terms shall be deemed a further or continuing waiver of such term or condition or a waiver of any other term or condition.</p>
+  </section>
+
+  <section id="27-entire-agreement">
+    <h2>27. Entire Agreement</h2>
+    <p>These Terms, together with:</p>
+    <ul>
+      <li>Our Privacy Policy (<a href="https://geesly.net/privacy.html">https://geesly.net/<wbr>privacy.html</a>)</li>
+      <li>Any additional terms you agree to when using specific features</li>
+      <li>Any supplemental terms and conditions or documents that may be posted on the Service from time to time</li>
+    </ul>
+    <p>constitute the entire agreement between you and Geesly concerning the Service and supersede all prior or contemporaneous agreements, understandings, and communications, whether written or oral, between you and Geesly regarding the subject matter herein.</p>
+  </section>
+
+  <section id="28-survival">
+    <h2>28. Survival</h2>
+    <p>Upon termination of these Terms, any provision that by its nature or express terms should survive such termination or expiration shall survive, including but not limited to:</p>
+    <ul>
+      <li>Sections related to Content Rights (ownership and licenses)</li>
+      <li>Disclaimers (Section 13)</li>
+      <li>Limitation of Liability (Section 14)</li>
+      <li>Indemnification (Section 15)</li>
+      <li>Intellectual Property (Section 17)</li>
+      <li>Governing Law and Jurisdiction (Section 18)</li>
+      <li>Dispute Resolution and Arbitration (Section 19)</li>
+      <li>Severability, Assignment, No Waiver, and Entire Agreement provisions</li>
+    </ul>
+    <p>The termination of these Terms shall not relieve either party of any obligation or liability accrued prior to termination.</p>
+  </section>
+
+  <section id="29-feedback-and-suggestions">
+    <h2>29. Feedback and Suggestions</h2>
+    <p>If you provide feedback, suggestions, or ideas about the Service ("Feedback"), you grant us the right to use them without compensation or obligation to you. We may use Feedback for any purpose, including product improvements, marketing, or other business purposes.</p>
+    <p>You agree that:</p>
+    <ul>
+      <li>Geesly shall own all rights to any Feedback and may use it without restriction</li>
+      <li>You waive any moral rights or attribution rights you may have in the Feedback</li>
+      <li>You will not assert any ownership or compensation claims regarding the Feedback</li>
+      <li>Your Feedback does not contain confidential or proprietary information of third parties</li>
+    </ul>
+  </section>
+
+  <section id="30-changes-to-terms">
+    <h2>30. Changes to Terms</h2>
+    <p>We may modify, update, or change these Terms at any time at our sole discretion. We may notify you of changes through:</p>
+    <ul>
+      <li>In-app notification or alert</li>
+      <li>Email to your registered email address</li>
+      <li>Notice on our website or within the Service</li>
+      <li>Push notification to your device</li>
+    </ul>
+    <p>Changes take effect when they are posted. For significant changes, we will try to give you at least 30 days' notice in the app or by email.</p>
+    <p>Your continued use of Geesly after changes are posted or notified constitutes your acceptance of the updated Terms. If you do not agree to the changes, you must stop using the Service and may delete your account.</p>
+    <p>The "Last Updated" date at the top of these Terms indicates the most recent version. We encourage you to review these Terms periodically.</p>
+  </section>
+
+  <section id="31-contact-us">
+    <h2>31. Contact Us</h2>
+    <p>If you have any questions, concerns, or requests regarding these Terms of Service, please contact us at:</p>
+    <p><strong>Email:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
+    <p><strong>Operator:</strong> Individual Developer</p>
+    <p><strong>Support:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
+    <p><strong>Website:</strong> <a href="https://geesly.net">https://geesly.net</a></p>
+    <p><strong>Mailing Address:</strong> Available upon request via email</p>
+    <p>We aim to respond to all inquiries within 7-10 business days. For urgent matters related to safety, security, or legal compliance, please clearly mark your email as "URGENT" in the subject line.</p>
+    <p><strong>By using Geesly, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service and our Privacy Policy.</strong></p>
+    <p><strong>If you do not agree to these Terms, you must not access or use the Service.</strong></p>
+  </section>
+</div>
+</main>
+<svg class="wave" style="background: #fff; fill: #2b0968" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36Q180 4 360 32T720 32 1080 32 1440 28V64H0Z"/></svg>
+
+<footer class="wrap short">
+  <nav aria-label="Footer">
+    <a href="/about.html">About</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/guides.html">Guides</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html" aria-current="page">Terms</a>
+    <a href="/deletion.html">Account deletion</a>
+    <a href="mailto:geesly@nelera.net">Contact</a>
+    <span>For adults 18 and over. &copy; 2026 Geesly</span>
+  </nav>
+</footer>
 </body>
 </html>

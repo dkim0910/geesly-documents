@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The site's drawings, used as <use href="/lib/images/art.svg#beak"/>. A shape without its own fill takes the fill of the place it is used in. -->
+  <symbol id="beak" viewBox="545 370 322 228" overflow="visible">
+    <path d="M645 376C700 412 765 428 832 442c34 8 38 36 26 54-30 44-125 76-218 94-30 5-55 5-67 3-24-6-30-33-20-53 32-52 44-98 60-140 6-16 18-33 32-24Z"/>
+  </symbol>
+  <symbol id="heart" viewBox="667 178 222 194" overflow="visible">
+    <path d="M752 369c-10-1-22-15-36-32-28-34-49-70-49-99 0-34 27-60 58-60 29 0 52 20 59 50 12-17 30-27 50-27 29 0 52 19 52 48 0 28-18 53-52 77-30 20-61 37-82 43Z"/>
+  </symbol>
+  <symbol id="goose" viewBox="0 0 258 176" overflow="visible">
+    <path d="M4 104C26 116 44 112 66 104c30-10 62 0 80-8 14-8 10-34 6-52C148 18 170 2 192 6c24 4 32 28 22 46-10 18-14 32-10 52 6 34-14 64-54 68H64C30 170 10 142 4 104Z" fill="#fff"/>
+    <path d="M40 122c28-16 74-14 100 6-22 26-74 28-100-6Z" fill="#dccdff"/>
+    <path d="M211 20c13 9 27 11 39 15 7 4 3 13-5 16-14 6-28 6-37 3-6-6 2-20 3-34Z" fill="#ffc511"/>
+    <path d="M174 33q9-12 19-1" fill="none" stroke="#2b0968" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bow" viewBox="0 0 50 30" overflow="visible">
+    <path d="M2 3C10 0 18 5 23 10h5C33 4 42 0 48 3c3 8 3 16 0 24-7 2-15-2-20-7h-5c-5 5-14 9-21 7-3-8-3-16 0-24Z"/>
+  </symbol>
+  <symbol id="fly" viewBox="0 0 84 56" overflow="visible">
+    <path d="M0 34c14-9 30-11 46-7l27-7c6-1 9 5 4 8L52 38c-16 8-38 7-52-4Z"/>
+    <path d="M20 31C18 17 9 6-2 0c20-1 42 9 48 28Z"/>
+    <path d="M26 34c0 9-3 17-9 23 14-3 26-11 29-23Z"/>
+  </symbol>
+  <symbol id="corn" viewBox="78 34 144 242" overflow="visible">
+    <path d="M150 40c42 28 56 92 44 160-6 30-24 58-44 72-20-14-38-42-44-72-12-68 2-132 44-160Z" fill="#ffc511"/>
+    <g fill="#e3a600"><circle cx="150" cy="78" r="10"/><circle cx="128" cy="104" r="10"/><circle cx="172" cy="104" r="10"/><circle cx="150" cy="122" r="10"/><circle cx="124" cy="146" r="10"/><circle cx="176" cy="146" r="10"/><circle cx="150" cy="164" r="10"/></g>
+    <path d="M150 272C96 262 76 214 82 150c34 14 60 60 68 122Z" fill="#8f5bff"/>
+    <path d="M150 272c54-10 74-58 68-122-34 14-60 60-68 122Z" fill="#6b3aee"/>
+  </symbol>
+</svg>
