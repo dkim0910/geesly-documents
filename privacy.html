@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
@@ -19,8 +19,7 @@
     <title>Privacy Policy — Geesly Dating App</title>
     <meta name="description" content="Read Geesly's Privacy Policy. Learn how we collect, use, and protect your personal data when you use our free dating app, available on Android and iOS.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#0E0B14" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#F4F2F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#4B22C4">
     <meta name="apple-itunes-app" content="app-id=6756942405">
     <link rel="canonical" href="https://geesly.net/privacy.html">
 
@@ -33,7 +32,7 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Geesly: Find Your Perfect Match. Free dating app for iOS and Android.">
+    <meta property="og:image:alt" content="The Geesly goose at sunset. Dating, rated in beaks. Free dating app for iOS and Android.">
     <meta property="og:site_name" content="Geesly">
     <meta property="og:locale" content="en_US">
 
@@ -42,7 +41,7 @@
     <meta name="twitter:title" content="Privacy Policy — Geesly Dating App">
     <meta name="twitter:description" content="Read Geesly's Privacy Policy. Learn how we collect, use, and protect your personal data.">
     <meta name="twitter:image" content="https://geesly.net/lib/images/og-card.png">
-    <meta name="twitter:image:alt" content="Geesly: Find Your Perfect Match. Free dating app for iOS and Android.">
+    <meta name="twitter:image:alt" content="The Geesly goose at sunset. Dating, rated in beaks. Free dating app for iOS and Android.">
 
     <!-- JSON-LD: BreadcrumbList -->
     <script type="application/ld+json">
@@ -70,519 +69,459 @@
       "dateModified": "2026-12-18"
     }
     </script>
-    <link rel="stylesheet" href="/lib/tailwind.css">
+    <link rel="stylesheet" href="/lib/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/lib/images/icon-192.png">
     <link rel="apple-touch-icon" href="/lib/images/icon-192.png">
     <link rel="manifest" href="/manifest.json">
-
-    <style>
-        * { box-sizing: border-box; }
-
-        /* ---- Layered document styling (readability) ----
-           Colours are the palette tokens from tailwind.input.css, so these
-           follow the dark/light theme like the rest of the page. */
-        .prose h2 {
-            color: rgb(var(--c-primary-text));
-            font-weight: 800;
-            border-bottom: 1px solid var(--c-line-soft);
-            padding-bottom: 0.5rem;
-        }
-        .prose h3 {
-            color: rgb(var(--c-fg));
-            font-weight: 800;
-            padding-left: 0.9rem;
-            border-left: 3px solid rgb(var(--c-primary) / 0.6);
-        }
-        .prose strong { color: rgb(var(--c-fg)); }
-        .prose li::marker { color: rgb(var(--c-primary-text)); }
-        /* Nested lists get an indented rail so sub-points read as layers */
-        .prose ul ul {
-            border-left: 2px solid rgb(var(--c-primary) / 0.25);
-            padding-left: 1.25rem;
-            margin-left: 0.25rem;
-            list-style-type: circle;
-        }
-        .prose .lead { color: rgb(var(--c-fg)); font-size: 1.15em; }
-    </style>
 </head>
-<body class="font-sans antialiased bg-page text-fg">
+<body>
+<div class="hero plain">
+  <header class="top wrap">
+    <a class="logo" href="/" aria-label="Geesly, home">geesly</a>
+    <a href="/about.html">About</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/guides.html">Guides</a>
+  </header>
+  <div class="copy wrap">
+    <h1>Privacy Policy</h1>
+    <p>Last Updated: December 2026</p>
+  </div>
+  <svg class="front" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q180 -4 360 18T720 18 1080 18 1440 14V60H0Z"/></svg>
+</div>
+<main class="white wrap pad">
+<details class="contents">
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#1-information-we-collect">1. Information We Collect</a></li>
+    <li><a href="#2-how-we-use-your-information">2. How We Use Your Information</a></li>
+    <li><a href="#3-information-sharing-and-disclosure">3. Information Sharing and Disclosure</a></li>
+    <li><a href="#4-spam-detection-and-message-filtering">4. Spam Detection and Message Filtering</a></li>
+    <li><a href="#5-image-scanning-and-content-moderation">5. Image Scanning and Content Moderation</a></li>
+    <li><a href="#6-your-rights-and-choices">6. Your Rights and Choices</a></li>
+    <li><a href="#7-data-retention">7. Data Retention</a></li>
+    <li><a href="#8-security">8. Security</a></li>
+    <li><a href="#9-children-s-privacy">9. Children's Privacy</a></li>
+    <li><a href="#10-international-data-transfers">10. International Data Transfers</a></li>
+    <li><a href="#11-third-party-services">11. Third-Party Services</a></li>
+    <li><a href="#12-analytics-and-tracking">12. Analytics and Tracking</a></li>
+    <li><a href="#13-email-and-push-notifications">13. Email and Push Notifications</a></li>
+    <li><a href="#14-california-privacy-rights-ccpa">14. California Privacy Rights (CCPA)</a></li>
+    <li><a href="#15-european-privacy-rights-gdpr">15. European Privacy Rights (GDPR)</a></li>
+    <li><a href="#16-data-processing-legal-basis">16. Data Processing Legal Basis</a></li>
+    <li><a href="#17-messaging-and-chat-data">17. Messaging and Chat Data</a></li>
+    <li><a href="#18-virtual-currency-and-items-corns-skeins">18. Virtual Currency and Items (Corns &amp; Skeins)</a></li>
+    <li><a href="#19-profile-verification-optional">19. Profile Verification (Optional)</a></li>
+    <li><a href="#20-data-breach-notification">20. Data Breach Notification</a></li>
+    <li><a href="#21-changes-to-this-policy">21. Changes to This Policy</a></li>
+    <li><a href="#22-contact-us">22. Contact Us</a></li>
+  </ol>
+</details>
+<div class="text">
+  <p class="lead">Your privacy is important to us. This Privacy Policy explains how Geesly collects, uses, and protects your personal information when you use our dating application.</p>
 
-    <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-page/90 backdrop-blur-md border-b border-line-soft">
-        <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2.5">
-                <img src="/lib/images/icon-192.png" alt="Geesly" class="h-9 w-9 rounded-xl bg-logo object-contain" width="36" height="36" onerror="this.style.display='none'">
-                <span class="text-xl font-extrabold tracking-tight text-fg">Geesly</span>
-            </a>
-            <div class="flex items-center gap-4 sm:gap-6">
-                <a href="privacy.html" class="hidden sm:block text-sm font-semibold text-fg transition-colors">Privacy</a>
-                <a href="terms.html" class="hidden sm:block text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Terms</a>
-                <div class="flex items-center gap-2">
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dprivacy" target="_blank" rel="noopener noreferrer"
-                       aria-label="Get it on Google Play"
-                       class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-3 sm:px-4 py-2 rounded-chip transition-colors">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
-                            <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Google Play</span>
-                    </a>
-                    <a href="https://apps.apple.com/app/apple-store/id6756942405?pt=128393034&amp;ct=web-privacy&amp;mt=8" target="_blank" rel="noopener noreferrer"
-                       aria-label="Download on the App Store"
-                       class="inline-flex items-center gap-1.5 bg-surface hover:bg-surface-variant text-fg text-sm font-semibold px-3 sm:px-4 py-2 rounded-chip transition-colors">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 shrink-0">
-                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-                        </svg>
-                        <span class="hidden sm:inline">App Store</span>
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <section id="1-information-we-collect">
+    <h2>1. Information We Collect</h2>
+    <p>We collect information you provide, information generated when you use the app, and information from third parties.</p>
+    <h3>A. Information You Provide</h3>
+    <ul>
+      <li><strong>Account Credentials:</strong> Your email address and sign-in details from Google or Apple Sign-In. Your email address is never shown to other users. So that one person can't open a second account with the same address, we keep a one-way code of it (a SHA-256 hash) with your account; it is deleted with your account (except the invite-code record described in Section 7)</li>
+      <li><strong>Profile Information:</strong> Name, public ID (username), age, date of birth, gender, photos (2-6 images), bio, answers to profile prompts, interests, personality traits, MBTI type (not currently shown to other users), and languages spoken</li>
+      <li><strong>Demographics & Lifestyle:</strong> Job title, company, school, height, body type, education level, relationship intent, workout frequency, smoking and drinking habits, dietary preferences, religious beliefs, political views, and race/ethnicity. Your zodiac sign is worked out from your date of birth and shown on your profile. Religious beliefs, political views and race/ethnicity are sensitive details: they are optional, shown on your profile only if you add them, and you can remove them at any time. The gender you're interested in is sensitive too: you have to choose it (or "Everyone") because matching depends on it. It isn't shown on your profile, but see Section 3 for what other users' apps receive</li>
+      <li><strong>Preferences:</strong> Gender preference, age range, height range, preferred body styles, and other matching criteria</li>
+      <li><strong>User Content:</strong> Messages in chats (subject to spam detection filters) and Skein messages (short introduction messages, up to 140 characters, sent together with a "Skein" super-like)</li>
+      <li><strong>Phone Verification (optional):</strong> If you verify your phone number, we store the number, its country code and when it was verified. The verification code is sent by text message through Firebase Authentication (Google). Your number is never shown to other users &mdash; your profile only shows a verified badge. To apply blocks by phone number, we keep the verified number from Firebase Authentication in an internal index that the app can't read</li>
+      <li><strong>Photo Verification (optional):</strong> If you verify your photos, you take a selfie copying a pose the app shows you (for example, a thumbs-up). The selfie, the pose and the time are stored only for the review: a member of our team compares the selfie with your profile photos (we don't use automated face recognition for this). The selfie is deleted as soon as it has been reviewed. We keep the result (approved or not, the reason and the date), and an approval adds a "photo verified" badge to your profile until none of the photos it was checked against is left on it</li>
+      <li><strong>Feedback (optional):</strong> If you answer &ldquo;Enjoying Geesly?&rdquo; in the app, we store your answer, what you write about what could be better (if anything), where in the app you were asked, your device platform, app version and language, with your account and public ID. Only our team reads it. A &ldquo;Yes&rdquo; then opens Geesly&rsquo;s page in the App Store or Google Play, where you can leave a review if you want; a review you leave there is handled by that store. Your answers are deleted with your account</li>
+      <li><strong>Blocked Numbers:</strong> Phone numbers you choose to enter in the optional "Block by phone number" feature. These are stored in standardized (E.164) format with your account and used solely to hide you and the blocked person from each other in the app. Blocking by number only takes effect against users who have verified that phone number in the app. The people you block are not notified. Because a block works both ways, each person's app receives a list of the accounts it has to hide (without the reason or the number), so someone who examined their app's data could tell that a block exists between them and another account, and someone who blocks a number could tell which account that number belongs to. The numbers stay on your account until you remove them or delete your account</li>
+    </ul>
+    <h3>B. Information We Collect Automatically</h3>
+    <ul>
+      <li><strong>Usage Data:</strong> Activity within the app including likes (4–5 stars), passes (1–2 stars), 3-star ratings (neither a like nor a pass), matches, chat invitations sent/received, profiles viewed, rating progress (earn 1 Corn per 12 ratings), hourly rating limits (6 per hour on free accounts), features used, and login times</li>
+      <li><strong>Device Information:</strong> Device model, operating system, IP address, device identifiers, mobile network information, and app version</li>
+      <li><strong>Location Data:</strong> Your device's location, used to suggest nearby matches and, if you turned on reminder notifications, to send them at a suitable local time. We store it rounded to about 1 km (a 0.01&deg; grid), with its geohash (encoded location) &mdash; never your exact position. Matches are suggested within the maximum distance you set in Settings → Discovery (up to 320km, or 200 miles if you use miles; the most until you change it) plus a margin of 50km (about 31 miles), nearest first. People farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used, so people anywhere may be shown to you. Users without location data may still be shown, after everyone nearby. Other users are shown your city and approximate distance, not your coordinates; turning off "Share location" in Settings → Privacy hides your city and distance from them and stops updating your location (the last approximate location stays on your profile record and is still used to suggest you to people nearby). To show a city name, coordinates are looked up with your device's built-in location service (Apple or Google). You can revoke the location permission in device settings, though it will severely limit your visibility to other users</li>
+      <li><strong>Analytics:</strong> App performance data, crash reports, and usage patterns via Firebase Analytics (which includes Google Analytics) and Crashlytics (see Section 12)</li>
+      <li><strong>Notification Token:</strong> A push-notification token for your device, so we can send you notifications</li>
+      <li><strong>Invite Codes:</strong> Your personal invite code; how many friends used it this month and in total; and, if you entered a friend's code, which code and when. The friend is told that someone joined with their code, but not who</li>
+    </ul>
+    <h3>C. Information from Third Parties</h3>
+    <ul>
+      <li><strong>Purchase Details:</strong> Transaction confirmations from RevenueCat and app stores (Google Play or Apple App Store) for premium subscriptions and Corn purchases. We do not store your payment information directly</li>
+      <li><strong>Authentication:</strong> Basic profile information from Google or Apple when you sign in through their services</li>
+    </ul>
+  </section>
 
-    <!-- Main Content -->
-    <main class="pt-16">
-      <div class="max-w-4xl mx-auto px-6 py-12">
-        <!-- Page Header -->
-        <div class="mb-10 text-center">
-            <h1 class="text-display-sm sm:text-display text-fg mb-4">
-                <span>Privacy Policy</span>
-            </h1>
-            <p class="text-lg text-fg-muted">Last Updated: December 2026</p>
-        </div>
+  <section id="2-how-we-use-your-information">
+    <h2>2. How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li><strong>Provide the Service:</strong> Create your account, display your profile to other users, and facilitate messaging</li>
+      <li><strong>Matchmaking:</strong> Show you people of the gender you're looking for within your maximum distance (up to 320km, or 200 miles) plus 50km (about 31 miles), aged within your age range or up to 5 years either side. Until you set a range in Settings → Discovery, it runs from 5 years younger to 10 years older than you (worked out from your birth date). Anyone who sent you a Skein comes first, whatever their distance or age, then people who already liked you; after them, profiles come nearest first, in distance ranges (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km, then beyond 300 km). Within the same distance range, Premium members come next, then the profiles with the best combined score for how well they fit your preferences (age range, closest to it first, body type and height), how much you have in common (interests, personality traits, smoking and drinking, religion, political views and education level), how recently they were active, and how close their rating score is to yours. Apart from the distance and the age range, these change the order; they don't hide anyone</li>
+      <li><strong>Safety & Moderation:</strong>
+        <ul>
+          <li>Check each message as it is sent for links, phone numbers and repeated spam</li>
+          <li>Block messages containing URLs, phone numbers, or repeated spam (5+ identical messages in your last 10)</li>
+          <li>Review user reports for harassment, inappropriate content, spam, and fake profiles, including the reported conversation</li>
+          <li>Hide a profile from discovery until our team reviews it when 5 or more different users report it for spam or as a fake profile</li>
+          <li>Automatically suspend accounts reported for spam, or as a fake profile, by 50 or more different users</li>
+          <li>Send report details to our team at geesly@nelera.net (a report made from a chat includes the last 20 messages)</li>
+          <li>Enforce community standards and Terms of Service</li>
+        </ul>
+      </li>
+      <li><strong>Transactions:</strong> Process premium subscriptions and Corn purchases via app stores, manage virtual currency balances, and handle restore purchases</li>
+      <li><strong>Gamification:</strong> Track rating progress, award Corns for user engagement (1 Corn per 12 ratings), manage hourly rating limits (6 profiles per hour on free accounts), and unlock rate limit with 20 Corns</li>
+      <li><strong>Invite Codes:</strong> Credit 50 Corns to a new member who enters a friend's code and 10 Corns to that friend (up to 10 friends per month), and check that each account and each email address uses a code only once</li>
+      <li><strong>Communications:</strong> Send push notifications and in-app alerts about matches, likes, Skeins, chat invitations (and whether yours were accepted or declined), new messages, invite-code rewards and when you can rate again, an in-app alert while a sale or event is on the purchase page, and &mdash; only if you opted in &mdash; reminder notifications (Section 13). We use email (Gmail) only to send user reports and service statistics to our own team</li>
+      <li><strong>Analytics:</strong> Track usage trends via Firebase Analytics to improve features, fix bugs, and optimize performance</li>
+      <li><strong>Advertising:</strong> Offer optional rewarded video ads through Google AdMob; watching one earns 1 Corn (see Section 12)</li>
+    </ul>
+  </section>
 
-        <!-- Privacy Policy Content -->
-        <div class="prose prose-geesly prose-lg max-w-none bg-surface rounded-card p-8 sm:p-12">
+  <section id="3-information-sharing-and-disclosure">
+    <h2>3. Information Sharing and Disclosure</h2>
+    <p>We do not sell your personal data. We share information only as follows:</p>
+    <ul>
+      <li><strong>With Other Users:</strong> Your profile (photos, bio, interests, the details you add and your verification badges) is shown to other users for dating purposes, along with your age (not your date of birth), your zodiac sign, and your city and approximate distance unless you turn off location sharing. To show you to someone, their app downloads your public profile record. Besides what's on screen, that record contains your approximate location (about 1 km), the month and year you were born, the gender you're interested in, when you were last active, the profiles you've liked, passed on or matched with and who has liked you, your rating score, and whether you have Premium and until when. The app doesn't display these, but someone using modified software could read them. Your email address, phone number, exact date of birth, the people and numbers you've blocked, and your device's notification token are kept in a private part of your account that only you and our team can access. Messages are visible to you and your chat partner. Push notifications about another person show their public ID (a like notification names the person only if you have Premium, like the rest of the app); a chat notification doesn't include the message, while a Skein notification shows the Skein's message</li>
+      <li><strong>Service Providers:</strong> We share data with trusted third parties including:
+        <ul>
+          <li>Google Firebase: Cloud hosting, Firestore database, Storage, Authentication (including phone verification by text message), Cloud Functions, Analytics, Crashlytics, Cloud Messaging (push notifications), Remote Config, and App Check for security</li>
+          <li>Google Cloud Vision API: Automated image analysis for content moderation (see Section 5)</li>
+          <li>RevenueCat: Subscription and in-app purchase management</li>
+          <li>Apple/Google: Payment processing through their respective app stores (Apple App Store and Google Play Store)</li>
+          <li>Gmail: Email service for sending user reports and service statistics to our own team</li>
+          <li>Google AdMob: Serving and measuring the optional rewarded video ads</li>
+        </ul>
+        All providers are contractually obligated to protect your data and use it only for specified purposes. These third parties have their own privacy policies governing their data handling practices.
+      </li>
+      <li><strong>Legal Compliance:</strong> We may disclose information if required by law, court order, or subpoena</li>
+      <li><strong>Safety:</strong> We may disclose information if necessary to protect the safety of any person, including sharing reported chat messages with our team</li>
+      <li><strong>Business Transfers:</strong> If Geesly is involved in a merger, acquisition, or sale of assets, your information may be transferred</li>
+    </ul>
+  </section>
 
-            <!-- Back Button -->
-            <a href="/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text hover:underline underline-offset-2 mb-6 group no-underline">
-                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m15 18-6-6 6-6"/>
-                </svg>
-                Back to Home
-            </a>
+  <section id="4-spam-detection-and-message-filtering">
+    <h2>4. Spam Detection and Message Filtering</h2>
+    <p><strong>Automatic Message Blocking:</strong> To protect users from spam and unwanted contact sharing, we automatically block messages that contain:</p>
+    <ul>
+      <li><strong>URLs and Links:</strong> Web addresses and links (http://, https://, www., and addresses ending in .com, .net, .kr and other common endings)</li>
+      <li><strong>Phone Numbers:</strong> Common phone number formats, both international (+…) and national (for example 010-1234-5678)</li>
+      <li><strong>Repeated Spam:</strong> Sending the same message 5+ times in your last 10 messages</li>
+    </ul>
+    <p>These filters run in the app before a chat message or a Skein message is sent. You'll see a notice if your message is blocked.</p>
+  </section>
 
-            <p class="lead">Your privacy is important to us. This Privacy Policy explains how Geesly collects, uses, and protects your personal information when you use our dating application.</p>
+  <section id="5-image-scanning-and-content-moderation">
+    <h2>5. Image Scanning and Content Moderation</h2>
+    <p>To maintain a safe and appropriate environment, all profile images uploaded to Geesly are automatically scanned using Google Cloud Vision API before being accepted.</p>
+    <h3>A. What We Scan For</h3>
+    <p>Our automated image analysis checks for:</p>
+    <ul>
+      <li><strong>Explicit Adult Content:</strong> Full nudity or sexually explicit material (bikini and swimwear are permitted)</li>
+      <li><strong>Violent Content:</strong> Images containing violence or weapons</li>
+      <li><strong>Children:</strong> Images that appear to show children, based on the labels the analysis returns (such as child, baby or teenager)</li>
+      <li><strong>Spam/Promotional Content:</strong> QR codes, barcodes, screenshots, posters, advertisements and other promotional material</li>
+      <li><strong>Stock Photos:</strong> Images recognised as stock photography</li>
+    </ul>
+    <h3>B. How It Works</h3>
+    <p>When you upload a profile image:</p>
+    <ul>
+      <li>The image is sent to Google Cloud Vision API for analysis</li>
+      <li>The API returns safety scores and content labels</li>
+      <li>Images that violate our policies are automatically rejected</li>
+      <li>You receive immediate feedback if an image is rejected, with the reason</li>
+      <li>Approved images are then uploaded to your profile</li>
+      <li>New and changed profile photos also enter a moderation queue and may additionally be reviewed by our moderation team</li>
+      <li>If the analysis can't run because of a technical problem, a photo may be accepted without it; it still enters the moderation queue</li>
+    </ul>
+    <h3>C. Data Handling</h3>
+    <ul>
+      <li>Images are analyzed in real-time during upload</li>
+      <li>Google Cloud Vision API processes images temporarily for analysis only</li>
+      <li>Under Google's Cloud Vision data-use terms, images sent for analysis are not stored by Google after the analysis</li>
+      <li>Only approved images are stored on our servers. Profile photos are served from web links that are not password-protected, so anyone who has a photo's link can open it</li>
+      <li>We do not use image data for training AI models</li>
+    </ul>
+    <h3>D. Why We Do This</h3>
+    <p>Image scanning helps us:</p>
+    <ul>
+      <li>Protect minors by preventing images of children from being uploaded</li>
+      <li>Maintain community standards by blocking explicit or violent content</li>
+      <li>Prevent spam and commercial exploitation of the platform</li>
+      <li>Create a safer dating environment for all users</li>
+    </ul>
+  </section>
 
-            <section>
-                <h2>1. Information We Collect</h2>
-                <p>We collect information you provide, information generated when you use the app, and information from third parties.</p>
+  <section id="6-your-rights-and-choices">
+    <h2>6. Your Rights and Choices</h2>
+    <p>Depending on your location, you may have specific rights:</p>
+    <ul>
+      <li><strong>Access & Portability:</strong> Request a copy of the data we hold about you</li>
+      <li><strong>Correction:</strong> Update your profile information via app settings at any time</li>
+      <li><strong>Deletion:</strong> Delete your account in the app: open Settings and tap Delete Account at the bottom. Your profile, photos, messages, matches and other account data are permanently deleted by our server-side deletion process, typically within seconds; the records listed under "Kept after deletion" in Section 7 are kept. If you signed in with Apple, the app also tells Apple to end Geesly's access to your Apple ID. Deleting your account does not cancel a subscription — cancel it in the App Store or Google Play</li>
+      <li><strong>Device Permissions:</strong> Revoke permissions for Location, Photos, or Notifications through your device settings at any time</li>
+      <li><strong>Notification Preferences:</strong> Manage push notifications, alerts, vibration, marketing emails, and reminders &amp; tips in Settings → Notifications</li>
+      <li><strong>Privacy Settings:</strong> In Settings → Privacy you can hide your online status from other users' screens (your last-active time stays on your profile record, see Section 3), turn on Incognito mode (you are hidden from discovery, your likes don't notify anyone or create matches, and you can't send Skeins), and stop sharing your location (this hides your city and distance)</li>
+      <li><strong>Blocking:</strong> Block users to prevent them from seeing your profile or contacting you, or block people you know by their phone number</li>
+      <li><strong>Suspended Accounts:</strong> If your account is suspended you can't sign in, so email us to appeal or to have your data deleted</li>
+    </ul>
+  </section>
 
-                <h3>A. Information You Provide</h3>
-                <ul>
-                    <li><strong>Account Credentials:</strong> Your email address and sign-in details from Google or Apple Sign-In. Your email address is never shown to other users. So that one person can't open a second account with the same address, we keep a one-way code of it (a SHA-256 hash) with your account; it is deleted with your account (except the invite-code record described in Section 7)</li>
-                    <li><strong>Profile Information:</strong> Name, public ID (username), age, date of birth, gender, photos (2-6 images), bio, answers to profile prompts, interests, personality traits, MBTI type (not currently shown to other users), and languages spoken</li>
-                    <li><strong>Demographics & Lifestyle:</strong> Job title, company, school, height, body type, education level, relationship intent, workout frequency, smoking and drinking habits, dietary preferences, religious beliefs, political views, and race/ethnicity. Your zodiac sign is worked out from your date of birth and shown on your profile. Religious beliefs, political views and race/ethnicity are sensitive details: they are optional, shown on your profile only if you add them, and you can remove them at any time. The gender you're interested in is sensitive too: you have to choose it (or "Everyone") because matching depends on it. It isn't shown on your profile, but see Section 3 for what other users' apps receive</li>
-                    <li><strong>Preferences:</strong> Gender preference, age range, height range, preferred body styles, and other matching criteria</li>
-                    <li><strong>User Content:</strong> Messages in chats (subject to spam detection filters) and Skein messages (short introduction messages, up to 140 characters, sent together with a "Skein" super-like)</li>
-                    <li><strong>Phone Verification (optional):</strong> If you verify your phone number, we store the number, its country code and when it was verified. The verification code is sent by text message through Firebase Authentication (Google). Your number is never shown to other users &mdash; your profile only shows a verified badge. To apply blocks by phone number, we keep the verified number from Firebase Authentication in an internal index that the app can't read</li>
-                    <li><strong>Photo Verification (optional):</strong> If you verify your photos, you take a selfie copying a pose the app shows you (for example, a thumbs-up). The selfie, the pose and the time are stored only for the review: a member of our team compares the selfie with your profile photos (we don't use automated face recognition for this). The selfie is deleted as soon as it has been reviewed. We keep the result (approved or not, the reason and the date), and an approval adds a "photo verified" badge to your profile until none of the photos it was checked against is left on it</li>
-                    <li><strong>Feedback (optional):</strong> If you answer &ldquo;Enjoying Geesly?&rdquo; in the app, we store your answer, what you write about what could be better (if anything), where in the app you were asked, your device platform, app version and language, with your account and public ID. Only our team reads it. A &ldquo;Yes&rdquo; then opens Geesly&rsquo;s page in the App Store or Google Play, where you can leave a review if you want; a review you leave there is handled by that store. Your answers are deleted with your account</li>
-                    <li><strong>Blocked Numbers:</strong> Phone numbers you choose to enter in the optional "Block by phone number" feature. These are stored in standardized (E.164) format with your account and used solely to hide you and the blocked person from each other in the app. Blocking by number only takes effect against users who have verified that phone number in the app. The people you block are not notified. Because a block works both ways, each person's app receives a list of the accounts it has to hide (without the reason or the number), so someone who examined their app's data could tell that a block exists between them and another account, and someone who blocks a number could tell which account that number belongs to. The numbers stay on your account until you remove them or delete your account</li>
-                </ul>
+  <section id="7-data-retention">
+    <h2>7. Data Retention</h2>
+    <p>We retain your personal information as follows:</p>
+    <ul>
+      <li><strong>Active Accounts:</strong> Data is kept while your account is active</li>
+      <li><strong>Deleted Accounts:</strong> Upon account deletion (via in-app delete function), your data is immediately and permanently deleted by our server-side deletion process (typically within seconds), except the records under "Kept after deletion" below. This includes:
+        <ul>
+          <li>User profile and authentication data</li>
+          <li>All profile photos from Firebase Storage</li>
+          <li>Your private details: email address, phone number, date of birth and block lists</li>
+          <li>Chat invitations (sent and received)</li>
+          <li>Chat messages and conversations</li>
+          <li>Chat unlock records</li>
+          <li>Skein records, sent and received (including their messages)</li>
+          <li>Your matches, likes and ratings</li>
+          <li>Your Corns, Corn history and Skein balance</li>
+          <li>Your invite code and the record of a code you entered</li>
+          <li>A photo-verification selfie not yet reviewed, and the review record</li>
+          <li>Your answers to the in-app feedback question</li>
+          <li>References in other users' matches, likes and blocked lists, including blocks by phone number</li>
+          <li>The app's saved settings (SharedPreferences/<wbr>UserDefaults) and cached photos on your device</li>
+        </ul>
+      </li>
+      <li><strong>Automatic Cleanup:</strong>
+        <ul>
+          <li>Notifications: Auto-deleted after 7 days</li>
+          <li>Chat Invitations: Answered invitations are deleted 7 days after they were sent or on the 1st of the month, whichever comes first; pending invitations stay until they are answered</li>
+          <li>Matches & Likes: Reset monthly (1st of each month, 00:00 UTC), except matches with an active chat, blocked users, pending invitations and pending Skeins; chats without any messages are deleted then too. Passes (1–2 stars) are kept until you delete your account</li>
+          <li>Rating Progress: Tracked for Corn rewards, resets after earning</li>
+        </ul>
+      </li>
+      <li><strong>Kept after deletion:</strong> Some records are kept, including after you delete your account:
+        <ul>
+          <li>Reports and the conversation included with them, for as long as needed for safety investigations and legal purposes</li>
+          <li>Push notifications already queued for other people (for example, that you liked them), until the 7-day cleanup</li>
+          <li>Records of purchases and rewarded-ad credits, for accounting and fraud prevention (Apple, Google and RevenueCat keep their own records too)</li>
+          <li>For accounts suspended or removed by our team, the email address, to prevent abuse</li>
+          <li>If your account is suspended, or your profile is hidden for review: one-way codes (SHA-256 hashes) of your Google or Apple account ID, of your internal account ID, and of your verified phone number if you have one, with the reason and the date. They stay after the account is deleted, so signing up again doesn't undo the suspension or the review. They hold no name, email address or phone number, and we delete them when we lift the suspension or release the profile. The code of a phone number is also deleted 12 months after it was last recorded, because phone numbers pass to other people</li>
+          <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again. It isn't linked to your profile, and your address can only be matched to it by someone who already knows the address</li>
+          <li>Analytics data, which isn't linked to your account (see Section 12)</li>
+        </ul>
+      </li>
+      <li><strong>Suspended Accounts:</strong> Accounts suspended for spam or fake profiles stay suspended. Contact us if you believe this is a mistake</li>
+    </ul>
+  </section>
 
-                <h3>B. Information We Collect Automatically</h3>
-                <ul>
-                    <li><strong>Usage Data:</strong> Activity within the app including likes (4–5 stars), passes (1–2 stars), 3-star ratings (neither a like nor a pass), matches, chat invitations sent/received, profiles viewed, rating progress (earn 1 Corn per 12 ratings), hourly rating limits (6 per hour on free accounts), features used, and login times</li>
-                    <li><strong>Device Information:</strong> Device model, operating system, IP address, device identifiers, mobile network information, and app version</li>
-                    <li><strong>Location Data:</strong> Your device's location, used to suggest nearby matches and, if you turned on reminder notifications, to send them at a suitable local time. We store it rounded to about 1 km (a 0.01&deg; grid), with its geohash (encoded location) &mdash; never your exact position. Matches are suggested within the maximum distance you set in Settings → Discovery (up to 320km, or 200 miles if you use miles; the most until you change it) plus a margin of 50km (about 31 miles), nearest first. People farther away are not shown, except someone who sent you a Skein. If you haven't shared a location yourself, distance can't be used, so people anywhere may be shown to you. Users without location data may still be shown, after everyone nearby. Other users are shown your city and approximate distance, not your coordinates; turning off "Share location" in Settings → Privacy hides your city and distance from them and stops updating your location (the last approximate location stays on your profile record and is still used to suggest you to people nearby). To show a city name, coordinates are looked up with your device's built-in location service (Apple or Google). You can revoke the location permission in device settings, though it will severely limit your visibility to other users</li>
-                    <li><strong>Analytics:</strong> App performance data, crash reports, and usage patterns via Firebase Analytics (which includes Google Analytics) and Crashlytics (see Section 12)</li>
-                    <li><strong>Notification Token:</strong> A push-notification token for your device, so we can send you notifications</li>
-                    <li><strong>Invite Codes:</strong> Your personal invite code; how many friends used it this month and in total; and, if you entered a friend's code, which code and when. The friend is told that someone joined with their code, but not who</li>
-                </ul>
+  <section id="8-security">
+    <h2>8. Security</h2>
+    <p>We use Firebase's industry-standard security measures, including:</p>
+    <ul>
+      <li>TLS/SSL encryption for all data in transit</li>
+      <li>Secure cloud infrastructure (Google Firebase with App Check)</li>
+      <li>Firebase Authentication for secure login</li>
+      <li>Rate limiting in Cloud Functions (up to 10 notifications per minute to one person, and 3 report emails per minute from one reporter)</li>
+      <li>Spam detection filters to prevent malicious content</li>
+      <li>Profiles reported for spam or as fake by several different users are hidden until reviewed, and suspended automatically when many are</li>
+    </ul>
+    <p>However, no transmission over the internet is completely secure, and we cannot guarantee absolute security of your data.</p>
+  </section>
 
-                <h3>C. Information from Third Parties</h3>
-                <ul>
-                    <li><strong>Purchase Details:</strong> Transaction confirmations from RevenueCat and app stores (Google Play or Apple App Store) for premium subscriptions and Corn purchases. We do not store your payment information directly</li>
-                    <li><strong>Authentication:</strong> Basic profile information from Google or Apple when you sign in through their services</li>
-                </ul>
-            </section>
+  <section id="9-children-s-privacy">
+    <h2>9. Children's Privacy</h2>
+    <p>Geesly is strictly for users 18 years of age or older. We do not knowingly collect data from minors. Age is collected through self-reported date of birth during registration and is NOT independently verified. If we discover that a user is under 18, we will immediately terminate the account and delete all associated data.</p>
+    <p>Additionally, no images of minors (anyone under 18 years of age) are allowed on the platform. Users must not upload, share, or post any images containing or depicting minors in any form. Any content containing images of minors will be immediately removed and may result in permanent account termination.</p>
+  </section>
 
-            <section>
-                <h2>2. How We Use Your Information</h2>
-                <p>We use the information we collect to:</p>
-                <ul>
-                    <li><strong>Provide the Service:</strong> Create your account, display your profile to other users, and facilitate messaging</li>
-                    <li><strong>Matchmaking:</strong> Show you people of the gender you're looking for within your maximum distance (up to 320km, or 200 miles) plus 50km (about 31 miles), aged within your age range or up to 5 years either side. Until you set a range in Settings → Discovery, it runs from 5 years younger to 10 years older than you (worked out from your birth date). Anyone who sent you a Skein comes first, whatever their distance or age, then people who already liked you; after them, profiles come nearest first, in distance ranges (0–3, 3–7, 7–15, 15–30, 30–60, 60–100, 100–150 and 150–300 km, then beyond 300 km). Within the same distance range, Premium members come next, then the profiles with the best combined score for how well they fit your preferences (age range, closest to it first, body type and height), how much you have in common (interests, personality traits, smoking and drinking, religion, political views and education level), how recently they were active, and how close their rating score is to yours. Apart from the distance and the age range, these change the order; they don't hide anyone</li>
-                    <li><strong>Safety & Moderation:</strong>
-                        <ul>
-                            <li>Check each message as it is sent for links, phone numbers and repeated spam</li>
-                            <li>Block messages containing URLs, phone numbers, or repeated spam (5+ identical messages in your last 10)</li>
-                            <li>Review user reports for harassment, inappropriate content, spam, and fake profiles, including the reported conversation</li>
-                            <li>Hide a profile from discovery until our team reviews it when 5 or more different users report it for spam or as a fake profile</li>
-                            <li>Automatically suspend accounts reported for spam, or as a fake profile, by 50 or more different users</li>
-                            <li>Send report details to our team at geesly@nelera.net (a report made from a chat includes the last 20 messages)</li>
-                            <li>Enforce community standards and Terms of Service</li>
-                        </ul>
-                    </li>
-                    <li><strong>Transactions:</strong> Process premium subscriptions and Corn purchases via app stores, manage virtual currency balances, and handle restore purchases</li>
-                    <li><strong>Gamification:</strong> Track rating progress, award Corns for user engagement (1 Corn per 12 ratings), manage hourly rating limits (6 profiles per hour on free accounts), and unlock rate limit with 20 Corns</li>
-                    <li><strong>Invite Codes:</strong> Credit 50 Corns to a new member who enters a friend's code and 10 Corns to that friend (up to 10 friends per month), and check that each account and each email address uses a code only once</li>
-                    <li><strong>Communications:</strong> Send push notifications and in-app alerts about matches, likes, Skeins, chat invitations (and whether yours were accepted or declined), new messages, invite-code rewards and when you can rate again, an in-app alert while a sale or event is on the purchase page, and &mdash; only if you opted in &mdash; reminder notifications (Section 13). We use email (Gmail) only to send user reports and service statistics to our own team</li>
-                    <li><strong>Analytics:</strong> Track usage trends via Firebase Analytics to improve features, fix bugs, and optimize performance</li>
-                    <li><strong>Advertising:</strong> Offer optional rewarded video ads through Google AdMob; watching one earns 1 Corn (see Section 12)</li>
-                </ul>
-            </section>
+  <section id="10-international-data-transfers">
+    <h2>10. International Data Transfers</h2>
+    <p>If you are located outside the United States, your information may be transferred to and stored on Google Firebase servers in the United States (the database is in Google Cloud's US multi-region, and our server functions run in us-central1). We rely on Firebase's security measures and standard contractual clauses to ensure your data is treated securely in accordance with this Privacy Policy.</p>
+  </section>
 
-            <section>
-                <h2>3. Information Sharing and Disclosure</h2>
-                <p>We do not sell your personal data. We share information only as follows:</p>
-                <ul>
-                    <li><strong>With Other Users:</strong> Your profile (photos, bio, interests, the details you add and your verification badges) is shown to other users for dating purposes, along with your age (not your date of birth), your zodiac sign, and your city and approximate distance unless you turn off location sharing. To show you to someone, their app downloads your public profile record. Besides what's on screen, that record contains your approximate location (about 1 km), the month and year you were born, the gender you're interested in, when you were last active, the profiles you've liked, passed on or matched with and who has liked you, your rating score, and whether you have Premium and until when. The app doesn't display these, but someone using modified software could read them. Your email address, phone number, exact date of birth, the people and numbers you've blocked, and your device's notification token are kept in a private part of your account that only you and our team can access. Messages are visible to you and your chat partner. Push notifications about another person show their public ID (a like notification names the person only if you have Premium, like the rest of the app); a chat notification doesn't include the message, while a Skein notification shows the Skein's message</li>
-                    <li><strong>Service Providers:</strong> We share data with trusted third parties including:
-                        <ul>
-                            <li>Google Firebase: Cloud hosting, Firestore database, Storage, Authentication (including phone verification by text message), Cloud Functions, Analytics, Crashlytics, Cloud Messaging (push notifications), Remote Config, and App Check for security</li>
-                            <li>Google Cloud Vision API: Automated image analysis for content moderation (see Section 5)</li>
-                            <li>RevenueCat: Subscription and in-app purchase management</li>
-                            <li>Apple/Google: Payment processing through their respective app stores (Apple App Store and Google Play Store)</li>
-                            <li>Gmail: Email service for sending user reports and service statistics to our own team</li>
-                            <li>Google AdMob: Serving and measuring the optional rewarded video ads</li>
-                        </ul>
-                        All providers are contractually obligated to protect your data and use it only for specified purposes. These third parties have their own privacy policies governing their data handling practices.
-                    </li>
-                    <li><strong>Legal Compliance:</strong> We may disclose information if required by law, court order, or subpoena</li>
-                    <li><strong>Safety:</strong> We may disclose information if necessary to protect the safety of any person, including sharing reported chat messages with our team</li>
-                    <li><strong>Business Transfers:</strong> If Geesly is involved in a merger, acquisition, or sale of assets, your information may be transferred</li>
-                </ul>
-            </section>
+  <section id="11-third-party-services">
+    <h2>11. Third-Party Services</h2>
+    <p>Our app integrates with and may contain links to third-party services:</p>
+    <ul>
+      <li>Google Play Store / Apple App Store: For purchases and downloads</li>
+      <li>Google and Apple: Sign-in</li>
+      <li>Google AdMob: For rewarded video ads</li>
+    </ul>
+    <p>We are not responsible for the privacy practices of these third parties. We encourage you to read their privacy policies.</p>
+  </section>
 
-            <section>
-                <h2>4. Spam Detection and Message Filtering</h2>
-                <p><strong>Automatic Message Blocking:</strong> To protect users from spam and unwanted contact sharing, we automatically block messages that contain:</p>
-                <ul>
-                    <li><strong>URLs and Links:</strong> Web addresses and links (http://, https://, www., and addresses ending in .com, .net, .kr and other common endings)</li>
-                    <li><strong>Phone Numbers:</strong> Common phone number formats, both international (+…) and national (for example 010-1234-5678)</li>
-                    <li><strong>Repeated Spam:</strong> Sending the same message 5+ times in your last 10 messages</li>
-                </ul>
-                <p>These filters run in the app before a chat message or a Skein message is sent. You'll see a notice if your message is blocked.</p>
-            </section>
+  <section id="12-analytics-and-tracking">
+    <h2>12. Analytics and Tracking</h2>
+    <p>We use Firebase Analytics (Google Analytics for Firebase) and Firebase Crashlytics to understand how the app is used and to fix problems. They collect:</p>
+    <ul>
+      <li>Device information and identifiers</li>
+      <li>Usage patterns and feature engagement: screens opened, the steps of profile setup, language and appearance settings, and a few actions (rewinding a rating, sending a Skein, ending a chat and the reason chosen, and sharing or using an invite code). These events don't include other users' IDs</li>
+      <li>When you finish setting up your profile: your gender, age range, zodiac sign, number of photos, whether you shared a location, and up to five of your interests</li>
+      <li>When you buy Corns or Premium: which product, the price you paid, and its currency (starting a free trial isn't sent)</li>
+      <li>App performance and crash data (via Firebase Crashlytics)</li>
+      <li>Session duration and frequency</li>
+    </ul>
+    <p>We don't send your name, email address, phone number, messages, or the gender you're interested in to Analytics.</p>
+    <p><strong>Measuring our own ads:</strong> When we advertise Geesly with Google Ads, Analytics shares two app events with our Google Ads account: the app's first open after install, and finishing profile setup. Google Ads counts them to show how many people installed Geesly and set up a profile after seeing or tapping one of our ads. We don't use Analytics data to build ad audiences.</p>
+    <p><strong>Ads:</strong> Optional rewarded video ads are served by Google AdMob. In the European Economic Area, the United Kingdom and Switzerland, the app first asks for your consent with Google's consent form, and no ad is requested until you've answered; you can change your choice at any time in Settings → Legal → Ad privacy choices. The AdMob SDK starts after you sign in and may use your device's advertising identifier to serve and measure ads; Google's privacy policy applies to that processing. You can reset or limit your advertising identifier in your device settings.</p>
+    <p><strong>Our website:</strong> geesly.net uses Google Analytics, which uses cookies to measure visits and taps on the App Store and Google Play buttons. The site shows no ads. You can block or delete cookies in your browser settings.</p>
+  </section>
 
-            <section>
-                <h2>5. Image Scanning and Content Moderation</h2>
-                <p>To maintain a safe and appropriate environment, all profile images uploaded to Geesly are automatically scanned using Google Cloud Vision API before being accepted.</p>
+  <section id="13-email-and-push-notifications">
+    <h2>13. Email and Push Notifications</h2>
+    <p>We may send you:</p>
+    <ul>
+      <li><strong>Push Notifications:</strong> Via Firebase Cloud Messaging about:
+        <ul>
+          <li>New matches (when you like each other)</li>
+          <li>Likes and Skeins (super-likes) received</li>
+          <li>Chat invitations received, and whether the ones you sent were accepted or declined</li>
+          <li>New messages in active chats</li>
+          <li>A friend joining with your invite code</li>
+        </ul>
+      </li>
+      <li><strong>Reminders &amp; tips (only if you opt in):</strong> Up to 3 notifications a day, at about 11:00, 15:00 and 19:00 your local time (worked out from your approximate location), suggesting you open Geesly and rate profiles. During a sale or event, up to three of them tell you instead that it has started, is halfway through, or ends soon (in place of a reminder, never in addition). They are advertising, so we send them only if you agreed: by ticking the reminders box when signing in, by turning on notifications during sign-up where that step says they include these reminders, or by turning on Settings → Notifications → Reminders &amp; tips; you can turn them off there at any time, and the app shows the date each time you agree or opt out. The sign-in box starts checked in some countries, and you can uncheck it before signing in. In South Korea, the EU/EEA and the UK it starts unchecked and you need to check it yourself, and turning on notifications during sign-up does not count as agreeing there: that step has its own unchecked reminders box. We don't send one while you're using the app, if you haven't shared a location, or if push notifications or alerts are off in Settings. In Korean, they begin with "(광고)" (advertisement) and say how to opt out</li>
+      <li><strong>Rating reminder:</strong> A notification from the app itself when you can rate again after reaching the hourly limit</li>
+      <li><strong>Marketing Emails:</strong> Only if you agreed at sign-up or turned them on in Settings → Notifications → Email Marketing, which you can turn off at any time. The sign-up checkbox starts checked in some countries, and you can uncheck it before signing in; in South Korea, the EU/EEA and the UK it starts unchecked and you need to check it yourself</li>
+    </ul>
+    <p>You can manage push notification and alert preferences in Settings → Notifications.</p>
+  </section>
 
-                <h3>A. What We Scan For</h3>
-                <p>Our automated image analysis checks for:</p>
-                <ul>
-                    <li><strong>Explicit Adult Content:</strong> Full nudity or sexually explicit material (bikini and swimwear are permitted)</li>
-                    <li><strong>Violent Content:</strong> Images containing violence or weapons</li>
-                    <li><strong>Children:</strong> Images that appear to show children, based on the labels the analysis returns (such as child, baby or teenager)</li>
-                    <li><strong>Spam/Promotional Content:</strong> QR codes, barcodes, screenshots, posters, advertisements and other promotional material</li>
-                    <li><strong>Stock Photos:</strong> Images recognised as stock photography</li>
-                </ul>
+  <section id="14-california-privacy-rights-ccpa">
+    <h2>14. California Privacy Rights (CCPA)</h2>
+    <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act:</p>
+    <ul>
+      <li><strong>Right to Know:</strong> Request information about personal data we collect, use, and share</li>
+      <li><strong>Right to Delete:</strong> Request deletion of your personal information (use in-app delete account feature)</li>
+      <li><strong>Right to Opt-Out:</strong> Opt out of the sale of personal information (we do not sell personal data)</li>
+      <li><strong>Non-Discrimination:</strong> We will not discriminate against you for exercising your privacy rights</li>
+    </ul>
+    <p>To exercise these rights, use the in-app delete account feature or contact us at geesly@nelera.net.</p>
+  </section>
 
-                <h3>B. How It Works</h3>
-                <p>When you upload a profile image:</p>
-                <ul>
-                    <li>The image is sent to Google Cloud Vision API for analysis</li>
-                    <li>The API returns safety scores and content labels</li>
-                    <li>Images that violate our policies are automatically rejected</li>
-                    <li>You receive immediate feedback if an image is rejected, with the reason</li>
-                    <li>Approved images are then uploaded to your profile</li>
-                    <li>New and changed profile photos also enter a moderation queue and may additionally be reviewed by our moderation team</li>
-                    <li>If the analysis can't run because of a technical problem, a photo may be accepted without it; it still enters the moderation queue</li>
-                </ul>
+  <section id="15-european-privacy-rights-gdpr">
+    <h2>15. European Privacy Rights (GDPR)</h2>
+    <p>If you are in the European Economic Area (EEA), United Kingdom, or Switzerland, you have rights under the General Data Protection Regulation:</p>
+    <ul>
+      <li><strong>Right of Access:</strong> Obtain confirmation of data processing and access to that data</li>
+      <li><strong>Right to Rectification:</strong> Correct inaccurate or incomplete personal data</li>
+      <li><strong>Right to Erasure:</strong> Request deletion of your personal data (use in-app delete function)</li>
+      <li><strong>Right to Restriction:</strong> Request restricted processing of your data</li>
+      <li><strong>Right to Data Portability:</strong> Receive your data in a structured, commonly used format</li>
+      <li><strong>Right to Object:</strong> Object to processing based on legitimate interests</li>
+      <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for data processing at any time</li>
+      <li><strong>Right to Lodge a Complaint:</strong> File a complaint with your local data protection authority</li>
+    </ul>
+  </section>
 
-                <h3>C. Data Handling</h3>
-                <ul>
-                    <li>Images are analyzed in real-time during upload</li>
-                    <li>Google Cloud Vision API processes images temporarily for analysis only</li>
-                    <li>Under Google's Cloud Vision data-use terms, images sent for analysis are not stored by Google after the analysis</li>
-                    <li>Only approved images are stored on our servers. Profile photos are served from web links that are not password-protected, so anyone who has a photo's link can open it</li>
-                    <li>We do not use image data for training AI models</li>
-                </ul>
+  <section id="16-data-processing-legal-basis">
+    <h2>16. Data Processing Legal Basis</h2>
+    <p>We process your personal data based on:</p>
+    <ul>
+      <li><strong>Contract Performance:</strong> To provide dating and matchmaking services</li>
+      <li><strong>Legitimate Interests:</strong> To improve services, prevent fraud, detect spam, ensure user safety, and maintain security</li>
+      <li><strong>Consent:</strong> For optional features such as phone verification, location services, the sensitive profile details you choose to add (Section 1A), photo verification, marketing emails, and reminder notifications</li>
+      <li><strong>Legal Obligations:</strong> To comply with laws, respond to legal requests, and protect rights</li>
+    </ul>
+  </section>
 
-                <h3>D. Why We Do This</h3>
-                <p>Image scanning helps us:</p>
-                <ul>
-                    <li>Protect minors by preventing images of children from being uploaded</li>
-                    <li>Maintain community standards by blocking explicit or violent content</li>
-                    <li>Prevent spam and commercial exploitation of the platform</li>
-                    <li>Create a safer dating environment for all users</li>
-                </ul>
-            </section>
+  <section id="17-messaging-and-chat-data">
+    <h2>17. Messaging and Chat Data</h2>
+    <p>Your messages are:</p>
+    <ul>
+      <li><strong>Encrypted in transit:</strong> Using TLS/SSL (Firebase default)</li>
+      <li><strong>Stored securely:</strong> On Firebase Firestore servers</li>
+      <li><strong>Filtered for spam:</strong> URLs, phone numbers, and repeated messages are blocked before sending</li>
+      <li><strong>Accessible by:</strong> You and your chat partner. Chat push notifications don't include the message (a Skein notification shows the Skein's message), and our team sees a conversation only when it is reported</li>
+      <li><strong>Limited to 200 characters:</strong> Per message</li>
+      <li><strong>Subject to review:</strong> If reported by users (a report made from the chat includes the last 20 messages)</li>
+      <li><strong>Deleted when:</strong> Either user deletes their account, blocks the other user, or ends the chat (copies included in a report are kept, see Section 7)</li>
+    </ul>
+    <p>We access messages only for: safety investigations based on user reports, legal compliance, or spam detection enforcement.</p>
+  </section>
 
-            <section>
-                <h2>6. Your Rights and Choices</h2>
-                <p>Depending on your location, you may have specific rights:</p>
-                <ul>
-                    <li><strong>Access & Portability:</strong> Request a copy of the data we hold about you</li>
-                    <li><strong>Correction:</strong> Update your profile information via app settings at any time</li>
-                    <li><strong>Deletion:</strong> Delete your account in the app: open Settings and tap Delete Account at the bottom. Your profile, photos, messages, matches and other account data are permanently deleted by our server-side deletion process, typically within seconds; the records listed under "Kept after deletion" in Section 7 are kept. If you signed in with Apple, the app also tells Apple to end Geesly's access to your Apple ID. Deleting your account does not cancel a subscription — cancel it in the App Store or Google Play</li>
-                    <li><strong>Device Permissions:</strong> Revoke permissions for Location, Photos, or Notifications through your device settings at any time</li>
-                    <li><strong>Notification Preferences:</strong> Manage push notifications, alerts, vibration, marketing emails, and reminders &amp; tips in Settings → Notifications</li>
-                    <li><strong>Privacy Settings:</strong> In Settings → Privacy you can hide your online status from other users' screens (your last-active time stays on your profile record, see Section 3), turn on Incognito mode (you are hidden from discovery, your likes don't notify anyone or create matches, and you can't send Skeins), and stop sharing your location (this hides your city and distance)</li>
-                    <li><strong>Blocking:</strong> Block users to prevent them from seeing your profile or contacting you, or block people you know by their phone number</li>
-                    <li><strong>Suspended Accounts:</strong> If your account is suspended you can't sign in, so email us to appeal or to have your data deleted</li>
-                </ul>
-            </section>
+  <section id="18-virtual-currency-and-items-corns-skeins">
+    <h2>18. Virtual Currency and Items (Corns &amp; Skeins)</h2>
+    <p>Geesly uses a virtual currency called "Corns" and virtual items called "Skeins" for in-app actions:</p>
+    <h3>Earning Corns:</h3>
+    <ul>
+      <li>30 Corns when you create your account (once)</li>
+      <li>50 Corns when you sign up with a friend's invite code, and 10 Corns for the friend (up to 10 friends per month)</li>
+      <li>1 Corn per 12 profile ratings</li>
+      <li>1 Corn per rewarded video ad watched (optional)</li>
+      <li>7 Corns for answering the in-app &ldquo;Enjoying Geesly?&rdquo; question (one time; it is paid for the answer, whatever it is, never for a store rating)</li>
+      <li>Bonus Corns with the first paid period of a premium subscription (not during a free trial)</li>
+    </ul>
+    <h3>Using Corns:</h3>
+    <ul>
+      <li>35 Corns to unlock chat with a match</li>
+      <li>10 Corns to send a chat invitation</li>
+      <li>20 Corns to bypass hourly rating limit (unlock 6 more ratings)</li>
+      <li>5 Corns to see the full profile of someone who liked you</li>
+    </ul>
+    <h3>Purchasing Corns:</h3>
+    <p>Available via in-app purchases through app stores</p>
+    <h3>Skeins (Super-Likes):</h3>
+    <ul>
+      <li>A Skein lets you send a short message (up to 140 characters) together with a super-like, even before matching</li>
+      <li>Skeins are granted with premium subscriptions — 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year) — credited with each paid period (not during a free trial). Unused Skeins stay in your balance after Premium ends</li>
+      <li>Each send spends one Skein from your balance, and you can send one Skein per person. Skein messages are delivered to the recipient and stored like other user content; if the two of you match, the message becomes the first message of your chat (straight away if the recipient already liked you)</li>
+    </ul>
+    <p>Corn and Skein balances and transactions are stored securely and associated with your account. Premium subscribers also get certain features free of Corn charges (profile views, invitations, chat unlocks).</p>
+  </section>
 
-            <section>
-                <h2>7. Data Retention</h2>
-                <p>We retain your personal information as follows:</p>
-                <ul>
-                    <li><strong>Active Accounts:</strong> Data is kept while your account is active</li>
-                    <li><strong>Deleted Accounts:</strong> Upon account deletion (via in-app delete function), your data is immediately and permanently deleted by our server-side deletion process (typically within seconds), except the records under "Kept after deletion" below. This includes:
-                        <ul>
-                            <li>User profile and authentication data</li>
-                            <li>All profile photos from Firebase Storage</li>
-                            <li>Your private details: email address, phone number, date of birth and block lists</li>
-                            <li>Chat invitations (sent and received)</li>
-                            <li>Chat messages and conversations</li>
-                            <li>Chat unlock records</li>
-                            <li>Skein records, sent and received (including their messages)</li>
-                            <li>Your matches, likes and ratings</li>
-                            <li>Your Corns, Corn history and Skein balance</li>
-                            <li>Your invite code and the record of a code you entered</li>
-                            <li>A photo-verification selfie not yet reviewed, and the review record</li>
-                            <li>Your answers to the in-app feedback question</li>
-                            <li>References in other users' matches, likes and blocked lists, including blocks by phone number</li>
-                            <li>The app's saved settings (SharedPreferences/<wbr>UserDefaults) and cached photos on your device</li>
-                        </ul>
-                    </li>
-                    <li><strong>Automatic Cleanup:</strong>
-                        <ul>
-                            <li>Notifications: Auto-deleted after 7 days</li>
-                            <li>Chat Invitations: Answered invitations are deleted 7 days after they were sent or on the 1st of the month, whichever comes first; pending invitations stay until they are answered</li>
-                            <li>Matches & Likes: Reset monthly (1st of each month, 00:00 UTC), except matches with an active chat, blocked users, pending invitations and pending Skeins; chats without any messages are deleted then too. Passes (1–2 stars) are kept until you delete your account</li>
-                            <li>Rating Progress: Tracked for Corn rewards, resets after earning</li>
-                        </ul>
-                    </li>
-                    <li><strong>Kept after deletion:</strong> Some records are kept, including after you delete your account:
-                        <ul>
-                            <li>Reports and the conversation included with them, for as long as needed for safety investigations and legal purposes</li>
-                            <li>Push notifications already queued for other people (for example, that you liked them), until the 7-day cleanup</li>
-                            <li>Records of purchases and rewarded-ad credits, for accounting and fraud prevention (Apple, Google and RevenueCat keep their own records too)</li>
-                            <li>For accounts suspended or removed by our team, the email address, to prevent abuse</li>
-                            <li>If your account is suspended, or your profile is hidden for review: one-way codes (SHA-256 hashes) of your Google or Apple account ID, of your internal account ID, and of your verified phone number if you have one, with the reason and the date. They stay after the account is deleted, so signing up again doesn't undo the suspension or the review. They hold no name, email address or phone number, and we delete them when we lift the suspension or release the profile. The code of a phone number is also deleted 12 months after it was last recorded, because phone numbers pass to other people</li>
-                            <li>If you entered a friend's invite code: a one-way code (SHA-256 hash) of your email address and the date, so the same address can't collect an invite reward again. It isn't linked to your profile, and your address can only be matched to it by someone who already knows the address</li>
-                            <li>Analytics data, which isn't linked to your account (see Section 12)</li>
-                        </ul>
-                    </li>
-                    <li><strong>Suspended Accounts:</strong> Accounts suspended for spam or fake profiles stay suspended. Contact us if you believe this is a mistake</li>
-                </ul>
-            </section>
+  <section id="19-profile-verification-optional">
+    <h2>19. Profile Verification (Optional)</h2>
+    <p>You may choose to verify your phone number and your photos in the app (Settings → Verify Profile):</p>
+    <ul>
+      <li>Verification is completely optional</li>
+      <li>Each one gives your profile a badge</li>
+      <li>Phone: the code is sent by text message through Firebase Authentication (Google); we store your number, its country code and when it was verified. A verified number is what lets other users block you by phone number</li>
+      <li>Photos: you take a selfie copying a pose; only our team sees it, compares it with your profile photos, and deletes it after the review (Section 1A). If it isn't approved, the app tells you why and you can try again</li>
+      <li>World ID verification is not currently offered. If we add it, we will update this policy first</li>
+    </ul>
+  </section>
 
-            <section>
-                <h2>8. Security</h2>
-                <p>We use Firebase's industry-standard security measures, including:</p>
-                <ul>
-                    <li>TLS/SSL encryption for all data in transit</li>
-                    <li>Secure cloud infrastructure (Google Firebase with App Check)</li>
-                    <li>Firebase Authentication for secure login</li>
-                    <li>Rate limiting in Cloud Functions (up to 10 notifications per minute to one person, and 3 report emails per minute from one reporter)</li>
-                    <li>Spam detection filters to prevent malicious content</li>
-                    <li>Profiles reported for spam or as fake by several different users are hidden until reviewed, and suspended automatically when many are</li>
-                </ul>
-                <p>However, no transmission over the internet is completely secure, and we cannot guarantee absolute security of your data.</p>
-            </section>
+  <section id="20-data-breach-notification">
+    <h2>20. Data Breach Notification</h2>
+    <p>In the event of a data breach affecting your personal information:</p>
+    <ul>
+      <li>We will notify affected users without unreasonable delay</li>
+      <li>For EU residents: We will notify within 72 hours of discovery when required by law</li>
+      <li>Notification will include: nature of breach, data affected, when it occurred, and protective steps you should take</li>
+      <li>We will notify relevant supervisory authorities as required by law</li>
+      <li>You will be notified via email or in-app notification</li>
+    </ul>
+  </section>
 
-            <section>
-                <h2>9. Children's Privacy</h2>
-                <p>Geesly is strictly for users 18 years of age or older. We do not knowingly collect data from minors. Age is collected through self-reported date of birth during registration and is NOT independently verified. If we discover that a user is under 18, we will immediately terminate the account and delete all associated data.</p>
-                <p>Additionally, no images of minors (anyone under 18 years of age) are allowed on the platform. Users must not upload, share, or post any images containing or depicting minors in any form. Any content containing images of minors will be immediately removed and may result in permanent account termination.</p>
-            </section>
+  <section id="21-changes-to-this-policy">
+    <h2>21. Changes to This Policy</h2>
+    <p>We may update this policy periodically. When we do, we update the "Last Updated" date above, and for significant changes we will also let you know in the app or by email where possible. Continued use of Geesly after updates constitutes acceptance of the revised policy. The "Last Updated" date at the top indicates the most recent version.</p>
+  </section>
 
-            <section>
-                <h2>10. International Data Transfers</h2>
-                <p>If you are located outside the United States, your information may be transferred to and stored on Google Firebase servers in the United States (the database is in Google Cloud's US multi-region, and our server functions run in us-central1). We rely on Firebase's security measures and standard contractual clauses to ensure your data is treated securely in accordance with this Privacy Policy.</p>
-            </section>
+  <section id="22-contact-us">
+    <h2>22. Contact Us</h2>
+    <p>For privacy-related questions or to exercise your rights, please contact us at:</p>
+    <p><strong>Email:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
+    <p><strong>Operator:</strong> Individual Developer</p>
+    <p><strong>Service Provider:</strong> Google Firebase (Cloud Infrastructure)</p>
+  </section>
+</div>
+</main>
+<svg class="wave" style="background: #fff; fill: #2b0968" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36Q180 4 360 32T720 32 1080 32 1440 28V64H0Z"/></svg>
 
-            <section>
-                <h2>11. Third-Party Services</h2>
-                <p>Our app integrates with and may contain links to third-party services:</p>
-                <ul>
-                    <li>Google Play Store / Apple App Store: For purchases and downloads</li>
-                    <li>Google and Apple: Sign-in</li>
-                    <li>Google AdMob: For rewarded video ads</li>
-                </ul>
-                <p>We are not responsible for the privacy practices of these third parties. We encourage you to read their privacy policies.</p>
-            </section>
-
-            <section>
-                <h2>12. Analytics and Tracking</h2>
-                <p>We use Firebase Analytics (Google Analytics for Firebase) and Firebase Crashlytics to understand how the app is used and to fix problems. They collect:</p>
-                <ul>
-                    <li>Device information and identifiers</li>
-                    <li>Usage patterns and feature engagement: screens opened, the steps of profile setup, language and appearance settings, and a few actions (rewinding a rating, sending a Skein, ending a chat and the reason chosen, and sharing or using an invite code). These events don't include other users' IDs</li>
-                    <li>When you finish setting up your profile: your gender, age range, zodiac sign, number of photos, whether you shared a location, and up to five of your interests</li>
-                    <li>When you buy Corns or Premium: which product, the price you paid, and its currency (starting a free trial isn't sent)</li>
-                    <li>App performance and crash data (via Firebase Crashlytics)</li>
-                    <li>Session duration and frequency</li>
-                </ul>
-                <p>We don't send your name, email address, phone number, messages, or the gender you're interested in to Analytics.</p>
-                <p><strong>Measuring our own ads:</strong> When we advertise Geesly with Google Ads, Analytics shares two app events with our Google Ads account: the app's first open after install, and finishing profile setup. Google Ads counts them to show how many people installed Geesly and set up a profile after seeing or tapping one of our ads. We don't use Analytics data to build ad audiences.</p>
-                <p><strong>Ads:</strong> Optional rewarded video ads are served by Google AdMob. In the European Economic Area, the United Kingdom and Switzerland, the app first asks for your consent with Google's consent form, and no ad is requested until you've answered; you can change your choice at any time in Settings → Legal → Ad privacy choices. The AdMob SDK starts after you sign in and may use your device's advertising identifier to serve and measure ads; Google's privacy policy applies to that processing. You can reset or limit your advertising identifier in your device settings.</p>
-                <p><strong>Our website:</strong> geesly.net uses Google Analytics, which uses cookies to measure visits and taps on the App Store and Google Play buttons. The site shows no ads. You can block or delete cookies in your browser settings.</p>
-            </section>
-
-            <section>
-                <h2>13. Email and Push Notifications</h2>
-                <p>We may send you:</p>
-                <ul>
-                    <li><strong>Push Notifications:</strong> Via Firebase Cloud Messaging about:
-                        <ul>
-                            <li>New matches (when you like each other)</li>
-                            <li>Likes and Skeins (super-likes) received</li>
-                            <li>Chat invitations received, and whether the ones you sent were accepted or declined</li>
-                            <li>New messages in active chats</li>
-                            <li>A friend joining with your invite code</li>
-                        </ul>
-                    </li>
-                    <li><strong>Reminders &amp; tips (only if you opt in):</strong> Up to 3 notifications a day, at about 11:00, 15:00 and 19:00 your local time (worked out from your approximate location), suggesting you open Geesly and rate profiles. During a sale or event, up to three of them tell you instead that it has started, is halfway through, or ends soon (in place of a reminder, never in addition). They are advertising, so we send them only if you agreed: by ticking the reminders box when signing in, by turning on notifications during sign-up where that step says they include these reminders, or by turning on Settings → Notifications → Reminders &amp; tips; you can turn them off there at any time, and the app shows the date each time you agree or opt out. The sign-in box starts checked in some countries, and you can uncheck it before signing in. In South Korea, the EU/EEA and the UK it starts unchecked and you need to check it yourself, and turning on notifications during sign-up does not count as agreeing there: that step has its own unchecked reminders box. We don't send one while you're using the app, if you haven't shared a location, or if push notifications or alerts are off in Settings. In Korean, they begin with "(광고)" (advertisement) and say how to opt out</li>
-                    <li><strong>Rating reminder:</strong> A notification from the app itself when you can rate again after reaching the hourly limit</li>
-                    <li><strong>Marketing Emails:</strong> Only if you agreed at sign-up or turned them on in Settings → Notifications → Email Marketing, which you can turn off at any time. The sign-up checkbox starts checked in some countries, and you can uncheck it before signing in; in South Korea, the EU/EEA and the UK it starts unchecked and you need to check it yourself</li>
-                </ul>
-                <p>You can manage push notification and alert preferences in Settings → Notifications.</p>
-            </section>
-
-            <section>
-                <h2>14. California Privacy Rights (CCPA)</h2>
-                <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act:</p>
-                <ul>
-                    <li><strong>Right to Know:</strong> Request information about personal data we collect, use, and share</li>
-                    <li><strong>Right to Delete:</strong> Request deletion of your personal information (use in-app delete account feature)</li>
-                    <li><strong>Right to Opt-Out:</strong> Opt out of the sale of personal information (we do not sell personal data)</li>
-                    <li><strong>Non-Discrimination:</strong> We will not discriminate against you for exercising your privacy rights</li>
-                </ul>
-                <p>To exercise these rights, use the in-app delete account feature or contact us at geesly@nelera.net.</p>
-            </section>
-
-            <section>
-                <h2>15. European Privacy Rights (GDPR)</h2>
-                <p>If you are in the European Economic Area (EEA), United Kingdom, or Switzerland, you have rights under the General Data Protection Regulation:</p>
-                <ul>
-                    <li><strong>Right of Access:</strong> Obtain confirmation of data processing and access to that data</li>
-                    <li><strong>Right to Rectification:</strong> Correct inaccurate or incomplete personal data</li>
-                    <li><strong>Right to Erasure:</strong> Request deletion of your personal data (use in-app delete function)</li>
-                    <li><strong>Right to Restriction:</strong> Request restricted processing of your data</li>
-                    <li><strong>Right to Data Portability:</strong> Receive your data in a structured, commonly used format</li>
-                    <li><strong>Right to Object:</strong> Object to processing based on legitimate interests</li>
-                    <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for data processing at any time</li>
-                    <li><strong>Right to Lodge a Complaint:</strong> File a complaint with your local data protection authority</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>16. Data Processing Legal Basis</h2>
-                <p>We process your personal data based on:</p>
-                <ul>
-                    <li><strong>Contract Performance:</strong> To provide dating and matchmaking services</li>
-                    <li><strong>Legitimate Interests:</strong> To improve services, prevent fraud, detect spam, ensure user safety, and maintain security</li>
-                    <li><strong>Consent:</strong> For optional features such as phone verification, location services, the sensitive profile details you choose to add (Section 1A), photo verification, marketing emails, and reminder notifications</li>
-                    <li><strong>Legal Obligations:</strong> To comply with laws, respond to legal requests, and protect rights</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>17. Messaging and Chat Data</h2>
-                <p>Your messages are:</p>
-                <ul>
-                    <li><strong>Encrypted in transit:</strong> Using TLS/SSL (Firebase default)</li>
-                    <li><strong>Stored securely:</strong> On Firebase Firestore servers</li>
-                    <li><strong>Filtered for spam:</strong> URLs, phone numbers, and repeated messages are blocked before sending</li>
-                    <li><strong>Accessible by:</strong> You and your chat partner. Chat push notifications don't include the message (a Skein notification shows the Skein's message), and our team sees a conversation only when it is reported</li>
-                    <li><strong>Limited to 200 characters:</strong> Per message</li>
-                    <li><strong>Subject to review:</strong> If reported by users (a report made from the chat includes the last 20 messages)</li>
-                    <li><strong>Deleted when:</strong> Either user deletes their account, blocks the other user, or ends the chat (copies included in a report are kept, see Section 7)</li>
-                </ul>
-                <p>We access messages only for: safety investigations based on user reports, legal compliance, or spam detection enforcement.</p>
-            </section>
-
-            <section>
-                <h2>18. Virtual Currency and Items (Corns &amp; Skeins)</h2>
-                <p>Geesly uses a virtual currency called "Corns" and virtual items called "Skeins" for in-app actions:</p>
-                <h3>Earning Corns:</h3>
-                <ul>
-                    <li>30 Corns when you create your account (once)</li>
-                    <li>50 Corns when you sign up with a friend's invite code, and 10 Corns for the friend (up to 10 friends per month)</li>
-                    <li>1 Corn per 12 profile ratings</li>
-                    <li>1 Corn per rewarded video ad watched (optional)</li>
-                    <li>7 Corns for answering the in-app &ldquo;Enjoying Geesly?&rdquo; question (one time; it is paid for the answer, whatever it is, never for a store rating)</li>
-                    <li>Bonus Corns with the first paid period of a premium subscription (not during a free trial)</li>
-                </ul>
-                <h3>Using Corns:</h3>
-                <ul>
-                    <li>35 Corns to unlock chat with a match</li>
-                    <li>10 Corns to send a chat invitation</li>
-                    <li>20 Corns to bypass hourly rating limit (unlock 6 more ratings)</li>
-                    <li>5 Corns to see the full profile of someone who liked you</li>
-                </ul>
-                <h3>Purchasing Corns:</h3>
-                <p>Available via in-app purchases through app stores</p>
-                <h3>Skeins (Super-Likes):</h3>
-                <ul>
-                    <li>A Skein lets you send a short message (up to 140 characters) together with a super-like, even before matching</li>
-                    <li>Skeins are granted with premium subscriptions — 1 (1-week plan), 3 (1-month), 15 (6-month), or 30 (1-year) — credited with each paid period (not during a free trial). Unused Skeins stay in your balance after Premium ends</li>
-                    <li>Each send spends one Skein from your balance, and you can send one Skein per person. Skein messages are delivered to the recipient and stored like other user content; if the two of you match, the message becomes the first message of your chat (straight away if the recipient already liked you)</li>
-                </ul>
-                <p>Corn and Skein balances and transactions are stored securely and associated with your account. Premium subscribers also get certain features free of Corn charges (profile views, invitations, chat unlocks).</p>
-            </section>
-
-            <section>
-                <h2>19. Profile Verification (Optional)</h2>
-                <p>You may choose to verify your phone number and your photos in the app (Settings → Verify Profile):</p>
-                <ul>
-                    <li>Verification is completely optional</li>
-                    <li>Each one gives your profile a badge</li>
-                    <li>Phone: the code is sent by text message through Firebase Authentication (Google); we store your number, its country code and when it was verified. A verified number is what lets other users block you by phone number</li>
-                    <li>Photos: you take a selfie copying a pose; only our team sees it, compares it with your profile photos, and deletes it after the review (Section 1A). If it isn't approved, the app tells you why and you can try again</li>
-                    <li>World ID verification is not currently offered. If we add it, we will update this policy first</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>20. Data Breach Notification</h2>
-                <p>In the event of a data breach affecting your personal information:</p>
-                <ul>
-                    <li>We will notify affected users without unreasonable delay</li>
-                    <li>For EU residents: We will notify within 72 hours of discovery when required by law</li>
-                    <li>Notification will include: nature of breach, data affected, when it occurred, and protective steps you should take</li>
-                    <li>We will notify relevant supervisory authorities as required by law</li>
-                    <li>You will be notified via email or in-app notification</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>21. Changes to This Policy</h2>
-                <p>We may update this policy periodically. When we do, we update the "Last Updated" date above, and for significant changes we will also let you know in the app or by email where possible. Continued use of Geesly after updates constitutes acceptance of the revised policy. The "Last Updated" date at the top indicates the most recent version.</p>
-            </section>
-
-            <section>
-                <h2>22. Contact Us</h2>
-                <p>For privacy-related questions or to exercise your rights, please contact us at:</p>
-                <p><strong>Email:</strong> <a href="mailto:geesly@nelera.net">geesly@nelera.net</a></p>
-                <p><strong>Operator:</strong> Individual Developer</p>
-                <p><strong>Service Provider:</strong> Google Firebase (Cloud Infrastructure)</p>
-            </section>
-
-        </div>
-      </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-line-soft py-12">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-                <a href="/" class="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
-                    <img src="/lib/images/icon-192.png" alt="Geesly" class="h-8 w-8 rounded-lg bg-logo object-contain" width="32" height="32" onerror="this.style.display='none'">
-                    <span class="text-fg font-extrabold tracking-tight text-lg">Geesly</span>
-                </a>
-                <nav class="flex flex-wrap justify-center gap-6 text-sm text-fg-muted">
-                    <a href="about.html" class="hover:text-fg transition-colors">About</a>
-                    <a href="safety.html" class="hover:text-fg transition-colors">Safety</a>
-                    <a href="guides.html" class="hover:text-fg transition-colors">Guides</a>
-                    <a href="privacy.html" class="text-fg font-semibold transition-colors" aria-current="page">Privacy Policy</a>
-                    <a href="terms.html" class="hover:text-fg transition-colors">Terms of Service</a>
-                    <a href="deletion.html" class="hover:text-fg transition-colors">Account Deletion</a>
-                    <a href="mailto:geesly@nelera.net" class="hover:text-fg transition-colors">Contact</a>
-                </nav>
-                <p class="text-sm text-fg-subtle">© 2026 Geesly. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+<footer class="wrap short">
+  <nav aria-label="Footer">
+    <a href="/about.html">About</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/guides.html">Guides</a>
+    <a href="/privacy.html" aria-current="page">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/deletion.html">Account deletion</a>
+    <a href="mailto:geesly@nelera.net">Contact</a>
+    <span>For adults 18 and over. &copy; 2026 Geesly</span>
+  </nav>
+</footer>
 </body>
 </html>

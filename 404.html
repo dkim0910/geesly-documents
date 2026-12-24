@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
@@ -19,8 +19,7 @@
     <title>Page Not Found — Geesly</title>
     <meta name="description" content="That page does not exist on geesly.net. Head back to the Geesly home page, safety guide, or dating tips.">
     <meta name="robots" content="noindex, follow">
-    <meta name="theme-color" content="#0E0B14" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#F4F2F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#4B22C4">
     <meta name="apple-itunes-app" content="app-id=6756942405">
 
     <!-- Share preview. GitHub Pages serves this page for every unknown path,
@@ -31,135 +30,89 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Geesly">
     <meta property="og:title" content="Geesly — Free Dating App | Meet People & Find Real Matches">
-    <meta property="og:description" content="Free dating app built on a 5-star rating system — rate profiles, match with people nearby, and start chatting. Download Geesly free on Android and iOS.">
+    <meta property="og:description" content="Free dating app: rate profiles from one to five beaks, match with people nearby, and start chatting. Download Geesly free on Android and iOS.">
     <meta property="og:image" content="https://geesly.net/lib/images/og-card.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Geesly: Find Your Perfect Match. Free dating app for iOS and Android.">
+    <meta property="og:image:alt" content="The Geesly goose at sunset. Dating, rated in beaks. Free dating app for iOS and Android.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://geesly.net/lib/images/og-card.png">
-    <meta name="twitter:image:alt" content="Geesly: Find Your Perfect Match. Free dating app for iOS and Android.">
+    <meta name="twitter:image:alt" content="The Geesly goose at sunset. Dating, rated in beaks. Free dating app for iOS and Android.">
 
-    <link rel="stylesheet" href="/lib/tailwind.css">
+    <link rel="stylesheet" href="/lib/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/lib/images/icon-192.png">
     <link rel="apple-touch-icon" href="/lib/images/icon-192.png">
     <link rel="manifest" href="/manifest.json">
-
-    <style>
-        * { box-sizing: border-box; }
-    </style>
 </head>
-<body class="font-sans antialiased bg-page text-fg">
+<body>
+<main class="hero">
+  <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect fill="#4b22c4" width="1440" height="900"/>
+    <path fill="#5a2bd8" d="M0 250Q400 200 760 240T1440 210V900H0Z"/>
+    <path fill="#6b3aee" d="M0 400Q360 360 720 390T1440 365V900H0Z"/>
+    <rect fill="#3a179e" y="752" width="1440" height="148"/>
+  </svg>
+  <header class="top wrap">
+    <a class="logo" href="/" aria-label="Geesly, home">geesly</a>
+    <a href="/about.html">About</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/guides.html">Guides</a>
+  </header>
+  <div class="stage wrap">
+    <!-- geesly.net/invite/<code> lands here when the app isn’t installed; the script below shows this part. -->
+    <section class="copy" id="invite" hidden>
+      <h1>You’re invited to Geesly</h1>
+      <div class="code-row">
+        <p class="code" id="inviteCode"></p>
+        <button class="button" id="copyInvite" type="button">Copy code</button>
+      </div>
+      <p>Install Geesly and create your account. Then, within 30 days, open Settings &rarr; Invite friends and enter this code. You get 50 free Corns, and your friend gets 10 (for up to 10 friends a month).</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/apple-store/id6756942405?pt=128393034&amp;ct=web-not_found&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dnot_found" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+    </section>
+    <section class="copy" id="notFound">
+      <h1>This page flew off</h1>
+      <p>The link may be broken, or the page may have moved. If you followed a Geesly profile or chat link, open it on a device with the Geesly app installed.</p>
+      <a class="button" href="/" style="display: inline-block">Go to the home page</a>
+      <div class="links">
+        <a href="/about.html">About Geesly</a>
+        <a href="/safety.html">Safety guide</a>
+        <a href="/guides.html">Dating tips</a>
+        <a href="/deletion.html">Delete your account</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </section>
+    <img class="goose" src="/lib/images/goose.webp" width="1500" height="1624" alt="The Geesly goose in a red bow tie">
+  </div>
+  <svg class="front" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q180 -4 360 18T720 18 1080 18 1440 14V60H0Z"/></svg>
+</main>
+<footer class="wrap short">
+  <p>&copy; 2026 Geesly</p>
+</footer>
 
-    <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-page/90 backdrop-blur-md border-b border-line-soft">
-        <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2.5">
-                <img src="/lib/images/icon-192.png" alt="Geesly" width="36" height="36" class="h-9 w-9 rounded-xl bg-logo object-contain" onerror="this.style.display='none'">
-                <span class="text-xl font-extrabold tracking-tight text-fg">Geesly</span>
-            </a>
-            <div class="flex items-center gap-3 sm:gap-6">
-                <a href="/about.html" class="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">About</a>
-                <a href="/safety.html" class="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Safety</a>
-                <a href="/guides.html" class="text-sm font-semibold text-fg-muted hover:text-fg transition-colors">Guides</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="pt-16">
-        <!-- geesly.net/invite/<code>: GitHub Pages serves this page for any
-             unknown path, so an invite link lands here when the app isn't
-             installed (with the app, Android App Links / iOS Universal Links
-             open it instead). The script below shows this section. -->
-        <section id="invite" class="hidden min-h-[70vh] flex items-center justify-center px-6 py-24">
-            <div class="max-w-xl text-center">
-                <img src="/lib/images/icon-192.png" alt="Geesly" width="72" height="72" class="h-16 w-16 rounded-2xl bg-logo object-contain mx-auto mb-6">
-                <h1 class="text-headline sm:text-display-sm text-fg mb-4">You're invited to Geesly</h1>
-                <p class="text-fg-muted leading-relaxed mb-8">
-                    Install Geesly and create your account. Then, within 30 days, open
-                    Settings &rarr; Invite friends and enter this code: you get 50 free Corns,
-                    and your friend gets 10 (for up to 10 friends a month).
-                </p>
-                <p class="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-2">Invite code</p>
-                <p id="inviteCode" class="text-5xl font-extrabold tracking-tighter text-primary-text mb-4 select-all"></p>
-                <button id="copyInvite" type="button" class="inline-flex items-center bg-surface hover:bg-surface-variant text-fg text-sm font-semibold px-6 py-3 rounded-button transition-colors mb-10">
-                    Copy code
-                </button>
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <a href="https://apps.apple.com/app/apple-store/id6756942405?pt=128393034&amp;ct=web-not_found&amp;mt=8" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-button transition-colors">
-                        App Store
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dnot_found" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-button transition-colors">
-                        Google Play
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="notFound" class="min-h-[70vh] flex items-center justify-center px-6 py-24">
-            <div class="max-w-xl text-center">
-                <p class="text-7xl sm:text-8xl font-extrabold tracking-tighter text-primary-text mb-4">404</p>
-                <h1 class="text-headline sm:text-display-sm text-fg mb-4">This page doesn't exist</h1>
-                <p class="text-fg-muted leading-relaxed mb-10">
-                    The link may be broken, or the page may have moved. If you followed a Geesly
-                    profile or chat link, open it on a device with the Geesly app installed.
-                </p>
-
-                <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
-                    <a href="/" class="inline-flex items-center bg-primary hover:bg-primary-dark text-on-primary text-sm font-semibold px-6 py-3 rounded-button transition-colors">
-                        Back to home
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.geesly.blm&amp;referrer=utm_source%3Dgeesly.net%26utm_medium%3Dwebsite%26utm_campaign%3Dnot_found" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center bg-surface hover:bg-surface-variant text-fg text-sm font-semibold px-6 py-3 rounded-button transition-colors">
-                        Get the app
-                    </a>
-                </div>
-
-                <div class="border-t border-line-soft pt-8">
-                    <p class="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-4">Popular pages</p>
-                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-                        <a href="/about.html" class="text-primary-text hover:underline underline-offset-2">About Geesly</a>
-                        <a href="/safety.html" class="text-primary-text hover:underline underline-offset-2">Safety guide</a>
-                        <a href="/guides.html" class="text-primary-text hover:underline underline-offset-2">Dating tips</a>
-                        <a href="/deletion.html" class="text-primary-text hover:underline underline-offset-2">Delete your account</a>
-                        <a href="/privacy.html" class="text-primary-text hover:underline underline-offset-2">Privacy</a>
-                        <a href="/terms.html" class="text-primary-text hover:underline underline-offset-2">Terms</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-    (function () {
-        var m = location.pathname.match(/^\/invite\/([A-Za-z0-9-]{4,12})\/?$/);
-        if (!m) return;
-        var code = m[1].replace(/-/g, '').toUpperCase();
-        document.title = 'You\'re invited to Geesly';
-        document.getElementById('inviteCode').textContent = code;
-        document.getElementById('invite').classList.remove('hidden');
-        document.getElementById('notFound').classList.add('hidden');
-        var btn = document.getElementById('copyInvite');
-        btn.addEventListener('click', function () {
-            var done = function () { btn.textContent = 'Copied'; };
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(code).then(done, function () {});
-            }
-        });
-    })();
-    </script>
-
-    <footer class="border-t border-line-soft py-8">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <p class="text-sm text-fg-subtle">&copy; 2026 Geesly. All rights reserved.</p>
-        </div>
-    </footer>
-
+<script>
+  (function () {
+    var m = location.pathname.match(/^\/invite\/([A-Za-z0-9-]{4,12})\/?$/);
+    if (!m) return;
+    var code = m[1].replace(/-/g, '').toUpperCase();
+    document.title = 'You\'re invited to Geesly';
+    document.getElementById('inviteCode').textContent = code;
+    document.getElementById('invite').hidden = false;
+    document.getElementById('notFound').hidden = true;
+    var btn = document.getElementById('copyInvite');
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(function () { btn.textContent = 'Copied'; }, function () {});
+      }
+    });
+  })();
+</script>
 </body>
 </html>

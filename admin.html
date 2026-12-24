@@ -25,13 +25,13 @@
         /*
          * The admin page in the site's design system: flat surfaces, one purple
          * accent, pill buttons, Plus Jakarta Sans. Plain CSS, no build step — the
-         * page builds its markup in JS, which the site's Tailwind build can't see.
+         * page builds its markup in JS.
          *
          * Layout: a fixed sidebar of sections on the left (a sticky top bar on
          * phones), one working column on the right.
          *
-         * The colour tokens are a copy of tailwind.input.css (dark by default,
-         * light when the system asks for it) — keep the two in step. "R G B"
+         * The colour tokens: dark by default, light when the system asks for it.
+         * They follow the app, not the public pages (lib/site.css). "R G B"
          * channels, used as rgb(var(--c-x)) or rgb(var(--c-x) / .5).
          */
         :root {
